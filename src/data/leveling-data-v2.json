@@ -11,7 +11,8 @@
           "description": "从僵尸身上拿 Dagger，先别装备！",
           "checkable": true,
           "zoneId": "g1_1",
-          "hint": "装备了就拿不到第二把"
+          "hint": "装备了就拿不到第二把",
+          "layoutTip": "【方向】就在醒来的海滩旁边"
         },
         {
           "id": "shadow_a1_dagger2",
@@ -20,7 +21,8 @@
           "description": "按 Esc 选在 Checkpoint 重生，会再拿到第二把 Dagger",
           "checkable": true,
           "zoneId": "g1_1",
-          "hint": "两把都拿到以后再装备"
+          "hint": "两把都拿到以后再装备",
+          "layoutTip": "【方向】按 Esc 选在 Checkpoint 重生，会回到最近的 Checkpoint"
         },
         {
           "id": "shadow_a1_start",
@@ -29,7 +31,8 @@
           "zoneId": "g1_1",
           "description": "Weapon Set 1 双持两把 Glass Shank，Weapon Set 2 放 Basket Trap，开宝箱拿 Shroud",
           "checkable": true,
-          "hint": "Shroud 绑到 Weapon Set 1；先用 Shrapnel Trap 和 Dagger 普攻打怪"
+          "hint": "Shroud 绑到 Weapon Set 1；先用 Shrapnel Trap 和 Dagger 普攻打怪",
+          "layoutTip": "【方向】Shroud 在海滩上的大宝箱（Large Chest）里"
         },
         {
           "id": "poe2_a1_riverbank_1",
@@ -38,7 +41,8 @@
           "description": "打 The Bloated Miller",
           "hint": "开局 Boss，打完记得点 Passive Skill Point",
           "checkable": true,
-          "zoneId": "g1_1"
+          "zoneId": "g1_1",
+          "layoutTip": "【方向】沿路走到底就是 The Bloated Miller；Clearfell Encampment 的入口就在他身后"
         },
         {
           "id": "poe2_a1_riverbank_2",
@@ -47,7 +51,8 @@
           "description": "进入 Clearfell Encampment",
           "checkable": true,
           "zoneId": "g1_1",
-          "nextZoneId": "g1_town"
+          "nextZoneId": "g1_town",
+          "layoutTip": "【方向】入口就在 The Bloated Miller 身后"
         },
         {
           "id": "poe2_a1_town1_1",
@@ -77,7 +82,8 @@
           "hint": "打完开 Portal 回城找 Renly，再用 Waypoint 回 Clearfell ｜ Devourer 掉的 Level 2 Uncut Skill Gem（角色 3 级可装）：把 Freezing Trap 升到 Level 2；回 Renly 拿 Support Gem → Magnified Area I 插到 Freezing Trap",
           "optionalNote": "给 Skill Gem 和 Support Gem",
           "checkable": true,
-          "zoneId": "g1_2"
+          "zoneId": "g1_2",
+          "layoutTip": "【方向】Mud Burrow 旁边就有一个 Waypoint"
         },
         {
           "id": "shadow_a1_stash",
@@ -87,7 +93,8 @@
           "description": "去 Mysterious Campsite 开 Abandoned Stash：Level 1 Uncut Skill Gem 切成 Viper Strike",
           "checkable": true,
           "hint": "营火旁边的宝箱",
-          "gemLevel": 1
+          "gemLevel": 1,
+          "layoutTip": "【方向】Clearfell 右侧是 Mud Burrow 入口和 Waypoint；Abandoned Stash 在地图另一侧，正对 Mud Burrow 的方向（来源：Maxroll 0.5 战役攻略）"
         },
         {
           "id": "poe2_a1_clearfell_2",
@@ -96,7 +103,8 @@
           "description": "打 Beira of the Rotten Pack",
           "hint": "奖励 Cold Resistance",
           "checkable": true,
-          "zoneId": "g1_2"
+          "zoneId": "g1_2",
+          "layoutTip": "【方向】Beira 在地图上方（北边）；找 Frostblood Ritual 就能找到她"
         },
         {
           "id": "poe2_a1_clearfell_3",
@@ -105,7 +113,8 @@
           "description": "进入 The Grelwood",
           "checkable": true,
           "zoneId": "g1_2",
-          "nextZoneId": "g1_4"
+          "nextZoneId": "g1_4",
+          "layoutTip": "【方向】Mud Burrow 旁边的 Waypoint 那里，过桥往前就是 The Grelwood"
         },
         {
           "id": "poe2_a1_grelwood_1",
@@ -114,7 +123,7 @@
           "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g1_4",
-          "layoutTip": "【方向】跟着发光的树根找 Waypoint；蘑菇指向 The Grim Tangle 入口；沿河往上游走是 The Red Vale"
+          "layoutTip": "【方向】发光的树根全都通向 Tree of Souls（Runic Seal 在那里）；沿河往上游走一定到 The Red Vale 入口；地上成片的蘑菇表示 The Grim Tangle 入口就在附近"
         },
         {
           "id": "poe2_a1_grelwood_cp",
@@ -123,7 +132,8 @@
           "description": "沿地图走一圈，点亮所有 Checkpoint：The Red Vale 入口、The Grim Tangle 入口、Tree of Souls（Runic Seal 那里）、Areagne's Hut",
           "checkable": true,
           "zoneId": "g1_4",
-          "hint": "以后打开地图点 Checkpoint 就能直接传送过去，不用来回走"
+          "hint": "以后打开地图点 Checkpoint 就能直接传送过去，不用来回走",
+          "layoutTip": "【方向】Tree of Souls：跟着发光的树根 ｜ The Red Vale 入口：沿河往上游 ｜ The Grim Tangle 入口：成片的蘑菇附近 ｜ Areagne's Hut：暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a1_grelwood_2",
@@ -142,7 +152,7 @@
           "optionalNote": "Brambleghast Arena 常在 The Red Vale 入口附近",
           "checkable": true,
           "zoneId": "g1_4",
-          "layoutTip": "【方向】Hut 是一座独立的小屋，在河边；旁边有 Checkpoint 和骷髅形标记（旧版资料，1.0 布局改过，仅供参考）"
+          "layoutTip": "【方向】Areagne's Hut 里的 Cauldron 不用打 Areagne 也能开；Hut 本身在哪暂无改动后资料，你看到告诉我（来源：Maxroll 0.5 战役攻略）"
         },
         {
           "id": "poe2_a1_grelwood_3",
@@ -151,7 +161,8 @@
           "description": "传送到 The Red Vale 入口的 Checkpoint，进入 The Red Vale",
           "checkable": true,
           "zoneId": "g1_4",
-          "nextZoneId": "g1_5"
+          "nextZoneId": "g1_5",
+          "layoutTip": "【方向】沿河往上游走一定到 The Red Vale 入口"
         },
         {
           "id": "shadow_a1_arms",
@@ -160,7 +171,8 @@
           "zoneId": "g1_5",
           "description": "见到 Rusted Arms / Refined Arms 都打开（全部打开必出每种武器），找 Crone Knife（Dagger，Level 5）和更好的 Trap base",
           "checkable": true,
-          "hint": "新 base 用 Orb of Transmutation、Orb of Augmentation；Regal Orb / Exalted Orb / Orb of Alchemy / Rune 都留到第二章"
+          "hint": "新 base 用 Orb of Transmutation、Orb of Augmentation；Regal Orb / Exalted Orb / Orb of Alchemy / Rune 都留到第二章",
+          "layoutTip": "【方向】Rusted / Refined Arms 散在地图各处，没有固定位置，路上看到就开"
         },
         {
           "id": "poe2_a1_redvale_1",
@@ -169,7 +181,8 @@
           "description": "激活 3 个 Obelisk of Rust",
           "hint": "从 Obelisk 收集 3 个任务 Rune",
           "checkable": true,
-          "zoneId": "g1_5"
+          "zoneId": "g1_5",
+          "layoutTip": "【方向】3 个 Obelisk of Rust 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a1_redvale_2",
@@ -178,7 +191,8 @@
           "description": "打 The Rust King",
           "reward": "Level 3 Uncut Skill Gem（角色 6 级可装）",
           "checkable": true,
-          "zoneId": "g1_5"
+          "zoneId": "g1_5",
+          "layoutTip": "【方向】激活最后一个 Obelisk of Rust 时 The Rust King 会出现"
         },
         {
           "id": "shadow_a1_concussive",
@@ -232,7 +246,8 @@
           "zone": "The Grelwood",
           "description": "传送到 Tree of Souls 的 Checkpoint，用 Runed Spikes 激活 3 个 Runic Seal，救出 Hooded One",
           "checkable": true,
-          "zoneId": "g1_4"
+          "zoneId": "g1_4",
+          "layoutTip": "【方向】发光的树根全都通向 Tree of Souls"
         },
         {
           "id": "poe2_a1_grelwood_5",
@@ -242,7 +257,8 @@
           "checkable": true,
           "zoneId": "g1_4",
           "nextZoneId": "g1_6",
-          "hint": "1.0 改动：救出 Hooded One 后可以直接在 The Grim Tangle 召唤 Una，不用先回城找她"
+          "hint": "1.0 改动：救出 Hooded One 后可以直接在 The Grim Tangle 召唤 Una，不用先回城找她",
+          "layoutTip": "【方向】地上成片的蘑菇表示 The Grim Tangle 入口就在附近"
         },
         {
           "id": "poe2_a1_grimtangle_1",
@@ -250,7 +266,8 @@
           "zone": "The Grim Tangle",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g1_6"
+          "zoneId": "g1_6",
+          "layoutTip": "【方向】Waypoint 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a1_grimtangle_una",
@@ -259,7 +276,8 @@
           "description": "召唤 Una，让她唱歌打开挡路的树根",
           "checkable": true,
           "zoneId": "g1_6",
-          "hint": "站在 Checkpoint 旁边，动画没播完就能穿过树根"
+          "hint": "站在 Checkpoint 旁边，动画没播完就能穿过树根",
+          "layoutTip": "【方向】在挡路的树根前面召唤，站在旁边的 Checkpoint 等她唱"
         },
         {
           "id": "poe2_a1_grimtangle_4",
@@ -269,7 +287,7 @@
           "optionalNote": "多一颗 Support Gem",
           "checkable": true,
           "zoneId": "g1_6",
-          "layoutTip": "【方向】Rotten Druid 不一定在去出口的路上，用不着 Support Gem 就别专门找"
+          "layoutTip": "【方向】Rotten Druid 不一定在去出口的路上，用不着 Support Gem 就别专门找 ｜ 成片的蘑菇一路通向 Rotten Druid"
         },
         {
           "id": "shadow_a1_druid",
@@ -286,7 +304,8 @@
           "description": "进入 Cemetery of the Eternals",
           "checkable": true,
           "zoneId": "g1_6",
-          "nextZoneId": "g1_7"
+          "nextZoneId": "g1_7",
+          "layoutTip": "【方向】跟着一路摆着的棺材（caskets）走就是 Cemetery of the Eternals；蘑菇那条路是去 Druid 的，两条路会分开"
         },
         {
           "id": "poe2_a1_cemetery_cp",
@@ -295,7 +314,8 @@
           "description": "点亮 Waypoint，沿地图走一圈，点亮所有 Checkpoint：Tomb of the Consort 入口、Mausoleum of the Praetor 入口、Lachlann 的大门",
           "checkable": true,
           "zoneId": "g1_7",
-          "hint": "以后打开地图点 Checkpoint 就能直接传送过去，不用来回走"
+          "hint": "以后打开地图点 Checkpoint 就能直接传送过去，不用来回走",
+          "layoutTip": "【方向】Lachlann 在 Memorial Gate（大门）旁边；Tomb 和 Mausoleum 入口的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a1_cemetery_1",
@@ -303,7 +323,8 @@
           "zone": "Cemetery of the Eternals",
           "description": "找 Lachlann 对话",
           "checkable": true,
-          "zoneId": "g1_7"
+          "zoneId": "g1_7",
+          "layoutTip": "【方向】Lachlann 在 Memorial Gate（大门）旁边"
         },
         {
           "id": "poe2_a1_cemetery_2",
@@ -312,7 +333,8 @@
           "description": "可选：顺路开 Sarcophagus / Ancient Ruin（地图边缘）拿 Ring",
           "optionalNote": "Ancient Ruin 在地图边缘",
           "checkable": true,
-          "zoneId": "g1_7"
+          "zoneId": "g1_7",
+          "layoutTip": "【方向】Ring 在 Ancient Ruins 里，Checkpoint 附近的石棺（sarcophagus）"
         },
         {
           "id": "poe2_a1_cemetery_peek",
@@ -360,7 +382,8 @@
           "description": "打 Asinia, the Praetor's Consort",
           "reward": "Asinia's Memorial Key Piece",
           "checkable": true,
-          "zoneId": "g1_9"
+          "zoneId": "g1_9",
+          "layoutTip": "【方向】Asinia 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a1_tombconsort_3",
@@ -387,7 +410,8 @@
           "zone": "Mausoleum of the Praetor",
           "description": "可选：找到 Forgotten Riches，拉暗门的 Lever，下去开 Rare 宝箱拿 Support Gem",
           "checkable": true,
-          "zoneId": "g1_8"
+          "zoneId": "g1_8",
+          "layoutTip": "【方向】Forgotten Riches 藏在一口大石棺后面，靠近一个 Checkpoint；暗门开关在旁边的柱子上，走近时会发光"
         },
         {
           "id": "poe2_a1_mausoleum_1",
@@ -415,7 +439,8 @@
           "zone": "Cemetery of the Eternals",
           "description": "传送到大门的 Checkpoint，找 Lachlann 对话",
           "checkable": true,
-          "zoneId": "g1_7"
+          "zoneId": "g1_7",
+          "layoutTip": "【方向】Lachlann 在 Memorial Gate（大门）旁边"
         },
         {
           "id": "poe2_a1_cemetery_7",
@@ -425,7 +450,8 @@
           "reward": "Count Lachlann's Ring",
           "hint": "门打开时按 Esc 菜单重生，更快",
           "checkable": true,
-          "zoneId": "g1_7"
+          "zoneId": "g1_7",
+          "layoutTip": "【方向】用两块 Key Piece 打开 Lachlann 旁边的 Memorial Gate"
         },
         {
           "id": "shadow_a1_vendor2",
@@ -442,7 +468,8 @@
           "description": "进入 Hunting Grounds",
           "checkable": true,
           "zoneId": "g1_7",
-          "nextZoneId": "g1_11"
+          "nextZoneId": "g1_11",
+          "layoutTip": "【方向】Hunting Grounds 入口的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a1_hunting_1",
@@ -460,7 +487,7 @@
           "description": "打 The Crowbell",
           "reward": "2 点 Passive Skill Point",
           "hint": "沿地图边缘找 Crowbell",
-          "layoutTip": "这张图要做两件事：打 Crowbell，再进 Ogham Farmlands 拿 Waypoint",
+          "layoutTip": "这张图要做两件事：打 Crowbell，再进 Ogham Farmlands 拿 Waypoint ｜ Crowbell 啄死的牲口会留下血迹，跟着血迹直接到 Boss；路上的路牌指向 Ogham Farmlands",
           "checkable": true,
           "zoneId": "g1_11"
         },
@@ -471,7 +498,8 @@
           "description": "可选：做 Dryadic Ritual 或 Ritual Altar，拿 Support Gem / Skill Gem",
           "optionalNote": "Dryadic Ritual 或 Ritual Altar 的奖励",
           "checkable": true,
-          "zoneId": "g1_11"
+          "zoneId": "g1_11",
+          "layoutTip": "【方向】小 Ritual 不在起点附近；做完会出现一串蝗虫，直接飞向 Freythorn 入口"
         },
         {
           "id": "poe2_a1_hunting_4",
@@ -480,7 +508,8 @@
           "description": "沿边缘走到 Freythorn",
           "checkable": true,
           "zoneId": "g1_11",
-          "nextZoneId": "g1_12"
+          "nextZoneId": "g1_12",
+          "layoutTip": "【方向】做完小 Ritual 后跟着蝗虫走，直接到 Freythorn 入口"
         },
         {
           "id": "poe2_a1_freythorn_1",
@@ -490,7 +519,7 @@
           "hint": "如果先找到大 Ritual，看地上的漩涡指向还没做的那几个",
           "checkable": true,
           "zoneId": "g1_12",
-          "layoutTip": "【方向】清掉的 Ritual 会指向下一个"
+          "layoutTip": "【方向】清掉的 Ritual 会指向下一个 ｜ 中间的大 Ritual Altar 冒出的烟会伸向 3 个小 Ritual Altar，顺着一缕烟走就能找到一个"
         },
         {
           "id": "poe2_a1_freythorn_2",
@@ -500,15 +529,8 @@
           "reward": "+30 Spirit",
           "checkable": true,
           "zoneId": "g1_12",
-          "hint": "拿 Gembloom Skull（+30 Spirit）和 Level 4 Uncut Spirit Gem（角色 10 级可装）"
-        },
-        {
-          "id": "poe2_a1_freythorn_3",
-          "type": "npc_quest",
-          "zone": "Freythorn",
-          "description": "找 Finn 对话",
-          "checkable": true,
-          "zoneId": "g1_12"
+          "hint": "拿 Gembloom Skull（+30 Spirit）和 Level 4 Uncut Spirit Gem（角色 10 级可装）",
+          "layoutTip": "【方向】3 个小 Ritual 做完后，回到中间的大 Ritual Altar"
         },
         {
           "id": "poe2_a1_freythorn_4",
@@ -543,7 +565,8 @@
           "zone": "Ogham Farmlands",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g1_13_1"
+          "zoneId": "g1_13_1",
+          "layoutTip": "【方向】Waypoint 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a1_farmlands_2",
@@ -553,7 +576,7 @@
           "hint": "路可能被挡住，需要时绕过去。Hut 沿着路一直走就到",
           "checkable": true,
           "zoneId": "g1_13_1",
-          "layoutTip": "【方向】路会指向 Hut（拿 Lute）；其中一条路通往 Ogham Village ｜ Hut 常在一排房子加推车挡路的后面（约九成），要绕过去"
+          "layoutTip": "【方向】路会指向 Hut（拿 Lute）；其中一条路通往 Ogham Village ｜ Hut 常在一排房子加推车挡路的后面（约九成），要绕过去 ｜ Una's Lute 在 Checkpoint 附近的房子里"
         },
         {
           "id": "poe2_a1_farmlands_3",
@@ -562,7 +585,8 @@
           "description": "可选：找到 Crop Circle，打 Vargir, the Feral Mutt 和一群狗，拿 Level 4 Skill Gem（角色 10 级可装）",
           "optionalNote": "Crop Circle 藏在庄稼里",
           "checkable": true,
-          "zoneId": "g1_13_1"
+          "zoneId": "g1_13_1",
+          "layoutTip": "【方向】Crop Circle 藏在庄稼里，位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a1_farmlands_4",
@@ -571,7 +595,8 @@
           "description": "沿着路走到 Ogham Village",
           "checkable": true,
           "zoneId": "g1_13_1",
-          "nextZoneId": "g1_13_2"
+          "nextZoneId": "g1_13_2",
+          "layoutTip": "【方向】路分岔时，其中一条通往 Ogham Village"
         },
         {
           "id": "poe2_a1_village_1",
@@ -579,7 +604,8 @@
           "zone": "Ogham Village",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g1_13_2"
+          "zoneId": "g1_13_2",
+          "layoutTip": "【方向】Waypoint 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a1_village_2",
@@ -627,7 +653,7 @@
           "optionalNote": "【赛季首个角色】只有第一个角色需要：解锁 Salvage Bench",
           "checkable": true,
           "zoneId": "g1_13_2",
-          "layoutTip": "【方向】沿着路走到 Workshop"
+          "layoutTip": "【方向】沿着路走到 Workshop ｜ 一直走铺石头的路（别从房子中间抄近路），路直接通到放 Smithing Tools 的铁匠房；Blacksmith's Chest 在同一间房"
         },
         {
           "id": "poe2_a1_village_4",
@@ -636,7 +662,8 @@
           "description": "打 The Executioner",
           "hint": "在地图尽头",
           "checkable": true,
-          "zoneId": "g1_13_2"
+          "zoneId": "g1_13_2",
+          "layoutTip": "【方向】The Executioner 主要在村子北边（地图上方）"
         },
         {
           "id": "poe2_a1_village_5",
@@ -644,7 +671,8 @@
           "zone": "Ogham Village",
           "description": "拉 Lever，找 Leitis 对话",
           "checkable": true,
-          "zoneId": "g1_13_2"
+          "zoneId": "g1_13_2",
+          "layoutTip": "【方向】打完 Executioner 上楼，Lever 在楼上"
         },
         {
           "id": "poe2_a1_village_6",
@@ -653,7 +681,8 @@
           "description": "进入 The Manor Ramparts",
           "checkable": true,
           "zoneId": "g1_13_2",
-          "nextZoneId": "g1_14"
+          "nextZoneId": "g1_14",
+          "layoutTip": "【方向】The Manor Ramparts 入口的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a1_ramparts_1",
@@ -662,7 +691,8 @@
           "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g1_14",
-          "hint": "10 级换 Shrapnel Trap base、12 级换 Simple Dagger；Normal base 点到高 Adds # to # Damage"
+          "hint": "10 级换 Shrapnel Trap base、12 级换 Simple Dagger；Normal base 点到高 Adds # to # Damage",
+          "layoutTip": "【方向】Waypoint 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a1_ramparts_2",
@@ -671,7 +701,8 @@
           "description": "可选：沿外圈边缘找 Hanged Man Support Gem",
           "optionalNote": "Support Gem 在外圈边缘",
           "checkable": true,
-          "zoneId": "g1_14"
+          "zoneId": "g1_14",
+          "layoutTip": "【方向】Checkpoint 附近吊着一个人（Gallows），拉他身上的绳子"
         },
         {
           "id": "poe2_a1_ramparts_3",
@@ -707,7 +738,8 @@
           "description": "沿内圈边缘走到 Ogham Manor",
           "checkable": true,
           "zoneId": "g1_14",
-          "nextZoneId": "g1_15"
+          "nextZoneId": "g1_15",
+          "layoutTip": "【方向】Ogham Manor 入口的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a1_manor_1",
@@ -717,7 +749,8 @@
           "reward": "Life 加成",
           "hint": "找到地上的洞，看周围才能往下走",
           "checkable": true,
-          "zoneId": "g1_15"
+          "zoneId": "g1_15",
+          "layoutTip": "【方向】Candlemass 通常在第一条走道之后（第一次看到 Count 的地方），有时更早"
         },
         {
           "id": "poe2_a1_manor_2",
@@ -726,7 +759,8 @@
           "description": "第 3 层 Arena：打 Count Geonor",
           "hint": "第一章最终 Boss",
           "checkable": true,
-          "zoneId": "g1_15"
+          "zoneId": "g1_15",
+          "layoutTip": "【方向】每往下一层，都往和上一层相反的方向走（照着上一层过走道的方向反着走）"
         },
         {
           "id": "poe2_a1_manor_3",
@@ -832,7 +866,8 @@
           "zone": "Mawdun Mine",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g2_10_2"
+          "zoneId": "g2_10_2",
+          "layoutTip": "【方向】跟着铁轨走；每个岔口选和铁轨连着的那条，就不会走进死路"
         },
         {
           "id": "poe2_a2_mine_2",
@@ -850,7 +885,8 @@
           "zone": "Mawdun Mine",
           "description": "打开笼子，找 Risu 对话",
           "checkable": true,
-          "zoneId": "g2_10_2"
+          "zoneId": "g2_10_2",
+          "layoutTip": "【方向】Risu 关在笼子里，打完 Rudja 后去找；笼子的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a2_mine_4",
@@ -885,7 +921,8 @@
           "description": "用 Desert Map 去 Traitor's Passage",
           "checkable": true,
           "zoneId": "g2_town",
-          "nextZoneId": "g2_2"
+          "nextZoneId": "g2_2",
+          "layoutTip": "【注意】Traitor's Passage 在 Desert Map 上显示的名字是「Halani Gates」（来源：Maxroll 0.5 战役攻略）"
         },
         {
           "id": "poe2_a2_passage_1",
@@ -894,7 +931,7 @@
           "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g2_2",
-          "layoutTip": "【方向】沿楼梯走到路口的 Checkpoint；沿着空白的墙走到 The Halani Gates"
+          "layoutTip": "【方向】地图一定有一个岔路口"
         },
         {
           "id": "poe2_a2_passage_2",
@@ -902,7 +939,8 @@
           "zone": "Traitor's Passage",
           "description": "激活 Ancient Seal（在地图中间）",
           "checkable": true,
-          "zoneId": "g2_2"
+          "zoneId": "g2_2",
+          "layoutTip": "【方向】Ancient Seal 的门和 Runic Seal 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a2_passage_3",
@@ -910,7 +948,8 @@
           "zone": "Traitor's Passage",
           "description": "激活 3 个 Runic Seal",
           "checkable": true,
-          "zoneId": "g2_2"
+          "zoneId": "g2_2",
+          "layoutTip": "【方向】Runic Seal 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a2_passage_4",
@@ -919,7 +958,8 @@
           "description": "打 Balbala, the Traitor，拿 Balbala's Barya",
           "hint": "沿着贴纸符的墙走",
           "checkable": true,
-          "zoneId": "g2_2"
+          "zoneId": "g2_2",
+          "layoutTip": "【方向】岔路口挂着羊皮纸（Maraketh parchment）的那条路通向 Balbala"
         },
         {
           "id": "poe2_a2_passage_5",
@@ -928,7 +968,8 @@
           "description": "进入 The Halani Gates",
           "checkable": true,
           "zoneId": "g2_2",
-          "nextZoneId": "g2_3"
+          "nextZoneId": "g2_3",
+          "layoutTip": "【方向】岔路口没挂羊皮纸的那条路是出口，上楼梯就是 The Halani Gates"
         },
         {
           "id": "poe2_a2_gates2_1",
@@ -936,7 +977,8 @@
           "zone": "The Halani Gates",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g2_3"
+          "zoneId": "g2_3",
+          "layoutTip": "【方向】Waypoint 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a2_gates2_2",
@@ -944,7 +986,8 @@
           "zone": "The Halani Gates",
           "description": "召唤 Asala",
           "checkable": true,
-          "zoneId": "g2_3"
+          "zoneId": "g2_3",
+          "layoutTip": "【方向】在大门前召唤 Asala，她会开门；开门前先往前走到指挥帐篷拿东西"
         },
         {
           "id": "poe2_a2_gates2_3",
@@ -953,7 +996,8 @@
           "description": "打 Jamanra, the Risen King",
           "hint": "沿峡谷走，打完 Boss 走楼梯",
           "checkable": true,
-          "zoneId": "g2_3"
+          "zoneId": "g2_3",
+          "layoutTip": "【方向】沿峡谷走"
         },
         {
           "id": "poe2_a2_gates2_4",
@@ -961,7 +1005,8 @@
           "zone": "The Halani Gates",
           "description": "往里走到沙暴那里",
           "checkable": true,
-          "zoneId": "g2_3"
+          "zoneId": "g2_3",
+          "layoutTip": "【方向】打完 Jamanra 下楼梯，找 Checkpoint"
         },
         {
           "id": "poe2_a2_gates2_5",
@@ -1013,7 +1058,8 @@
           "zone": "Keth",
           "description": "杀 Serpent 拿 Kabala Clan Relic",
           "checkable": true,
-          "zoneId": "g2_4_1"
+          "zoneId": "g2_4_1",
+          "layoutTip": "【方向】在地图沙地那一半杀 Serpent，跟着 Serpent 走到 Kabala 的 Arena"
         },
         {
           "id": "poe2_a2_keth_2",
@@ -1033,7 +1079,8 @@
           "hint": "可选：Shrine of Hotak 有 Amulet（看 Arena 的楼梯）",
           "checkable": true,
           "zoneId": "g2_4_1",
-          "nextZoneId": "g2_4_2"
+          "nextZoneId": "g2_4_2",
+          "layoutTip": "【方向】The Lost City 入口在地图最远端；可选的 Amulet 在 Abandoned Prayer，下楼梯"
         },
         {
           "id": "poe2_a2_lostcity_1",
@@ -1043,38 +1090,41 @@
           "hint": "可选：石棺里有 Spirit，或从 Scarab 拿 Jewel",
           "checkable": true,
           "zoneId": "g2_4_2",
-          "nextZoneId": "g2_4_3"
+          "nextZoneId": "g2_4_3",
+          "layoutTip": "【方向】第一条走廊指出大致方向；沿边缘找 V 形桥"
         },
         {
           "id": "poe2_a2_shrines_1",
-          "type": "quest",
+          "type": "navigation",
           "zone": "Buried Shrines",
-          "description": "在 Buried Shrines 里找到 Heart of Keth（Azarian 的 Boss 区域）",
+          "description": "找到并进入 The Heart of Keth",
           "hint": "可选：Elemental Offering 有抗性 Ring",
           "checkable": true,
           "zoneId": "g2_4_3",
-          "layoutTip": "【方向】第一条走廊指出大致方向；沿边缘找 V 形桥（Checkpoint）"
+          "layoutTip": "【方向】The Heart of Keth 的入口位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a2_heart_1",
           "type": "kill_boss",
-          "zone": "Buried Shrines",
+          "zone": "The Heart of Keth",
           "description": "打 Azarian, the Forsaken Son",
           "checkable": true,
-          "zoneId": "g2_4_3"
+          "zoneId": "g2_4_3",
+          "layoutTip": "【方向】一路往下穿过 Vestibule（地板会塌，小心酸液怪）到最底下的 Halani Shrine，Azarian 在那里"
         },
         {
           "id": "poe2_a2_heart_2",
           "type": "npc_quest",
-          "zone": "Buried Shrines",
+          "zone": "The Heart of Keth",
           "description": "找 Water Goddess（Halani）对话",
           "checkable": true,
-          "zoneId": "g2_4_3"
+          "zoneId": "g2_4_3",
+          "layoutTip": "【方向】打完 Azarian，Water Goddess 就在同一个 Halani Shrine"
         },
         {
           "id": "poe2_a2_heart_3",
           "type": "quest_item",
-          "zone": "Buried Shrines",
+          "zone": "The Heart of Keth",
           "description": "拿 Cinders，点燃女神，拿 Essence of Water",
           "checkable": true,
           "zoneId": "g2_4_3"
@@ -1082,7 +1132,7 @@
         {
           "id": "poe2_a2_heart_4",
           "type": "town",
-          "zone": "Buried Shrines",
+          "zone": "The Heart of Keth",
           "description": "开 Portal 回 The Ardura Caravan",
           "checkable": true,
           "zoneId": "g2_4_3",
@@ -1122,7 +1172,8 @@
           "zone": "The Bone Pits",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g2_5_2"
+          "zoneId": "g2_5_2",
+          "layoutTip": "【方向】Waypoint 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a2_bonepits_2",
@@ -1140,7 +1191,8 @@
           "zone": "The Bone Pits",
           "description": "沿边缘找到 Blackrib Pit（Ekbab 的 Boss Arena）",
           "checkable": true,
-          "zoneId": "g2_5_2"
+          "zoneId": "g2_5_2",
+          "layoutTip": "【方向】沿 Checkpoint 那条边走，另一头是 Ekbab 的 Arena"
         },
         {
           "id": "poe2_a2_blackrib_1",
@@ -1182,7 +1234,8 @@
           "zone": "Valley of the Titans",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g2_6"
+          "zoneId": "g2_6",
+          "layoutTip": "【方向】一进来就能看到几个半埋的巨人头；每个头旁边有入口，通向一条短峡谷，尽头是 Seal，旁边有回来的 Portal"
         },
         {
           "id": "poe2_a2_valley_2",
@@ -1190,7 +1243,8 @@
           "zone": "Valley of the Titans",
           "description": "在 Waypoint 附近放入 Relic，激活 Medallion（Charm 加成）",
           "checkable": true,
-          "zoneId": "g2_6"
+          "zoneId": "g2_6",
+          "layoutTip": "【方向】Relic Altar（Medallion）在通往某个 Ancient Seal 的路上的岔路里"
         },
         {
           "id": "poe2_a2_valley_3",
@@ -1199,7 +1253,7 @@
           "description": "激活 3 个 Ancient Seal（在外圈 / 内圈边缘）",
           "checkable": true,
           "zoneId": "g2_6",
-          "layoutTip": "【方向】三条峡谷，每条尽头一个 Seal；其中一条有 Waypoint"
+          "layoutTip": "【方向】三条峡谷，每条尽头一个 Seal；其中一条有 Waypoint ｜ 每个巨人头旁边的峡谷尽头都有一个 Seal"
         },
         {
           "id": "poe2_a2_valley_4",
@@ -1208,7 +1262,8 @@
           "description": "进入 The Titan Grotto",
           "checkable": true,
           "zoneId": "g2_6",
-          "nextZoneId": "g2_7"
+          "nextZoneId": "g2_7",
+          "layoutTip": "【方向】The Titan Grotto 入口的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a2_grotto_1",
@@ -1216,7 +1271,8 @@
           "zone": "The Titan Grotto",
           "description": "打 Zalmarath, the Colossus，拿 The Flame Ruby",
           "checkable": true,
-          "zoneId": "g2_7"
+          "zoneId": "g2_7",
+          "layoutTip": "【方向】Zalmarath 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a2_grotto_2",
@@ -1245,36 +1301,36 @@
         },
         {
           "id": "poe2_a2_town8_3",
-          "type": "navigation",
+          "type": "quest",
           "zone": "The Ardura Caravan",
-          "description": "用 Desert Map 回 Traitor's Passage",
+          "description": "在 Desert Map 上选 Traitor's Passage（不用进去）",
           "checkable": true,
           "zoneId": "g2_town",
-          "nextZoneId": "g2_2"
+          "layoutTip": "【注意】Traitor's Passage 在 Desert Map 上显示的名字是「Halani Gates」（来源：Maxroll 0.5 战役攻略）"
         },
         {
           "id": "poe2_a2_passage2_1",
           "type": "quest_item",
-          "zone": "Traitor's Passage",
-          "description": "在 Caravan 最前面吹响 Horn",
+          "zone": "The Ardura Caravan",
+          "description": "走到 Caravan 最前面，吹响 Horn",
           "checkable": true,
-          "zoneId": "g2_2"
+          "zoneId": "g2_town"
         },
         {
           "id": "poe2_a2_passage2_2",
           "type": "npc_quest",
-          "zone": "Traitor's Passage",
+          "zone": "The Ardura Caravan",
           "description": "找 Asala 对话",
           "checkable": true,
-          "zoneId": "g2_2"
+          "zoneId": "g2_town"
         },
         {
           "id": "poe2_a2_passage2_3",
           "type": "navigation",
-          "zone": "Traitor's Passage",
+          "zone": "The Ardura Caravan",
           "description": "用 Desert Map 去 Deshar",
           "checkable": true,
-          "zoneId": "g2_2",
+          "zoneId": "g2_town",
           "nextZoneId": "g2_8"
         },
         {
@@ -1283,7 +1339,8 @@
           "zone": "Deshar",
           "zoneId": "g2_8",
           "description": "Deshar 入口附近的外墙边有一个必出的 Artificer's Orb，缺就去拿",
-          "checkable": true
+          "checkable": true,
+          "layoutTip": "【方向】Unremembered Skeleton（给 Artificer's Orb）在地图边缘的一个 Checkpoint 旁边（来源：Maxroll 0.5 战役攻略）"
         },
         {
           "id": "poe2_a2_deshar_1",
@@ -1293,7 +1350,7 @@
           "hint": "可选：骷髅那片侧边区域有 Artificer",
           "checkable": true,
           "zoneId": "g2_8",
-          "layoutTip": "【方向】Dekhara 的尸体在塔附近"
+          "layoutTip": "【方向】Fallen Dekhara 在塔附近；找泥泞、湿的侧路"
         },
         {
           "id": "poe2_a2_deshar_2",
@@ -1301,7 +1358,8 @@
           "zone": "Deshar",
           "description": "打 Hunin, Storm Caller 和 Mugin, Frost Bringer，拿 Djinn Barya",
           "checkable": true,
-          "zoneId": "g2_8"
+          "zoneId": "g2_8",
+          "layoutTip": "【方向】Hunin 和 Mugin 是侧边区域里的 2 只秃鹫"
         },
         {
           "id": "poe2_a2_deshar_3",
@@ -1310,7 +1368,8 @@
           "description": "进入 Path of Mourning",
           "checkable": true,
           "zoneId": "g2_8",
-          "nextZoneId": "g2_9_1"
+          "nextZoneId": "g2_9_1",
+          "layoutTip": "【方向】Path of Mourning 入口的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a2_mourning_1",
@@ -1319,7 +1378,8 @@
           "description": "进入 Spires of Deshar",
           "checkable": true,
           "zoneId": "g2_9_1",
-          "nextZoneId": "g2_9_2"
+          "nextZoneId": "g2_9_2",
+          "layoutTip": "【方向】照着大地图上的方向走，出口很好找"
         },
         {
           "id": "poe2_a2_spires_1",
@@ -1327,7 +1387,8 @@
           "zone": "Spires of Deshar",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g2_9_2"
+          "zoneId": "g2_9_2",
+          "layoutTip": "【方向】Waypoint 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a2_spires_2",
@@ -1336,7 +1397,7 @@
           "description": "激活 Sisters of Garukhan 神龛（Lightning Resistance）",
           "checkable": true,
           "zoneId": "g2_9_2",
-          "layoutTip": "【方向】Sisters of Garukhan 雕像走 G 字形路线；Tor Gul 在地图最远端"
+          "layoutTip": "【方向】Sisters of Garukhan 神龛：走 G 字形路线会经过"
         },
         {
           "id": "poe2_a2_spires_3",
@@ -1345,7 +1406,8 @@
           "description": "打 Tor Gul, the Defiler",
           "hint": "走 G 字形路线，或者走到地图最远端",
           "checkable": true,
-          "zoneId": "g2_9_2"
+          "zoneId": "g2_9_2",
+          "layoutTip": "【方向】Tor Gul 在地图最远端"
         },
         {
           "id": "poe2_a2_spires_4",
@@ -1388,7 +1450,8 @@
           "zone": "The Dreadnought",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g2_12_1"
+          "zoneId": "g2_12_1",
+          "layoutTip": "【方向】直线地图，往入口反方向一直走"
         },
         {
           "id": "poe2_a2_dreadnought_2",
@@ -1439,7 +1502,8 @@
           "hint": "可选：Rootdredge Arena 有 Skill Gem ｜ Hanging Tree 有 Ring ｜ 出口附近的 Orok Camp 有 Jeweller's Orb",
           "checkable": true,
           "zoneId": "g3_1",
-          "nextZoneId": "g3_town"
+          "nextZoneId": "g3_town",
+          "layoutTip": "【方向】Ziggurat Encampment 入口的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上；可选的 Orok 营地在出口附近"
         },
         {
           "id": "poe2_a3_town1_1",
@@ -1474,7 +1538,7 @@
           "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g3_3",
-          "layoutTip": "【方向】沿水道边找 Waypoint；跟着蛇找 Venom Crypts 的 Checkpoint；Silverfist 在地图中央"
+          "layoutTip": "【方向】沿水道边找 Waypoint；跟着蛇找 Venom Crypts 的 Checkpoint；Silverfist 在地图中央 ｜ 和地图上的探险者营地 NPC 对话，他们会在小地图上标出下一个区域"
         },
         {
           "id": "poe2_a3_ruins_cp",
@@ -1483,7 +1547,8 @@
           "description": "沿地图走，点亮 Venom Crypts 入口和 Infested Barrens 入口的 Checkpoint",
           "checkable": true,
           "zoneId": "g3_3",
-          "hint": "以后打开地图点 Checkpoint 就能直接传送过去，不用来回走"
+          "hint": "以后打开地图点 Checkpoint 就能直接传送过去，不用来回走",
+          "layoutTip": "【方向】跟着蛇走找到 Venom Crypts 入口（Waypoint 也在它附近）；和探险者营地 NPC 对话会在小地图标出 Infested Barrens"
         },
         {
           "id": "poe2_a3_ruins_2",
@@ -1493,7 +1558,8 @@
           "reward": "2 点 Passive Skill Point",
           "hint": "可选：Jungle Grave 有 Belt",
           "checkable": true,
-          "zoneId": "g3_3"
+          "zoneId": "g3_3",
+          "layoutTip": "【方向】Silverfist 在地图中央"
         },
         {
           "id": "poe2_a3_ruins_3",
@@ -1502,7 +1568,8 @@
           "description": "传送到 Venom Crypts 入口的 Checkpoint，进入 Venom Crypts",
           "checkable": true,
           "zoneId": "g3_3",
-          "nextZoneId": "g3_4"
+          "nextZoneId": "g3_4",
+          "layoutTip": "【方向】Venom Crypts 入口附近就有 Waypoint"
         },
         {
           "id": "poe2_a3_crypts_1",
@@ -1529,7 +1596,8 @@
           "description": "传送到 Infested Barrens 入口的 Checkpoint，进入 Infested Barrens",
           "checkable": true,
           "zoneId": "g3_3",
-          "nextZoneId": "g3_2_1"
+          "nextZoneId": "g3_2_1",
+          "layoutTip": "【方向】和探险者营地 NPC 对话会在小地图标出 Infested Barrens"
         },
         {
           "id": "poe2_a3_barrens_1",
@@ -1538,7 +1606,8 @@
           "description": "点亮 Waypoint",
           "hint": "可选：营地箱子里有 Boots",
           "checkable": true,
-          "zoneId": "g3_2_1"
+          "zoneId": "g3_2_1",
+          "layoutTip": "【方向】Waypoint 在 Alva 旁边"
         },
         {
           "id": "poe2_a3_barrens_2",
@@ -1556,7 +1625,8 @@
           "zone": "Chimeral Wetlands",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g3_5"
+          "zoneId": "g3_5",
+          "layoutTip": "【方向】Waypoint 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a3_wetlands_0",
@@ -1594,7 +1664,7 @@
           "hint": "沿边缘走；如果先找到 Temple of Chaos，就沿对面的边缘走",
           "checkable": true,
           "zoneId": "g3_5",
-          "layoutTip": "【方向】两个任务都在地图边缘：Temple of Chaos 入口（拿 Waypoint）+ Chimera"
+          "layoutTip": "【方向】两件事都在地图边缘：Temple of Chaos 入口 + Chimera"
         },
         {
           "id": "poe2_a3_wetlands_temple",
@@ -1603,7 +1673,8 @@
           "description": "沿边缘找到 Temple of Chaos 入口，点亮旁边的 Checkpoint",
           "checkable": true,
           "zoneId": "g3_5",
-          "hint": "Temple of Chaos 是做 Ascendancy（Trial of Chaos）的地方，现在不用进去；以后要做就用 Waypoint 回 Chimeral Wetlands 传送过来"
+          "hint": "Temple of Chaos 是做 Ascendancy（Trial of Chaos）的地方，现在不用进去；以后要做就用 Waypoint 回 Chimeral Wetlands 传送过来",
+          "layoutTip": "【方向】沿地图边缘找；Ravaged Camp 里的 Lost Temple Logbook 会把 Temple of Chaos 标出来"
         },
         {
           "id": "poe2_a3_wetlands_3",
@@ -1612,7 +1683,8 @@
           "description": "进入 Jiquani's Machinarium（在 Boss Arena 里面）",
           "checkable": true,
           "zoneId": "g3_5",
-          "nextZoneId": "g3_6_1"
+          "nextZoneId": "g3_6_1",
+          "layoutTip": "【方向】Jiquani's Machinarium 入口在 Chimera 的 Boss Arena 后面"
         },
         {
           "id": "poe2_a3_machinarium_1",
@@ -1620,7 +1692,8 @@
           "zone": "Jiquani's Machinarium",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g3_6_1"
+          "zoneId": "g3_6_1",
+          "layoutTip": "【方向】地图是方形的 U 字"
         },
         {
           "id": "poe2_a3_machinarium_3",
@@ -1628,7 +1701,8 @@
           "zone": "Jiquani's Machinarium",
           "description": "召唤 Alva，拿 Small Soul Core，激活 Stone Altar",
           "checkable": true,
-          "zoneId": "g3_6_1"
+          "zoneId": "g3_6_1",
+          "layoutTip": "【方向】Stone Altar 就在 Alva 旁边"
         },
         {
           "id": "poe2_a3_machinarium_4",
@@ -1636,7 +1710,8 @@
           "zone": "Jiquani's Machinarium",
           "description": "再找 2 个 Small Soul Core，激活 Stone Altar",
           "checkable": true,
-          "zoneId": "g3_6_1"
+          "zoneId": "g3_6_1",
+          "layoutTip": "【方向】一共 4 个 Small Soul Core：1 个开 Jiquani's Sanctum 的门，2 个开 Blackjaw 的门或藏宝房"
         },
         {
           "id": "poe2_a3_machinarium_5",
@@ -1656,7 +1731,8 @@
           "description": "跟着红线走到 Jiquani's Sanctum",
           "checkable": true,
           "zoneId": "g3_6_1",
-          "nextZoneId": "g3_6_2"
+          "nextZoneId": "g3_6_2",
+          "layoutTip": "【方向】锁着的出口跟着地上的红线走"
         },
         {
           "id": "poe2_a3_sanctum_1",
@@ -1664,7 +1740,8 @@
           "zone": "Jiquani's Sanctum",
           "description": "点亮 Waypoint，召唤 Alva",
           "checkable": true,
-          "zoneId": "g3_6_2"
+          "zoneId": "g3_6_2",
+          "layoutTip": "【方向】Alva 在起点"
         },
         {
           "id": "poe2_a3_sanctum_2",
@@ -1673,7 +1750,8 @@
           "description": "找 2 个 Medium Soul Core，启动 2 个 Generator（在 V 字形的两个角）",
           "hint": "地图分两边：每边都是找 Core、启动 Generator、回到起点",
           "checkable": true,
-          "zoneId": "g3_6_2"
+          "zoneId": "g3_6_2",
+          "layoutTip": "【方向】两个 Generator 在 V 字形的两个角"
         },
         {
           "id": "poe2_a3_sanctum_3",
@@ -1681,7 +1759,8 @@
           "zone": "Jiquani's Sanctum",
           "description": "在 Alva 旁边激活 Large Soul Core",
           "checkable": true,
-          "zoneId": "g3_6_2"
+          "zoneId": "g3_6_2",
+          "layoutTip": "【方向】回到起点 Alva 旁边"
         },
         {
           "id": "poe2_a3_sanctum_4",
@@ -1689,7 +1768,8 @@
           "zone": "Jiquani's Sanctum",
           "description": "打 Zicoatl, Warden of the Core，拿 Large Soul Core",
           "checkable": true,
-          "zoneId": "g3_6_2"
+          "zoneId": "g3_6_2",
+          "layoutTip": "【方向】Zicoatl 在起点激活 Large Soul Core 后出现"
         },
         {
           "id": "poe2_a3_sanctum_5",
@@ -1706,7 +1786,8 @@
           "zone": "Jungle Ruins",
           "description": "把 Large Soul Core 放进 Stone Altar",
           "checkable": true,
-          "zoneId": "g3_3"
+          "zoneId": "g3_3",
+          "layoutTip": "【方向】Stone Altar 在 Jungle Ruins；放进去后 Matlan Waterways 的入口会升起来"
         },
         {
           "id": "poe2_a3_ruins_6",
@@ -1715,7 +1796,8 @@
           "description": "进入 Matlan Waterways",
           "checkable": true,
           "zoneId": "g3_3",
-          "nextZoneId": "g3_2_2"
+          "nextZoneId": "g3_2_2",
+          "layoutTip": "【方向】入口就是放 Soul Core 后从 Stone Altar 旁升起来的那个"
         },
         {
           "id": "poe2_a3_waterways_1",
@@ -1724,7 +1806,8 @@
           "description": "一路踩 Pressure Plate（压力板），走到地图尽头的机关",
           "checkable": true,
           "zoneId": "g3_2_2",
-          "hint": "1.0 里拉杆换成了压力板，后半段水已经排干"
+          "hint": "1.0 里拉杆换成了压力板，后半段水已经排干",
+          "layoutTip": "【方向】每张图 6–8 个压力板，踩上去自动启动；最后一段水已经排干，直接走过去"
         },
         {
           "id": "poe2_a3_waterways_2",
@@ -1733,7 +1816,8 @@
           "description": "进入 Azak Bog（从 Matlan Waterways 分出去）",
           "checkable": true,
           "zoneId": "g3_2_2",
-          "nextZoneId": "g3_7"
+          "nextZoneId": "g3_7",
+          "layoutTip": "【方向】Azak Bog 是 Waterways 侧边的入口；入口旁有 Ravaged Corpse（可选：召唤 Servi 拿 Rare Belt）"
         },
         {
           "id": "poe2_a3_bog_1",
@@ -1742,7 +1826,8 @@
           "description": "点亮 Waypoint",
           "hint": "可选：Flameskin Ritual（25% Rarity / Fire Resistance，在中央附近）",
           "checkable": true,
-          "zoneId": "g3_7"
+          "zoneId": "g3_7",
+          "layoutTip": "【方向】Waypoint 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a3_bog_2",
@@ -1752,7 +1837,7 @@
           "reward": "+30 Spirit",
           "checkable": true,
           "zoneId": "g3_7",
-          "layoutTip": "【方向】Arena 和 Waypoint 大致指向 Ignagduk；火焰仪式的 NPC 也指向她"
+          "layoutTip": "【方向】Arena 和 Waypoint 大致指向 Ignagduk；火焰仪式的 NPC 也指向她 ｜ Boss Arena 一定在地图右上（朝向取决于你从哪边进来）"
         },
         {
           "id": "poe2_a3_bog_3",
@@ -1795,7 +1880,8 @@
           "zone": "Drowned City",
           "description": "点亮 Waypoint，召唤 Oswald",
           "checkable": true,
-          "zoneId": "g3_8"
+          "zoneId": "g3_8",
+          "layoutTip": "【方向】布局固定，和 Utzaal 一样；过了带 Checkpoint 的桥会有一群 Crawler 伏击"
         },
         {
           "id": "poe2_a3_drowned_2",
@@ -1804,7 +1890,8 @@
           "description": "进入 Molten Vault",
           "checkable": true,
           "zoneId": "g3_8",
-          "nextZoneId": "g3_9"
+          "nextZoneId": "g3_9",
+          "layoutTip": "【方向】Molten Vault 入口的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a3_vault_1",
@@ -1812,7 +1899,8 @@
           "zone": "Molten Vault",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g3_9"
+          "zoneId": "g3_9",
+          "layoutTip": "【方向】Waypoint 的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a3_vault_2",
@@ -1821,7 +1909,8 @@
           "description": "拉 Lever，再拉 Sluice Gate Lever，打 Mektul, the Forgemaster，拿 Hammer of Kamasa",
           "hint": "可选：现在做或以后做都行；打完找 Oswald 解锁 Reforging Bench",
           "checkable": true,
-          "zoneId": "g3_9"
+          "zoneId": "g3_9",
+          "layoutTip": "【方向】先找一大锅熔化的金子，拉旁边的 Lever 开路；顺着金水流的方向走，走到死路就进旁边的小房间绕；一直跟着金水到 Boss 场地，拉 Sluice Gate Lever，坐升降机下去打 Mektul（来源：Maxroll 0.5 战役攻略）"
         },
         {
           "id": "poe2_a3_vault_3",
@@ -1830,7 +1919,8 @@
           "description": "用 Waypoint 去 Drowned City，进入 Apex of Filth",
           "checkable": true,
           "zoneId": "g3_9",
-          "nextZoneId": "g3_11"
+          "nextZoneId": "g3_11",
+          "layoutTip": "【方向】Apex of Filth 入口的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a3_apex_1",
@@ -1838,7 +1928,8 @@
           "zone": "Apex of Filth",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g3_11"
+          "zoneId": "g3_11",
+          "layoutTip": "【方向】过了带 Checkpoint 的瓶颈口，再去后面的角落找（蘑菇和 Cauldron 也在那边）"
         },
         {
           "id": "poe2_a3_apex_2",
@@ -1847,7 +1938,8 @@
           "description": "打 Queen of Filth（在地图尽头），拿 Temple Door Idol",
           "hint": "可选：在图里找 3 个蘑菇交给 Cauldron，换 Quality Flask",
           "checkable": true,
-          "zoneId": "g3_11"
+          "zoneId": "g3_11",
+          "layoutTip": "【方向】Queen of Filth 在地图尽头"
         },
         {
           "id": "poe2_a3_apex_3",
@@ -1883,31 +1975,33 @@
           "description": "爬两次楼梯（在金字塔的角上），打 Ketzuli, High Priest of the Sun",
           "checkable": true,
           "zoneId": "g3_12",
-          "layoutTip": "【方向】出口在角落；看看中央周围的裂缝"
+          "layoutTip": "【方向】出口在角落；看看中央周围的裂缝 ｜ 每一层都是三角形，最远的那个角一半机会是对的，先去那里看"
         },
         {
           "id": "poe2_a3_kopec_2",
           "type": "npc_quest",
           "zone": "Temple of Kopec",
-          "description": "召唤 Alva，查看平台，进入 Gateway",
+          "description": "找 Alva 对话，等她讲完剧情（会回到 Ziggurat Encampment）",
           "checkable": true,
-          "zoneId": "g3_12"
+          "zoneId": "g3_12",
+          "layoutTip": "【方向】她说 \"wait\" 时可以直接开 Portal 回城，省时间"
         },
         {
           "id": "poe2_a3_kopec_3",
           "type": "waypoint",
-          "zone": "Temple of Kopec",
-          "description": "点亮 Waypoint（在 Gateway 后面），下楼梯",
+          "zone": "Ziggurat Encampment",
+          "description": "走进城里的 Gateway，下楼梯",
           "checkable": true,
-          "zoneId": "g3_12"
+          "zoneId": "g3_town",
+          "layoutTip": "【方向】Gateway 在 Alva 那里（楼下）"
         },
         {
           "id": "poe2_a3_kopec_4",
           "type": "navigation",
-          "zone": "Temple of Kopec",
-          "description": "进入 Utzaal",
+          "zone": "Ziggurat Encampment",
+          "description": "沿楼梯往下走，进入 Utzaal",
           "checkable": true,
-          "zoneId": "g3_12",
+          "zoneId": "g3_town",
           "nextZoneId": "g3_14"
         },
         {
@@ -1916,7 +2010,8 @@
           "zone": "Utzaal",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g3_14"
+          "zoneId": "g3_14",
+          "layoutTip": "【方向】布局和 Drowned City 一样"
         },
         {
           "id": "poe2_a3_utzaal_2",
@@ -1925,7 +2020,8 @@
           "description": "跟着战吼声走，打 Viper Napuatzi",
           "hint": "路上杀 Goliath 拿 Sacrificial Heart（下一张图也会掉）",
           "checkable": true,
-          "zoneId": "g3_14"
+          "zoneId": "g3_14",
+          "layoutTip": "【方向】跟着铺好的路走，直接到 Viper Napuatzi"
         },
         {
           "id": "poe2_a3_utzaal_3",
@@ -1934,7 +2030,8 @@
           "description": "进入 Aggorat",
           "checkable": true,
           "zoneId": "g3_14",
-          "nextZoneId": "g3_16"
+          "nextZoneId": "g3_16",
+          "layoutTip": "【方向】Aggorat 入口的位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
         },
         {
           "id": "poe2_a3_aggorat_1",
@@ -1942,7 +2039,8 @@
           "zone": "Aggorat",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g3_16"
+          "zoneId": "g3_16",
+          "layoutTip": "【方向】广场上喊话的人会告诉你方向；金字塔边缘是 Boss"
         },
         {
           "id": "poe2_a3_aggorat_2",
@@ -1951,7 +2049,7 @@
           "description": "杀 Goliath 拿 Sacrificial Heart（还没有的话），找到广场的祭坛",
           "checkable": true,
           "zoneId": "g3_16",
-          "layoutTip": "【方向】跟着声音走到广场和 Checkpoint；从广场按 Y 字形找 Blood Sacrifice"
+          "layoutTip": "【方向】跟着声音走到广场和 Checkpoint；从广场按 Y 字形找 Blood Sacrifice ｜ Sacrificial Altar 在地图右上"
         },
         {
           "id": "poe2_a3_aggorat_3",
@@ -1961,7 +2059,8 @@
           "reward": "2 点 Passive Skill Point",
           "hint": "祭坛在广场上方，直路常被挡住",
           "checkable": true,
-          "zoneId": "g3_16"
+          "zoneId": "g3_16",
+          "layoutTip": "【方向】Blood Sacrifice 祭坛在地图右上"
         },
         {
           "id": "poe2_a3_aggorat_4",
@@ -1970,7 +2069,8 @@
           "description": "进入 Black Chambers（在 Blood Sacrifice 的右边或左下）",
           "checkable": true,
           "zoneId": "g3_16",
-          "nextZoneId": "g3_17"
+          "nextZoneId": "g3_17",
+          "layoutTip": "【方向】The Black Chambers 入口在地图左上"
         },
         {
           "id": "poe2_a3_chambers_1",
@@ -1978,7 +2078,8 @@
           "zone": "Black Chambers",
           "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g3_17"
+          "zoneId": "g3_17",
+          "layoutTip": "【方向】几个迷宫用桥连起来"
         },
         {
           "id": "poe2_a3_chambers_2",
@@ -1987,7 +2088,8 @@
           "description": "打 Doryani, Royal Thaumaturge 和 Doryani's Triumph",
           "hint": "这张图是几个用桥连起来的迷宫",
           "checkable": true,
-          "zoneId": "g3_17"
+          "zoneId": "g3_17",
+          "layoutTip": "【方向】在 Black Chambers 里找 Testing Pit，进去就开打 Doryani（来源：Maxroll 0.5 战役攻略）"
         },
         {
           "id": "poe2_a3_chambers_3",
@@ -2422,7 +2524,7 @@
     "version": "1.0-shadow-zh-patch1.1.0",
     "game": "poe2",
     "basedOn": "XileHUD route via Hindukash/poe2-leveling-overlay",
-    "layoutTipsSource": "Direction hints translated from Lailloken/Exile-UI leveling guide (MIT License, Copyright (c) Lailloken); Act 4 adds Mobalytics Campaign Layout Guide Act 4; Act 1 adds GuyThatDies' 1.0 Act 1 guide",
+    "layoutTipsSource": "Post-rework sources only: domistae PoE2 Leveling Guide 0.5.5 visual cues (https://domistae.github.io/poe2-leveling/), Exile-UI 1.0 leveling guide, GuyThatDies' 1.0 Act 1 guide; Act 4 also Mobalytics Campaign Layout Guide Act 4. Places with no post-rework source say so. Plus Maxroll campaign walkthrough (updated for 0.5, 2026-06-02).",
     "patchNotes": "Checked against https://pathofexile2.com/community/post/683 (Content Update 1.0.0) | 1.1.0: Acts 2-3 rebuilt for the 0.5+/1.0 layout (single Dreadnought, new Act 3 order, Waterways pressure plates); pre-rework Mobalytics tips removed from Acts 1-3."
   },
   "stepTypes": {
