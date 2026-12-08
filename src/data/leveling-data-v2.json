@@ -5,6 +5,24 @@
       "actName": "Grelwood",
       "steps": [
         {
+          "id": "shadow_a1_dagger1",
+          "type": "quest",
+          "zone": "The Riverbank",
+          "description": "从僵尸身上拿 Dagger，先别装备！",
+          "checkable": true,
+          "zoneId": "g1_1",
+          "hint": "装备了就拿不到第二把"
+        },
+        {
+          "id": "shadow_a1_dagger2",
+          "type": "quest",
+          "zone": "The Riverbank",
+          "description": "按 Esc 选在 Checkpoint 重生，会再拿到第二把 Dagger",
+          "checkable": true,
+          "zoneId": "g1_1",
+          "hint": "两把都拿到以后再装备"
+        },
+        {
           "id": "shadow_a1_start",
           "type": "quest",
           "zone": "The Riverbank",
