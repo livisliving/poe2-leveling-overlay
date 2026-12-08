@@ -2,7 +2,7 @@ import { app, BrowserWindow, dialog, globalShortcut, ipcMain, Menu, nativeImage,
 import * as fs from 'fs';
 import * as path from 'path';
 import { ClientLogWatcher, findClientTxt, LogEvent } from './clientLog';
-import { ACTS, STEP_TYPES, activeGuide, activeGuideInfo, applyZoneEntered, campaignGroup, completeNext, isIgnoredArea, lookupZone, undoLast, validateGuide, GuideState } from './guide';
+import { ACTS, STEP_TYPES, activeGuide, activeGuideInfo, applyZoneEntered, campaignGroup, completeNext, isIgnoredArea, lookupZone, undoLast, validateGuide, AutoBatch, GuideState } from './guide';
 import { GuideStore } from './guideStore';
 import { Updater } from './updater';
 import { Recorder, draftActsFromRecordings } from './recorder';
@@ -86,12 +86,22 @@ function broadcast() {
   }
 }
 
+// The last batch of steps a zone change ticked (kept in memory only; it is short-lived and
+// belongs to the character that was active when it happened).
+let lastAuto: (AutoBatch & { characterId: string | null }) | null = null;
+
 function guideState(): GuideState {
   const g = store.get().guide;
-  return { currentAct: g.currentAct, completed: new Set(g.completed) };
+  const mine = lastAuto && lastAuto.characterId === store.get().activeCharacterId ? lastAuto : null;
+  return { currentAct: g.currentAct, completed: new Set(g.completed), lastAuto: mine };
+}
+
+function keepLastAuto(state: GuideState) {
+  lastAuto = state.lastAuto ? { ...state.lastAuto, characterId: store.get().activeCharacterId } : null;
 }
 
 function saveGuide(state: GuideState) {
+  keepLastAuto(state);
   store.update((s) => {
     s.guide.currentAct = Math.max(0, Math.min(state.currentAct, ACTS.length - 1));
     s.guide.completed = [...state.completed];
@@ -126,11 +136,13 @@ function onLogEvent(event: LogEvent) {
   const zone = lookupZone(event.areaCode)
     ?? (group ? { id: event.areaCode.toLowerCase(), name: `New zone ${event.areaCode}`, act: 0 } : null);
   if (!zone) return; // maps, endgame areas, anything that isn't campaign
+  const fromZone = store.get().lastZone?.id ?? null;
   store.update((s) => { s.lastZone = zone; });
   // No character loaded yet: show the zone, but don't move anyone's guide.
   if (store.get().activeCharacterId && store.get().guide.autoAdvance) {
     const state = guideState();
-    if (applyZoneEntered(state, zone.id, store.get().guide.catchUp)) saveGuide(state);
+    if (applyZoneEntered(state, zone.id, store.get().guide.catchUp, fromZone)) saveGuide(state);
+    else keepLastAuto(state);
   }
   broadcast();
 }
@@ -373,21 +385,23 @@ function registerIpc() {
   });
 
   const guideAction = (fn: (st: GuideState) => boolean) => { const st = guideState(); if (fn(st)) { saveGuide(st); broadcast(); } };
-  ipcMain.handle('guide:toggleStep', (_e, id: string) => guideAction((st) => {
+  // Manual edits become the last change, so a later undo or walk-back must not replay an older batch.
+  const manualAction = (fn: (st: GuideState) => boolean) => guideAction((st) => { st.lastAuto = null; return fn(st); });
+  ipcMain.handle('guide:toggleStep', (_e, id: string) => manualAction((st) => {
     if (st.completed.has(id)) st.completed.delete(id); else st.completed.add(id);
     return true;
   }));
-  ipcMain.handle('guide:setAct', (_e, index: number) => guideAction((st) => {
+  ipcMain.handle('guide:setAct', (_e, index: number) => manualAction((st) => {
     if (!Number.isInteger(index) || index < 0 || index >= ACTS.length) return false;
     st.currentAct = index; return true;
   }));
   ipcMain.handle('guide:next', () => guideAction(completeNext));
   ipcMain.handle('guide:prev', () => guideAction(undoLast));
-  ipcMain.handle('guide:resetAct', () => guideAction((st) => {
+  ipcMain.handle('guide:resetAct', () => manualAction((st) => {
     for (const step of ACTS[st.currentAct].steps) st.completed.delete(step.id);
     return true;
   }));
-  ipcMain.handle('guide:resetAll', () => guideAction((st) => { st.completed.clear(); st.currentAct = 0; return true; }));
+  ipcMain.handle('guide:resetAll', () => manualAction((st) => { st.completed.clear(); st.currentAct = 0; return true; }));
 
   ipcMain.handle('build:import', async (_e, input: string) => {
     if (typeof input !== 'string' || !input.trim()) return { ok: false, error: '先粘贴 PoB 代码或 build 攻略链接。' };

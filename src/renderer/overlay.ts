@@ -21,6 +21,12 @@ async function ovInit() {
   $('#btnTree').onclick = () => api.invoke('window:toggleTree');
   $('#btnSettings').onclick = () => api.invoke('window:openSettings');
   $('#btnHide').onclick = () => api.invoke('window:hideOverlay');
+  // The rail starts collapsed every time the overlay opens; the chevron opens and closes it.
+  $('#btnRail').onclick = () => {
+    const collapsed = $('#rail').classList.toggle('collapsed');
+    $('#btnRail').setAttribute('aria-expanded', String(!collapsed));
+    $('#btnRail').title = collapsed ? '展开按钮栏' : '收起按钮栏';
+  };
   document.querySelectorAll<HTMLButtonElement>('.rail .tabs button').forEach((b) => {
     b.onclick = () => api.invoke('settings:patch', { overlayTab: b.dataset.tab });
   });

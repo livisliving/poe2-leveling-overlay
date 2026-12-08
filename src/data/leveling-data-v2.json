@@ -90,10 +90,9 @@
           "type": "quest",
           "zone": "Clearfell",
           "zoneId": "g1_2",
-          "description": "去 Mysterious Campsite 开 Abandoned Stash：Level 1 Uncut Skill Gem 切成 Viper Strike",
+          "description": "去 Mysterious Campsite 开 Abandoned Stash，拿 Level 1 Uncut Skill Gem 先留着",
           "checkable": true,
-          "hint": "营火旁边的宝箱",
-          "gemLevel": 1,
+          "hint": "营火旁边的宝箱 ｜ 不用切 Viper Strike：Freezing Trap + Shrapnel Trap + Shroud 就够了",
           "layoutTip": "【方向】Clearfell 右侧是 Mud Burrow 入口和 Waypoint；Abandoned Stash 在地图另一侧，正对 Mud Burrow 的方向（来源：Maxroll 0.5 战役攻略）"
         },
         {
@@ -201,7 +200,7 @@
           "zoneId": "g1_5",
           "description": "Rust King 掉的 Level 3 Uncut Skill Gem → 切成 Concussive Trap，绑到 Weapon Set 2",
           "checkable": true,
-          "hint": "连招：Shrapnel Trap → Freezing Trap → Concussive Trap",
+          "hint": "清怪：Freezing Trap → Concussive Trap ｜ 打 Boss：Shrapnel Trap → Freezing Trap",
           "gemLevel": 3
         },
         {
@@ -529,7 +528,7 @@
           "reward": "+30 Spirit",
           "checkable": true,
           "zoneId": "g1_12",
-          "hint": "拿 Gembloom Skull（+30 Spirit）和 Level 4 Uncut Spirit Gem（角色 10 级可装）",
+          "hint": "拿 Gembloom Skull（+30 Spirit）和 Level 4 Uncut Spirit Gem（角色 10 级可装）→ 切成 Herald of Ice（占 30 Spirit）",
           "layoutTip": "【方向】3 个小 Ritual 做完后，回到中间的大 Ritual Altar"
         },
         {
@@ -584,6 +583,7 @@
           "zone": "Ogham Farmlands",
           "description": "可选：找到 Crop Circle，打 Vargir, the Feral Mutt 和一群狗，拿 Level 4 Skill Gem（角色 10 级可装）",
           "optionalNote": "Crop Circle 藏在庄稼里",
+          "hint": "这颗 Level 4 Uncut Skill Gem 用来把 Freezing Trap 升到 4 级（build 里没有 4 级要切的新技能）",
           "checkable": true,
           "zoneId": "g1_13_1",
           "layoutTip": "【方向】Crop Circle 藏在庄稼里，位置暂无改动后（0.5 之后）的位置资料，你在游戏里看到在哪告诉我，我补上"
@@ -705,33 +705,6 @@
           "layoutTip": "【方向】Checkpoint 附近吊着一个人（Gallows），拉他身上的绳子"
         },
         {
-          "id": "poe2_a1_ramparts_3",
-          "type": "town",
-          "zone": "The Manor Ramparts",
-          "description": "开 Portal 回 Clearfell Encampment",
-          "checkable": true,
-          "zoneId": "g1_14",
-          "nextZoneId": "g1_town"
-        },
-        {
-          "id": "poe2_a1_town6_1",
-          "type": "npc_quest",
-          "zone": "Clearfell Encampment",
-          "description": "找 Leitis 对话",
-          "reward": "Level 5 Skill Gem（角色 14 级可装）",
-          "checkable": true,
-          "zoneId": "g1_town"
-        },
-        {
-          "id": "poe2_a1_town6_2",
-          "type": "waypoint",
-          "zone": "Clearfell Encampment",
-          "description": "用 Waypoint 去 The Manor Ramparts",
-          "checkable": true,
-          "zoneId": "g1_town",
-          "nextZoneId": "g1_14"
-        },
-        {
           "id": "poe2_a1_ramparts_4",
           "type": "navigation",
           "zone": "The Manor Ramparts",
@@ -770,6 +743,16 @@
           "checkable": true,
           "zoneId": "g1_15",
           "nextZoneId": "g1_town"
+        },
+        {
+          "id": "poe2_a1_town6_1",
+          "type": "npc_quest",
+          "zone": "Clearfell Encampment",
+          "description": "找 Leitis 对话",
+          "reward": "Level 5 Skill Gem（角色 14 级可装）",
+          "hint": "可以切成 Whispers of the Damned（视频：冷却次数够了再加）；不想多一个按键就用来把 Freezing Trap 升到 5 级 ｜ 不用在 Ramparts 中途专门回城拿，打完 Count Geonor 回城时一起拿",
+          "checkable": true,
+          "zoneId": "g1_town"
         },
         {
           "id": "poe2_a1_town7_1",
@@ -1030,7 +1013,7 @@
           "type": "navigation",
           "zone": "The Ardura Caravan",
           "description": "用 Desert Map 去 Trial of the Sekhemas，点亮 Waypoint 后回城",
-          "hint": "可选：做 Trial 拿 Ascendancy，现在做或以后做都行 ｜ 1.0 新增：在 Trial of the Sekhemas 里第一次打 Rattlecage, the Earthbreaker 必掉 Uncut Spirit Gem",
+          "hint": "可选：做 Trial 拿 Ascendancy，现在做或以后做都行；升华选 Infiltrator，第一点拿 Expert Planning（30% 冷却恢复，Shroud 配 Second Wind III 能连闪 4 次）｜ 1.0 新增：在 Trial of the Sekhemas 里第一次打 Rattlecage, the Earthbreaker 必掉 Uncut Spirit Gem，先留着，等有 Dart Trap 和第二份 30 Spirit 再切 Trail of Caltrops（要 8 级 Uncut Spirit Gem，角色 26 级）",
           "checkable": true,
           "zoneId": "g2_town",
           "nextZoneId": "g2_town"
@@ -1486,7 +1469,8 @@
           "zone": "The Ardura Caravan",
           "description": "找 Asala 对话，前往第三章",
           "checkable": true,
-          "zoneId": "g2_town"
+          "zoneId": "g2_town",
+          "nextZoneId": "g3_1"
         }
       ]
     },
@@ -1673,7 +1657,7 @@
           "description": "沿边缘找到 Temple of Chaos 入口，点亮旁边的 Checkpoint",
           "checkable": true,
           "zoneId": "g3_5",
-          "hint": "Temple of Chaos 是做 Ascendancy（Trial of Chaos）的地方，现在不用进去；以后要做就用 Waypoint 回 Chimeral Wetlands 传送过来",
+          "hint": "Temple of Chaos 是做 Ascendancy（Trial of Chaos）的地方，现在不用进去；以后要做就用 Waypoint 回 Chimeral Wetlands 传送过来 ｜ 升华点：上排 Stolen Sight、Perfect Crime；想用 Caltrops 练级技巧要走下排拿 The Lord's Labyrinth（Dart Trap）",
           "layoutTip": "【方向】沿地图边缘找；Ravaged Camp 里的 Lost Temple Logbook 会把 Temple of Chaos 标出来"
         },
         {
@@ -1835,6 +1819,7 @@
           "zone": "Azak Bog",
           "description": "打 Ignagduk, the Bog Witch，拿 Ghastly Spear",
           "reward": "+30 Spirit",
+          "hint": "第二份 30 Spirit：有 Dart Trap 就开 Trail of Caltrops（26 级），还没有就可以开 Scrap Collector",
           "checkable": true,
           "zoneId": "g3_7",
           "layoutTip": "【方向】Arena 和 Waypoint 大致指向 Ignagduk；火焰仪式的 NPC 也指向她 ｜ Boss Arena 一定在地图右上（朝向取决于你从哪边进来）"
@@ -2114,7 +2099,8 @@
           "zone": "Ziggurat Encampment",
           "description": "找 Doryani 对话（看过场动画），再找 Alva 对话，前往第四章",
           "checkable": true,
-          "zoneId": "g3_town"
+          "zoneId": "g3_town",
+          "nextZoneId": "g4_town"
         }
       ]
     },

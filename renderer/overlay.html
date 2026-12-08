@@ -8,7 +8,8 @@
 </head>
 <body>
   <div class="panel" id="panel">
-    <aside class="rail drag">
+    <aside class="rail drag collapsed" id="rail">
+      <button class="railtoggle" id="btnRail" title="展开按钮栏" aria-expanded="false" aria-controls="rail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <div class="handle" title="按住拖动，移动提醒框"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/></svg><span class="lbl">拖动</span></div>
       <nav class="tabs nodrag" aria-label="提醒框分页">
         <button data-tab="guide" title="路线"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-8a3.5 3.5 0 0 1 0-7H12"/></svg><span class="lbl">路线</span></button>

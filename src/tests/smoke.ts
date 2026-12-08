@@ -45,6 +45,31 @@ app.whenReady().then(async () => {
   await wait(1500);
   await shot('1-overlay-guide', 'overlay.html');
 
+  // Side rail starts collapsed; the chevron opens it.
+  const ov = byFile('overlay.html');
+  const railCollapsed = () => ov?.webContents.executeJavaScript(`document.getElementById('rail').classList.contains('collapsed')`);
+  if (!(await railCollapsed())) errors.push('rail should start collapsed');
+  await ov?.webContents.executeJavaScript(`document.getElementById('btnRail').click()`);
+  await wait(300);
+  if (await railCollapsed()) errors.push('chevron did not open the rail');
+  await shot('1b-overlay-rail-open', 'overlay.html');
+  await ov?.webContents.executeJavaScript(`document.getElementById('btnRail').click()`);
+  await wait(300);
+  if (!(await railCollapsed())) errors.push('chevron did not close the rail');
+
+  // Misclick: town -> Clearfell ticks the route, walking straight back to town unticks it again.
+  const done = async () => (await ov?.webContents.executeJavaScript(`api.invoke('state:get')`))?.settings.guide.completed.length;
+  const before = await done();
+  fs.appendFileSync(logFile, line('G1_2'));
+  await wait(1200);
+  const afterMisclick = await done();
+  fs.appendFileSync(logFile, line('G1_TOWN'));
+  await wait(1200);
+  const afterBack = await done();
+  console.log(`misclick check: before=${before} afterMisclick=${afterMisclick} afterBack=${afterBack}`);
+  if (!(afterMisclick > before)) errors.push(`entering the next zone ticked nothing (${before} -> ${afterMisclick})`);
+  if (afterBack !== before) errors.push(`walking back did not restore the steps (${before} -> ${afterBack})`);
+
   const ids = Object.entries(nodeLookupPoe2v44).filter(([, n]) => n.k === 'Notable').slice(0, 6).map(([id]) => id);
   const xml = `<PathOfBuilding2><Build level="40" className="Mercenary" ascendClassName="Witchhunter"/>
     <Tree><Spec title="Act 1" nodes="${ids.slice(0, 3).join(',')}"/><Spec title="Act 2" nodes="${ids.join(',')}"/></Tree>

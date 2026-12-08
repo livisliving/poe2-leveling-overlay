@@ -5,7 +5,7 @@ import * as os from 'os';
 import * as path from 'path';
 import * as zlib from 'zlib';
 import { parseLogLine, ClientLogWatcher, LogEvent } from '../main/clientLog';
-import { ACTS, applyZoneEntered, builtInGuide, campaignGroup, completeNext, currentStepIndex, lookupZone, setActiveGuide, undoLast, validateGuide } from '../main/guide';
+import { ACTS, MISCLICK_WINDOW_MS, applyZoneEntered, builtInGuide, campaignGroup, completeNext, currentStepIndex, lookupZone, setActiveGuide, undoLast, validateGuide, GuideState } from '../main/guide';
 import { Recorder, draftActsFromRecordings } from '../main/recorder';
 import { GuideStore } from '../main/guideStore';
 import { createCharacter, deleteCharacter, onLevelUp, onNamedInLog, onNewCharacterStart, startWithoutCharacter, switchTo } from '../main/characters';
@@ -127,6 +127,113 @@ async function main() {
     const firstZoneAct2 = ACTS[1].steps[0].zoneId;
     assert.ok(applyZoneEntered(st, firstZoneAct2, true));
     assert.strictEqual(st.currentAct, 1);
+  });
+
+  await test('a town trip does not catch up to a later "back to town" step', () => {
+    // Cemetery -> Hunting Grounds, then portal to town for the waypoint before Freythorn.
+    const steps = ACTS[0].steps;
+    const intoHunting = steps.findIndex((s) => s.nextZoneId === 'g1_11');
+    const freythornHome = steps.findIndex((s, i) => i > intoHunting && s.zoneId === 'g1_12' && s.nextZoneId === 'g1_town');
+    assert.ok(intoHunting !== -1 && freythornHome !== -1, 'route has the Hunting Grounds / Freythorn part');
+    const st: GuideState = { currentAct: 0, completed: new Set(steps.slice(0, intoHunting).map((s) => s.id)) };
+    assert.ok(applyZoneEntered(st, 'g1_11', true, 'g1_7', 0), 'entering Hunting Grounds ticks the cemetery');
+    const done = st.completed.size;
+    assert.ok(!applyZoneEntered(st, 'g1_town', true, 'g1_11', 10_000), 'town visit changes nothing');
+    assert.strictEqual(st.completed.size, done);
+    assert.ok(!st.completed.has(steps[freythornHome].id), 'Freythorn is still ahead');
+    // Back out, through Freythorn, and home for real: the town step is the next one then.
+    applyZoneEntered(st, 'g1_11', true, 'g1_town', 20_000);
+    assert.ok(applyZoneEntered(st, 'g1_12', true, 'g1_11', 30_000));
+    assert.ok(applyZoneEntered(st, 'g1_town', true, 'g1_12', 40_000));
+    assert.ok(st.completed.has(steps[freythornHome].id), 'the real trip home is ticked');
+  });
+
+  await test('Ogham Village: waypoint, portal home, waypoint back keeps the progress', () => {
+    const steps = ACTS[0].steps;
+    const toVillage = steps.findIndex((s) => s.zoneId === 'g1_13_1' && s.nextZoneId === 'g1_13_2');
+    const st: GuideState = { currentAct: 0, completed: new Set(steps.slice(0, toVillage).map((s) => s.id)) };
+    applyZoneEntered(st, 'g1_13_2', true, 'g1_13_1', 0);
+    assert.ok(applyZoneEntered(st, 'g1_town', true, 'g1_13_2', 6_000), 'portal home ticks the village waypoint');
+    const home = steps.findIndex((s, i) => i > toVillage && s.zoneId === 'g1_13_2' && s.nextZoneId === 'g1_town');
+    assert.ok(st.completed.has(steps[home].id));
+    // 36 s later, back to the village by waypoint: the route's next move, not a misclick.
+    applyZoneEntered(st, 'g1_13_2', true, 'g1_town', 42_000);
+    assert.ok(st.completed.has(steps[home].id), 'village steps stay ticked');
+    const back = steps.findIndex((s, i) => i > home && s.zoneId === 'g1_town' && s.nextZoneId === 'g1_13_2');
+    assert.ok(st.completed.has(steps[back].id), 'the waypoint trip back is ticked');
+  });
+
+  await test('walking the whole route never unticks a step (quick zone changes)', () => {
+    // Every navigation step of every act, 10 s apart: nothing may be taken back as a misclick.
+    const st: GuideState = { currentAct: 0, completed: new Set<string>() };
+    let here = ACTS[0].steps[0].zoneId;
+    let t = 0;
+    for (let a = 0; a < ACTS.length; a++) {
+      for (const s of ACTS[a].steps) {
+        if (!s.nextZoneId) continue;
+        if (st.currentAct !== a) break; // moved on to the next act already
+        t += 10_000;
+        applyZoneEntered(st, s.nextZoneId, true, here, t);
+        here = s.nextZoneId;
+        const gemWait = (s.gemLevel || 0) > 1;
+        assert.ok(gemWait || st.completed.has(s.id), `act ${a + 1}: "${s.id}" (${s.zoneId} -> ${s.nextZoneId}) got unticked or skipped`);
+      }
+    }
+    assert.strictEqual(st.currentAct, ACTS.length - 1, 'reached the last act');
+  });
+
+  await test('walking straight back after a misclick unticks that zone change', () => {
+    const st: GuideState = { currentAct: 0, completed: new Set<string>() };
+    // Riverbank -> Clearfell by mistake (catch-up ticks several steps), then right back.
+    assert.ok(applyZoneEntered(st, 'g1_2', true, 'g1_1', 1_000));
+    assert.ok(st.completed.size > 0, 'the misclick ticked steps');
+    assert.ok(applyZoneEntered(st, 'g1_1', true, 'g1_2', 1_000 + 20_000));
+    assert.strictEqual(st.completed.size, 0, 'all of them are open again');
+    assert.strictEqual(st.lastAuto, null);
+    // Leaving for real afterwards ticks them again.
+    assert.ok(applyZoneEntered(st, 'g1_2', true, 'g1_1', 1_000 + 60_000));
+    assert.ok(st.completed.size > 0);
+  });
+
+  await test('going back to the old zone later does not untick anything', () => {
+    const st: GuideState = { currentAct: 0, completed: new Set<string>() };
+    assert.ok(applyZoneEntered(st, 'g1_town', true, 'g1_1', 0));
+    const done = st.completed.size;
+    applyZoneEntered(st, 'g1_1', true, 'g1_town', MISCLICK_WINDOW_MS + 1);
+    assert.strictEqual(st.completed.size, done);
+  });
+
+  await test('undo takes back a whole zone change, then single steps', () => {
+    const st: GuideState = { currentAct: 0, completed: new Set<string>() };
+    assert.ok(applyZoneEntered(st, 'g1_2', true, 'g1_1', 0));
+    assert.ok(st.completed.size > 1, 'the zone change ticked more than one step');
+    assert.ok(undoLast(st));
+    assert.strictEqual(st.completed.size, 0, 'one undo restores the whole batch');
+    completeNext(st); completeNext(st);
+    undoLast(st);
+    assert.strictEqual(st.completed.size, 1, 'after manual ticks, undo goes back one step');
+  });
+
+  await test('a manual tick after a zone change makes undo skip the batch', () => {
+    const st: GuideState = { currentAct: 0, completed: new Set<string>() };
+    applyZoneEntered(st, 'g1_town', true, 'g1_1', 0);
+    const afterZone = st.completed.size;
+    completeNext(st);
+    undoLast(st);
+    assert.strictEqual(st.completed.size, afterZone, 'only the manual tick was undone');
+    // and walking back no longer replays the old batch
+    applyZoneEntered(st, 'g1_1', true, 'g1_town', 1_000);
+    assert.strictEqual(st.completed.size, afterZone);
+  });
+
+  await test('walking back after a misclick into the next act returns to the old act', () => {
+    const st: GuideState = { currentAct: 0, completed: new Set(ACTS[0].steps.map((s) => s.id)) };
+    const firstZoneAct2 = ACTS[1].steps[0].zoneId;
+    const lastZoneAct1 = ACTS[0].steps[ACTS[0].steps.length - 1].zoneId;
+    assert.ok(applyZoneEntered(st, firstZoneAct2, true, lastZoneAct1, 0));
+    assert.strictEqual(st.currentAct, 1);
+    assert.ok(applyZoneEntered(st, lastZoneAct1, true, firstZoneAct2, 5_000));
+    assert.strictEqual(st.currentAct, 0);
   });
 
   await test('picks gem set by act / level', () => {

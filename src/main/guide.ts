@@ -122,6 +122,11 @@ function titleCase(s: string) {
   return s.split(' ').map((w, i) => (i > 0 && SMALL_WORDS.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
 }
 
+/** Act and interlude towns: g1_town, p2_town, g_endgame_town, ... */
+export function isTown(zoneId: string) {
+  return /_town$/i.test(zoneId);
+}
+
 export function isIgnoredArea(areaCode: string) {
   return /^(hideout|map|sanctum|trial|labyrinth)/i.test(areaCode);
 }
@@ -154,23 +159,82 @@ export function isBuiltInZone(areaCode: string) {
 
 const same = (a?: string, b?: string) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
 
-export interface GuideState { currentAct: number; completed: Set<string> }
+/** The steps one zone change ticked by itself, so a misclick can be taken back as a whole. */
+export interface AutoBatch {
+  fromZone: string;   // the zone you left
+  toZone: string;     // the zone you entered
+  ids: string[];      // steps this zone change ticked
+  actBefore: number;  // act index before the zone change
+  at: number;         // when it happened (ms)
+}
+
+export interface GuideState {
+  currentAct: number;
+  completed: Set<string>;
+  /** Last automatic batch. Any manual change to the guide clears it. */
+  lastAuto?: AutoBatch | null;
+}
+
+/** Going back to the zone you just left within this time counts as "I clicked the exit by mistake". */
+export const MISCLICK_WINDOW_MS = 2 * 60 * 1000;
+
+/** Unticks one automatic batch and puts the act back where it was. */
+function revertBatch(state: GuideState, b: AutoBatch) {
+  for (const id of b.ids) state.completed.delete(id);
+  state.currentAct = b.actBefore;
+  state.lastAuto = null;
+}
+
+/**
+ * True when the route's next open navigation step goes to this zone. Then going back to the
+ * zone you just left is the plan (lit a waypoint and portalled home, peeked into a side area),
+ * not a misclick.
+ */
+function nextNavLeadsTo(state: GuideState, zoneId: string): boolean {
+  const steps = ACTS[state.currentAct]?.steps;
+  if (!steps) return false;
+  const nav = steps.find((s) => !state.completed.has(s.id) && !!s.nextZoneId);
+  if (nav) return same(nav.nextZoneId, zoneId);
+  // Act done: the route continues in the next act.
+  return !!ACTS[state.currentAct + 1]?.steps.some((s) => same(s.zoneId, zoneId));
+}
 
 /**
  * Called when Client.txt reports a new zone. Mirrors XileHUD's default ("hybrid") rule:
  * if the zone is where the next navigation step leads, tick off every step in the zone you left.
  * With catchUp on, it also looks further ahead so running past a zone doesn't stall the guide.
+ *
+ * Misclicks: if you go straight back to the zone you came from within MISCLICK_WINDOW_MS,
+ * and the route doesn't send you there next, everything that zone change ticked is unticked again. A real move re-ticks it next time,
+ * because the open step still leads to the same zone.
  * Returns true when something changed.
  */
-export function applyZoneEntered(state: GuideState, zoneId: string, catchUp: boolean): boolean {
+export function applyZoneEntered(
+  state: GuideState, zoneId: string, catchUp: boolean,
+  fromZone: string | null = null, now: number = Date.now(),
+): boolean {
+  const b = state.lastAuto;
+  if (b && same(zoneId, b.fromZone) && now >= b.at && now - b.at <= MISCLICK_WINDOW_MS
+      && !nextNavLeadsTo(state, zoneId)) {
+    revertBatch(state, b);
+    return true;
+  }
+
   const act = ACTS[state.currentAct];
   if (!act) return false;
+  const actBefore = state.currentAct;
+  const remember = (ids: string[]) => {
+    state.lastAuto = fromZone && !same(fromZone, zoneId)
+      ? { fromZone, toZone: zoneId, ids, actBefore, at: now }
+      : null;
+  };
 
   // Moving into the first zone of the next act after finishing this one.
   if (actFinished(act.steps, state.completed)) {
     const next = ACTS[state.currentAct + 1];
     if (next && next.steps.some((s) => same(s.zoneId, zoneId))) {
       state.currentAct++;
+      remember([]);
       return true;
     }
     return false;
@@ -181,7 +245,10 @@ export function applyZoneEntered(state: GuideState, zoneId: string, catchUp: boo
 
   // Look at the next open navigation step (or the next 6 with catch-up on)
   // and find the one that leads to the zone we just entered.
-  const maxNavSteps = catchUp ? 6 : 1;
+  // Towns never catch up: you portal there any time (to sell, to grab a waypoint), and the
+  // route goes back to town many times per act, so a later "back to town" step would
+  // otherwise swallow every zone in between.
+  const maxNavSteps = catchUp && !isTown(zoneId) ? 6 : 1;
   let target = -1;
   let navSeen = 0;
   for (let i = first; i < steps.length && navSeen < maxNavSteps; i++) {
@@ -194,12 +261,17 @@ export function applyZoneEntered(state: GuideState, zoneId: string, catchUp: boo
 
   // Gem steps that need a higher character level stay open: they wait in the "待装备" box
   // until you tick them yourself.
-  for (let i = first; i <= target; i++) if (!isGemWait(steps[i])) state.completed.add(steps[i].id);
+  const ticked: string[] = [];
+  for (let i = first; i <= target; i++) {
+    const id = steps[i].id;
+    if (!isGemWait(steps[i]) && !state.completed.has(id)) { state.completed.add(id); ticked.push(id); }
+  }
 
   if (actFinished(steps, state.completed)) {
     const next = ACTS[state.currentAct + 1];
     if (next && next.steps.some((s) => same(s.zoneId, zoneId))) state.currentAct++;
   }
+  remember(ticked);
   return true;
 }
 
@@ -233,6 +305,7 @@ export function currentStepIndex(steps: GuideStep[], done: Set<string>): number 
 
 /** Hotkey: tick the current step. */
 export function completeNext(state: GuideState): boolean {
+  state.lastAuto = null; // a manual tick is now the last change
   const act = ACTS[state.currentAct];
   if (!act) return false;
   const i = currentStepIndex(act.steps, state.completed);
@@ -245,8 +318,12 @@ export function completeNext(state: GuideState): boolean {
   return true;
 }
 
-/** Hotkey: untick the last completed step. */
+/**
+ * Hotkey: untick the last change. If that was a zone change, everything it ticked comes back
+ * in one go; otherwise the last completed step.
+ */
 export function undoLast(state: GuideState): boolean {
+  if (state.lastAuto) { revertBatch(state, state.lastAuto); return true; }
   const act = ACTS[state.currentAct];
   if (!act) return false;
   for (let i = act.steps.length - 1; i >= 0; i--) {
