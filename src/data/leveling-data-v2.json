@@ -65,7 +65,7 @@
           "type": "quest",
           "zone": "Clearfell",
           "zoneId": "g1_2",
-          "description": "去 Mysterious Campsite 开 Abandoned Stash：Level 1 Uncut Skill Gem 切成 Frost Bomb（或 Viper Strike）",
+          "description": "去 Mysterious Campsite 开 Abandoned Stash：Level 1 Uncut Skill Gem 切成 Viper Strike",
           "checkable": true,
           "hint": "营火旁边的宝箱"
         },
@@ -106,6 +106,15 @@
           "zoneId": "g1_4"
         },
         {
+          "id": "poe2_a1_grimtangle_2",
+          "type": "optional",
+          "zone": "The Grelwood",
+          "description": "可选：打 Brambleghast Arena，或去 Areagne's Hut 点 Cauldron 拿 Flask，出门打 Areagne 拿 Support Gem",
+          "optionalNote": "Brambleghast Arena 常在 The Red Vale 入口附近",
+          "checkable": true,
+          "zoneId": "g1_4"
+        },
+        {
           "id": "poe2_a1_grelwood_3",
           "type": "navigation",
           "zone": "The Grelwood",
@@ -121,15 +130,6 @@
           "type": "waypoint",
           "zone": "The Grim Tangle",
           "description": "点亮 Waypoint",
-          "checkable": true,
-          "zoneId": "g1_6"
-        },
-        {
-          "id": "poe2_a1_grimtangle_2",
-          "type": "optional",
-          "zone": "The Grim Tangle",
-          "description": "可选：打 Brambleghast Arena，或去 Hut 拿 Witch 的 Support Gem 和 Flask",
-          "optionalNote": "Brambleghast Arena 常在 The Red Vale 入口附近",
           "checkable": true,
           "zoneId": "g1_6"
         },
