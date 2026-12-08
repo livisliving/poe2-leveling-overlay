@@ -1,6 +1,6 @@
 {
   "name": "poe2-leveling-overlay",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Lightweight Path of Exile 2 leveling overlay: act guide, build import, quest rewards, full appearance control.",
   "main": "dist/main/main.js",
   "license": "GPL-3.0-or-later",
