@@ -297,11 +297,30 @@
           "zoneId": "g1_7"
         },
         {
+          "id": "poe2_a1_cemetery_peek",
+          "type": "navigation",
+          "zone": "Cemetery of the Eternals",
+          "description": "传送到 Mausoleum of the Praetor 入口的 Checkpoint，进去一下",
+          "checkable": true,
+          "zoneId": "g1_7",
+          "nextZoneId": "g1_8",
+          "hint": "刷武器技巧第 1 步：进过 Mausoleum 以后，Tomb of the Consort 会从 8 级变成 9 级，Boss 掉 11 级的东西（新的武器底子从 11 级开始掉，Dagger 是 10 级）"
+        },
+        {
+          "id": "poe2_a1_mausoleum_peek",
+          "type": "navigation",
+          "zone": "Mausoleum of the Praetor",
+          "description": "什么都不用做，马上从出口回 Cemetery of the Eternals",
+          "checkable": true,
+          "zoneId": "g1_8",
+          "nextZoneId": "g1_7"
+        },
+        {
           "id": "poe2_a1_cemetery_3",
           "type": "navigation",
           "zone": "Cemetery of the Eternals",
           "description": "传送到 Tomb of the Consort 入口的 Checkpoint，进入 Tomb of the Consort",
-          "hint": "入口在 Waypoint 对面 ｜ 武器攻略：先进 Mausoleum of the Praetor，让 Tomb 变成 9 级；打完 Asinia 后 Ctrl+点击开一个新的 9 级 Mausoleum，打 Draven 碰 11 级 base",
+          "hint": "入口在 Waypoint 对面 ｜ 刷武器技巧第 2 步：这时 Tomb 是 9 级，打 Asinia 有机会掉 11 级武器底子",
           "checkable": true,
           "zoneId": "g1_7",
           "nextZoneId": "g1_9"
@@ -338,10 +357,11 @@
           "id": "poe2_a1_cemetery_5",
           "type": "navigation",
           "zone": "Cemetery of the Eternals",
-          "description": "传送到 Mausoleum of the Praetor 入口的 Checkpoint，进入 Mausoleum of the Praetor",
+          "description": "传送到 Mausoleum of the Praetor 入口的 Checkpoint，按住 Ctrl 点入口，选「新建」开一个新副本",
           "checkable": true,
           "zoneId": "g1_7",
-          "nextZoneId": "g1_8"
+          "nextZoneId": "g1_8",
+          "hint": "刷武器技巧第 3 步：刚进过 Tomb，新开的 Mausoleum 副本也是 9 级。别进刚才那个旧的（还是 8 级）"
         },
         {
           "id": "poe2_a1_mausoleum_riches",
@@ -359,7 +379,8 @@
           "reward": "Draven's Memorial Key Piece",
           "checkable": true,
           "zoneId": "g1_8",
-          "layoutTip": "【方向】Draven 通常在穿过地图中央那块之后的另一边"
+          "layoutTip": "【方向】Draven 通常在穿过地图中央那块之后的另一边",
+          "hint": "刷武器技巧第 4 步：9 级的 Draven 也有机会掉 11 级武器底子"
         },
         {
           "id": "poe2_a1_mausoleum_2",
