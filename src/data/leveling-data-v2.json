@@ -747,7 +747,7 @@
           "zone": "Ogham Manor",
           "description": "第 1 层：打 Candlemass, the Living Rite",
           "reward": "Life 加成",
-          "hint": "找到地上的洞，看周围才能往下走",
+          "hint": "打完后在这一层找地上的破洞，跳下去到第 2 层",
           "checkable": true,
           "zoneId": "g1_15",
           "layoutTip": "【方向】Candlemass 通常在第一条走道之后（第一次看到 Count 的地方），有时更早"
