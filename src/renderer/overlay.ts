@@ -160,7 +160,10 @@ function ovGuideHtml(act: GuideAct | undefined, done: Set<string>): string {
   if (!act) return '<div class="empty">没有路线数据。</div>';
   const g = ovSnap.settings.guide;
   const steps = act.steps.filter((st) => g.showOptional || st.type !== 'optional');
-  const currentIdx = steps.findIndex((st) => !done.has(st.id));
+  // Optional steps never hold you back: "current" is the first required step not done yet.
+  // Undone optional steps stay visible (and clickable) in their zone.
+  const required = (st: GuideStep) => st.type !== 'optional';
+  const currentIdx = steps.findIndex((st) => !done.has(st.id) && required(st));
   if (currentIdx === -1) {
     const next = ovStatic.acts[g.currentAct + 1];
     return `<div class="empty">这一章完成了。${next ? `下一章：${esc(next.actName)}。走进它的第一个区域时会自动切换，也可以点上面的 ›。` : '这是最后一章了，终局加油。'}</div>`;
@@ -177,7 +180,7 @@ function ovGuideHtml(act: GuideAct | undefined, done: Set<string>): string {
 
   let html = '';
   groups.forEach((gr, gi) => {
-    const left = gr.steps.filter((st) => !done.has(st.id)).length;
+    const left = gr.steps.filter((st) => !done.has(st.id) && (gi >= curGroup || required(st))).length;
     if (gi === curGroup) {
       const shown = g.showCompleted ? gr.steps : gr.steps.filter((st) => !done.has(st.id));
       html += `<div class="zone-head here">${esc(gr.zone)}</div><div class="route">${shown.map((st) => ovStepHtml(st, done, st === current)).join('')}</div>`;

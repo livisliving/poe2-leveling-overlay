@@ -9,7 +9,7 @@
           "type": "quest",
           "zone": "The Riverbank",
           "zoneId": "g1_1",
-          "description": "【暗影】装备 Glass Shank（Weapon Set 1）+ Basket Trap（Weapon Set 2），开宝箱拿 Shroud",
+          "description": "装备 Glass Shank（Weapon Set 1）+ Basket Trap（Weapon Set 2），开宝箱拿 Shroud",
           "checkable": true,
           "hint": "Shroud 绑到 Weapon Set 1；先用 Shrapnel Trap 和 Dagger 普攻打怪"
         },
@@ -39,7 +39,7 @@
           "reward": "Skill Gem",
           "checkable": true,
           "zoneId": "g1_town",
-          "hint": "【暗影】Level 1 Uncut Skill Gem 切成 Freezing Trap，绑到 Weapon Set 2"
+          "hint": "Level 1 Uncut Skill Gem 切成 Freezing Trap，绑到 Weapon Set 2"
         },
         {
           "id": "poe2_a1_town1_2",
@@ -55,7 +55,7 @@
           "type": "optional",
           "zone": "Clearfell",
           "description": "可选：去 Mud Burrow 打 Devourer Arena，拿 Skill Gem + Support Gem",
-          "hint": "打完开 Portal 回城找 Renly，再用 Waypoint 回 Clearfell ｜ 【暗影】Devourer 掉的 Level 2 Uncut Skill Gem：把 Freezing Trap 升到 Level 2；回 Renly 拿 Support Gem → Magnified Area I 插到 Freezing Trap",
+          "hint": "打完开 Portal 回城找 Renly，再用 Waypoint 回 Clearfell ｜ Devourer 掉的 Level 2 Uncut Skill Gem：把 Freezing Trap 升到 Level 2；回 Renly 拿 Support Gem → Magnified Area I 插到 Freezing Trap",
           "optionalNote": "给 Skill Gem 和 Support Gem",
           "checkable": true,
           "zoneId": "g1_2"
@@ -65,7 +65,7 @@
           "type": "quest",
           "zone": "Clearfell",
           "zoneId": "g1_2",
-          "description": "【暗影】去 Mysterious Campsite 开 Abandoned Stash：Level 1 Uncut Skill Gem 切成 Frost Bomb（或 Viper Strike）",
+          "description": "去 Mysterious Campsite 开 Abandoned Stash：Level 1 Uncut Skill Gem 切成 Frost Bomb（或 Viper Strike）",
           "checkable": true,
           "hint": "营火旁边的宝箱"
         },
@@ -147,7 +147,7 @@
           "type": "quest",
           "zone": "The Red Vale",
           "zoneId": "g1_5",
-          "description": "【暗影】见到 Rusted Arms / Refined Arms 都打开（全部打开必出每种武器），找 Crone Knife（Dagger，Level 5）和更好的 Trap base",
+          "description": "见到 Rusted Arms / Refined Arms 都打开（全部打开必出每种武器），找 Crone Knife（Dagger，Level 5）和更好的 Trap base",
           "checkable": true,
           "hint": "新 base 用 Orb of Transmutation、Orb of Augmentation；Regal Orb / Exalted Orb / Orb of Alchemy / Rune 都留到第二章"
         },
@@ -156,7 +156,7 @@
           "type": "quest",
           "zone": "The Red Vale",
           "zoneId": "g1_5",
-          "description": "【暗影】拿到第一颗 Level 3 Uncut Skill Gem → 切成 Concussive Trap，绑到 Weapon Set 2",
+          "description": "拿到第一颗 Level 3 Uncut Skill Gem → 切成 Concussive Trap，绑到 Weapon Set 2",
           "checkable": true,
           "hint": "连招：Shrapnel Trap → Freezing Trap → Concussive Trap"
         },
@@ -201,7 +201,7 @@
           "type": "quest",
           "zone": "Clearfell Encampment",
           "zoneId": "g1_town",
-          "description": "【暗影】看商人：找有 Adds # to # Damage 或 % increased Physical Damage 的 Magic Crone Knife（Dagger）或 Trap 武器",
+          "description": "看商人：找有 Adds # to # Damage 或 % increased Physical Damage 的 Magic Crone Knife（Dagger）或 Trap 武器",
           "checkable": true,
           "hint": "Lightning damage 最好（能 Shock），其他伤害词缀也行；没有就买 Normal base 自己点。之后见到好的 Normal base 都点一下，Magic / Rare 都鉴定"
         },
@@ -247,7 +247,7 @@
           "type": "quest",
           "zone": "The Grim Tangle",
           "zoneId": "g1_6",
-          "description": "【暗影】Rotten Druid 掉的 Support Gem 切成 Cooldown Recovery I，插到 Freezing Trap",
+          "description": "Rotten Druid 掉的 Support Gem 切成 Cooldown Recovery I，插到 Freezing Trap",
           "checkable": true
         },
         {
@@ -281,7 +281,7 @@
           "type": "navigation",
           "zone": "Cemetery of the Eternals",
           "description": "进入 Tomb of the Consort",
-          "hint": "入口在 Waypoint 对面 ｜ 【暗影】武器攻略：先进 Mausoleum of the Praetor，让 Tomb 变成 9 级；打完 Asinia 后 Ctrl+点击开一个新的 9 级 Mausoleum，打 Draven 碰 11 级 base",
+          "hint": "入口在 Waypoint 对面 ｜ 武器攻略：先进 Mausoleum of the Praetor，让 Tomb 变成 9 级；打完 Asinia 后 Ctrl+点击开一个新的 9 级 Mausoleum，打 Draven 碰 11 级 base",
           "checkable": true,
           "zoneId": "g1_7",
           "nextZoneId": "g1_9"
@@ -374,7 +374,7 @@
           "type": "quest",
           "zone": "Cemetery of the Eternals",
           "zoneId": "g1_7",
-          "description": "【暗影】还没有好的 Magic Crone Knife？回城再看一次商人",
+          "description": "还没有好的 Magic Crone Knife？回城再看一次商人",
           "checkable": true
         },
         {
@@ -442,7 +442,7 @@
           "reward": "+30 Spirit",
           "checkable": true,
           "zoneId": "g1_12",
-          "hint": "【暗影】拿 Gembloom Skull（+30 Spirit）和 Level 4 Uncut Spirit Gem"
+          "hint": "拿 Gembloom Skull（+30 Spirit）和 Level 4 Uncut Spirit Gem"
         },
         {
           "id": "poe2_a1_freythorn_3",
@@ -566,7 +566,7 @@
           "zone": "Ogham Village",
           "description": "找到 Workshop，拿 Smithing Tools",
           "reward": "解锁 Salvage Bench（仅赛季首个角色）",
-          "hint": "Workshop 里还有 Artificer NPC 和一个可选的 Rune ｜ 【暗影】捡 Blank Rune 和 Artificer's Orb；Blank Rune 回城找 Renly 换 Lesser Storm Rune，留到第二章",
+          "hint": "Workshop 里还有 Artificer NPC 和一个可选的 Rune ｜ 捡 Blank Rune 和 Artificer's Orb；Blank Rune 回城找 Renly 换 Lesser Storm Rune，留到第二章",
           "optionalNote": "【赛季首个角色】只有第一个角色需要：解锁 Salvage Bench",
           "checkable": true,
           "zoneId": "g1_13_2",
@@ -605,7 +605,7 @@
           "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g1_14",
-          "hint": "【暗影】10 级换 Shrapnel Trap base、12 级换 Simple Dagger；Normal base 点到高 Adds # to # Damage"
+          "hint": "10 级换 Shrapnel Trap base、12 级换 Simple Dagger；Normal base 点到高 Adds # to # Damage"
         },
         {
           "id": "poe2_a1_ramparts_2",
@@ -745,7 +745,7 @@
           "type": "quest",
           "zone": "The Ardura Caravan",
           "zoneId": "g2_town",
-          "description": "【暗影】看商人有没有 16 级武器 base：要高 Adds # to # Damage 或 % increased Physical Damage（比如 65–84%）",
+          "description": "看商人有没有 16 级武器 base：要高 Adds # to # Damage 或 % increased Physical Damage（比如 65–84%）",
           "checkable": true,
           "hint": "没有好的就升一级再看，直到找到为止。16 级 base 先留着，到 16 级再打造"
         },
@@ -817,7 +817,7 @@
           "type": "quest",
           "zone": "The Ardura Caravan",
           "zoneId": "g2_town",
-          "description": "【暗影】到 16 级就打造武器（没到就下次回城再做）：Magic base → 用 Essence 或 Regal Orb 加第 2 条伤害 Prefix → 用 Exalted Orb 加到 3 条 Prefix → 插 Lesser Storm Rune → 用 Blacksmith's Whetstone",
+          "description": "到 16 级就打造武器（没到就下次回城再做）：Magic base → 用 Essence 或 Regal Orb 加第 2 条伤害 Prefix → 用 Exalted Orb 加到 3 条 Prefix → 插 Lesser Storm Rune → 用 Blacksmith's Whetstone",
           "checkable": true,
           "hint": "Essence 用 Abrasion / Flames / Ice / Electricity；按住 Alt 看 Prefix 数量。Regal Orb 出了没用的 Prefix，有备用 base 就重来。Rune 优先级：Storm > Desert > Glacial > Iron"
         },
@@ -1259,7 +1259,7 @@
           "type": "quest",
           "zone": "Deshar",
           "zoneId": "g2_8",
-          "description": "【暗影】Deshar 入口附近的外墙边有一个必出的 Artificer's Orb，缺就去拿",
+          "description": "Deshar 入口附近的外墙边有一个必出的 Artificer's Orb，缺就去拿",
           "checkable": true
         },
         {
@@ -1431,7 +1431,7 @@
           "type": "quest",
           "zone": "Ziggurat Encampment",
           "zoneId": "g3_town",
-          "description": "【暗影】看商人有没有 33 级武器 base，打造步骤和第二章一样",
+          "description": "看商人有没有 33 级武器 base，打造步骤和第二章一样",
           "checkable": true,
           "hint": "这时要用普通 Essence，不要用 Lesser Essence（数值太低）；没有好 base 就升一级再看"
         },
@@ -2138,7 +2138,7 @@
           "type": "waypoint",
           "zone": "Isle of Kin",
           "description": "点亮 Waypoint，顺路探索可选内容",
-          "hint": "可选：Gemcutter's Prism（赛季机制）｜ Beast Pen 有 Skill Gem / Support Gem ｜ Delve 有 Jeweller's Orb ｜ Blind Beast Arena 有 Greater Rune ｜ Sailor 掉地图碎片 ｜ 【暗影】Blind Beast 必掉 Greater Rune，记得打",
+          "hint": "可选：Gemcutter's Prism（赛季机制）｜ Beast Pen 有 Skill Gem / Support Gem ｜ Delve 有 Jeweller's Orb ｜ Blind Beast Arena 有 Greater Rune ｜ Sailor 掉地图碎片 ｜ Blind Beast 必掉 Greater Rune，记得打",
           "checkable": true,
           "zoneId": "g4_1_1",
           "layoutTip": "【方向】下船后往反方向走，碰到墙就沿墙往远处走；Volcanic Warrens 入口在离起点最远的那面墙"
