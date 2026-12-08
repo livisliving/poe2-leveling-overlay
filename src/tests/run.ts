@@ -5,7 +5,7 @@ import * as os from 'os';
 import * as path from 'path';
 import * as zlib from 'zlib';
 import { parseLogLine, ClientLogWatcher, LogEvent } from '../main/clientLog';
-import { ACTS, applyZoneEntered, builtInGuide, campaignGroup, completeNext, lookupZone, setActiveGuide, undoLast, validateGuide } from '../main/guide';
+import { ACTS, applyZoneEntered, builtInGuide, campaignGroup, completeNext, currentStepIndex, lookupZone, setActiveGuide, undoLast, validateGuide } from '../main/guide';
 import { Recorder, draftActsFromRecordings } from '../main/recorder';
 import { GuideStore } from '../main/guideStore';
 import { createCharacter, deleteCharacter, onLevelUp, onNamedInLog, onNewCharacterStart, startWithoutCharacter, switchTo } from '../main/characters';
@@ -91,6 +91,18 @@ async function main() {
     undoLast(st);
     assert.strictEqual(st.completed.size, 1);
     assert.ok(st.completed.has(ACTS[0].steps[0].id));
+  });
+
+  await test('ticking a later step does not pull you back to a skipped one', () => {
+    const steps = ACTS[0].steps;
+    const later = steps.findIndex((s) => s.zoneId === 'g1_2' && s.type !== 'optional');
+    const done = new Set([steps[later].id]); // everything before it left open
+    const cur = currentStepIndex(steps, done);
+    assert.ok(cur > later, 'current step is after the one you ticked');
+    const st = { currentAct: 0, completed: new Set(done) };
+    completeNext(st);
+    assert.ok(st.completed.has(steps[cur].id), 'hotkey ticks that same step');
+    assert.ok(!st.completed.has(steps[0].id), 'skipped steps stay open');
   });
 
   await test('moves to the next act after finishing one', () => {

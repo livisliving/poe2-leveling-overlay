@@ -197,7 +197,13 @@ function ovGuideHtml(act: GuideAct | undefined, done: Set<string>): string {
   // Gem steps that need a higher character level don't hold you back either: once you've
   // passed one without ticking it, it waits in the "待装备" box and lights up when you can use it.
   const required = (st: GuideStep) => st.type !== 'optional' && !((st.gemLevel || 0) > 1);
-  const currentIdx = steps.findIndex((st) => !done.has(st.id) && required(st));
+  // You're at the first open required step after the last one you ticked. Steps you skipped
+  // earlier stay open (and clickable) in their zone, but don't pull you back.
+  let lastDone = -1;
+  steps.forEach((st, i) => { if (done.has(st.id)) lastDone = i; });
+  const openReq = (st: GuideStep) => !done.has(st.id) && required(st);
+  let currentIdx = steps.findIndex((st, i) => i > lastDone && openReq(st));
+  if (currentIdx === -1) currentIdx = steps.findIndex(openReq);
   if (currentIdx === -1) {
     const next = ovStatic.acts[g.currentAct + 1];
     return `<div class="empty">这一章完成了。${next ? `下一章：${esc(next.actName)}。走进它的第一个区域时会自动切换，也可以点上面的 ›。` : '这是最后一章了，终局加油。'}</div>`;

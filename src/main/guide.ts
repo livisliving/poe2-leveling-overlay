@@ -201,11 +201,30 @@ export function applyZoneEntered(state: GuideState, zoneId: string, catchUp: boo
   return true;
 }
 
+/** Steps that hold you at your place in the route (optional ones and level-gated gems don't). */
+export function isRequiredStep(s: GuideStep): boolean {
+  return s.type !== 'optional' && !((s.gemLevel || 0) > 1);
+}
+
+/**
+ * Where you are in an act: the first required step not done yet AFTER the last step you ticked.
+ * Steps you skipped earlier stay open in their zone but don't pull you back. Falls back to the
+ * first open required step when nothing later is left. -1 = the act is done.
+ */
+export function currentStepIndex(steps: GuideStep[], done: Set<string>): number {
+  let last = -1;
+  steps.forEach((s, i) => { if (done.has(s.id)) last = i; });
+  const open = (s: GuideStep) => !done.has(s.id) && isRequiredStep(s);
+  const after = steps.findIndex((s, i) => i > last && open(s));
+  return after !== -1 ? after : steps.findIndex(open);
+}
+
 /** Hotkey: tick the current step. */
 export function completeNext(state: GuideState): boolean {
   const act = ACTS[state.currentAct];
   if (!act) return false;
-  const step = act.steps.find((s) => !state.completed.has(s.id));
+  const i = currentStepIndex(act.steps, state.completed);
+  const step = i === -1 ? undefined : act.steps[i];
   if (!step) {
     if (state.currentAct < ACTS.length - 1) { state.currentAct++; return true; }
     return false;
