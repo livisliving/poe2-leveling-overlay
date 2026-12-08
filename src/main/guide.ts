@@ -167,7 +167,7 @@ export function applyZoneEntered(state: GuideState, zoneId: string, catchUp: boo
   if (!act) return false;
 
   // Moving into the first zone of the next act after finishing this one.
-  if (act.steps.every((s) => state.completed.has(s.id))) {
+  if (actFinished(act.steps, state.completed)) {
     const next = ACTS[state.currentAct + 1];
     if (next && next.steps.some((s) => same(s.zoneId, zoneId))) {
       state.currentAct++;
@@ -192,13 +192,25 @@ export function applyZoneEntered(state: GuideState, zoneId: string, catchUp: boo
   }
   if (target === -1) return false;
 
-  for (let i = first; i <= target; i++) state.completed.add(steps[i].id);
+  // Gem steps that need a higher character level stay open: they wait in the "待装备" box
+  // until you tick them yourself.
+  for (let i = first; i <= target; i++) if (!isGemWait(steps[i])) state.completed.add(steps[i].id);
 
-  if (steps.every((s) => state.completed.has(s.id))) {
+  if (actFinished(steps, state.completed)) {
     const next = ACTS[state.currentAct + 1];
     if (next && next.steps.some((s) => same(s.zoneId, zoneId))) state.currentAct++;
   }
   return true;
+}
+
+/** A gem step whose gem needs a higher character level than 1: only ticked by hand. */
+export function isGemWait(s: GuideStep): boolean {
+  return (s.gemLevel || 0) > 1;
+}
+
+/** Every step done, apart from gem steps still waiting for a level. */
+function actFinished(steps: GuideStep[], done: Set<string>): boolean {
+  return steps.every((s) => done.has(s.id) || isGemWait(s));
 }
 
 /** Steps that hold you at your place in the route (optional ones and level-gated gems don't). */

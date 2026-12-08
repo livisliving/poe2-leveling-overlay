@@ -105,6 +105,23 @@ async function main() {
     assert.ok(!st.completed.has(steps[0].id), 'skipped steps stay open');
   });
 
+  await test('leaving a zone leaves gem steps that need a level open', () => {
+    const steps = ACTS[0].steps;
+    const gem = steps.findIndex((s) => (s.gemLevel || 0) > 1);
+    assert.ok(gem !== -1, 'route has a level-gated gem step');
+    const nav = steps.findIndex((s, i) => i > gem && !!s.nextZoneId);
+    const st = { currentAct: 0, completed: new Set(steps.slice(0, gem).map((s) => s.id)) };
+    assert.ok(applyZoneEntered(st, steps[nav].nextZoneId!, true));
+    assert.ok(!st.completed.has(steps[gem].id), 'gem step still open');
+    assert.ok(st.completed.has(steps[nav].id), 'the zone change still ticked the route');
+  });
+
+  await test('an open gem step does not stop the move to the next act', () => {
+    const st = { currentAct: 0, completed: new Set(ACTS[0].steps.filter((s) => !((s.gemLevel || 0) > 1)).map((s) => s.id)) };
+    assert.ok(applyZoneEntered(st, ACTS[1].steps[0].zoneId, true));
+    assert.strictEqual(st.currentAct, 1);
+  });
+
   await test('moves to the next act after finishing one', () => {
     const st = { currentAct: 0, completed: new Set(ACTS[0].steps.map((s) => s.id)) };
     const firstZoneAct2 = ACTS[1].steps[0].zoneId;
