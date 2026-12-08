@@ -99,6 +99,15 @@
           "layoutTip": "【方向】跟着发光的树根找 Waypoint；蘑菇指向 The Grim Tangle 入口；沿河往上游走是 The Red Vale"
         },
         {
+          "id": "poe2_a1_grelwood_cp",
+          "type": "quest",
+          "zone": "The Grelwood",
+          "description": "沿地图走一圈，点亮所有 Checkpoint：The Red Vale 入口、The Grim Tangle 入口、Tree of Souls（Runic Seal 那里）、Areagne's Hut",
+          "checkable": true,
+          "zoneId": "g1_4",
+          "hint": "以后打开地图点 Checkpoint 就能直接传送过去，不用来回走"
+        },
+        {
           "id": "poe2_a1_grelwood_2",
           "type": "quest",
           "zone": "The Grelwood",
@@ -121,28 +130,9 @@
           "id": "poe2_a1_grelwood_3",
           "type": "navigation",
           "zone": "The Grelwood",
-          "description": "去 The Grim Tangle 拿 Waypoint",
-          "hint": "菱形地图，先找 Waypoint 定方向",
-          "layoutTip": "这张图要做两件事：找 Waypoint，再进入 The Grim Tangle",
+          "description": "传送到 The Red Vale 入口的 Checkpoint，进入 The Red Vale",
           "checkable": true,
           "zoneId": "g1_4",
-          "nextZoneId": "g1_6"
-        },
-        {
-          "id": "poe2_a1_grimtangle_1",
-          "type": "waypoint",
-          "zone": "The Grim Tangle",
-          "description": "点亮 Waypoint",
-          "checkable": true,
-          "zoneId": "g1_6"
-        },
-        {
-          "id": "poe2_a1_grimtangle_3",
-          "type": "navigation",
-          "zone": "The Grim Tangle",
-          "description": "回 The Grelwood，沿河往上游走，进入 The Red Vale",
-          "checkable": true,
-          "zoneId": "g1_6",
           "nextZoneId": "g1_5"
         },
         {
@@ -222,19 +212,27 @@
           "id": "poe2_a1_grelwood_4",
           "type": "quest",
           "zone": "The Grelwood",
-          "description": "用 Runed Spikes 激活 Tree of Souls 旁的 3 个 Runic Seal，救出 Hooded One",
+          "description": "传送到 Tree of Souls 的 Checkpoint，用 Runed Spikes 激活 3 个 Runic Seal，救出 Hooded One",
           "checkable": true,
           "zoneId": "g1_4"
         },
         {
           "id": "poe2_a1_grelwood_5",
-          "type": "waypoint",
+          "type": "navigation",
           "zone": "The Grelwood",
-          "description": "用 Waypoint 直接去 The Grim Tangle",
+          "description": "传送到 The Grim Tangle 入口的 Checkpoint，进入 The Grim Tangle",
           "checkable": true,
           "zoneId": "g1_4",
           "nextZoneId": "g1_6",
           "hint": "1.0 改动：救出 Hooded One 后可以直接在 The Grim Tangle 召唤 Una，不用先回城找她"
+        },
+        {
+          "id": "poe2_a1_grimtangle_1",
+          "type": "waypoint",
+          "zone": "The Grim Tangle",
+          "description": "点亮 Waypoint",
+          "checkable": true,
+          "zoneId": "g1_6"
         },
         {
           "id": "poe2_a1_grimtangle_una",
@@ -273,6 +271,15 @@
           "nextZoneId": "g1_7"
         },
         {
+          "id": "poe2_a1_cemetery_cp",
+          "type": "quest",
+          "zone": "Cemetery of the Eternals",
+          "description": "点亮 Waypoint，沿地图走一圈，点亮所有 Checkpoint：Tomb of the Consort 入口、Mausoleum of the Praetor 入口、Lachlann 的大门",
+          "checkable": true,
+          "zoneId": "g1_7",
+          "hint": "以后打开地图点 Checkpoint 就能直接传送过去，不用来回走"
+        },
+        {
           "id": "poe2_a1_cemetery_1",
           "type": "npc_quest",
           "zone": "Cemetery of the Eternals",
@@ -284,7 +291,7 @@
           "id": "poe2_a1_cemetery_2",
           "type": "optional",
           "zone": "Cemetery of the Eternals",
-          "description": "可选：去地图边缘的 Ancient Ruin 拿 Ring",
+          "description": "可选：顺路开 Sarcophagus / Ancient Ruin（地图边缘）拿 Ring",
           "optionalNote": "Ancient Ruin 在地图边缘",
           "checkable": true,
           "zoneId": "g1_7"
@@ -293,7 +300,7 @@
           "id": "poe2_a1_cemetery_3",
           "type": "navigation",
           "zone": "Cemetery of the Eternals",
-          "description": "进入 Tomb of the Consort",
+          "description": "传送到 Tomb of the Consort 入口的 Checkpoint，进入 Tomb of the Consort",
           "hint": "入口在 Waypoint 对面 ｜ 武器攻略：先进 Mausoleum of the Praetor，让 Tomb 变成 9 级；打完 Asinia 后 Ctrl+点击开一个新的 9 级 Mausoleum，打 Draven 碰 11 级 base",
           "checkable": true,
           "zoneId": "g1_7",
@@ -322,25 +329,16 @@
           "id": "poe2_a1_tombconsort_3",
           "type": "navigation",
           "zone": "Tomb of the Consort",
-          "description": "回 Cemetery of the Eternals",
+          "description": "从出口回 Cemetery of the Eternals",
           "checkable": true,
           "zoneId": "g1_9",
           "nextZoneId": "g1_7"
         },
         {
-          "id": "poe2_a1_cemetery_4",
-          "type": "optional",
-          "zone": "Cemetery of the Eternals",
-          "description": "可选：去地图边缘的 Ancient Ruin 拿 Ring",
-          "optionalNote": "Ancient Ruin 在地图边缘",
-          "checkable": true,
-          "zoneId": "g1_7"
-        },
-        {
           "id": "poe2_a1_cemetery_5",
           "type": "navigation",
           "zone": "Cemetery of the Eternals",
-          "description": "进入 Mausoleum of the Praetor",
+          "description": "传送到 Mausoleum of the Praetor 入口的 Checkpoint，进入 Mausoleum of the Praetor",
           "checkable": true,
           "zoneId": "g1_7",
           "nextZoneId": "g1_8"
@@ -367,7 +365,7 @@
           "id": "poe2_a1_mausoleum_2",
           "type": "navigation",
           "zone": "Mausoleum of the Praetor",
-          "description": "回 Cemetery of the Eternals",
+          "description": "从出口回 Cemetery of the Eternals",
           "checkable": true,
           "zoneId": "g1_8",
           "nextZoneId": "g1_7"
@@ -376,7 +374,7 @@
           "id": "poe2_a1_cemetery_6",
           "type": "npc_quest",
           "zone": "Cemetery of the Eternals",
-          "description": "找 Lachlann 对话",
+          "description": "传送到大门的 Checkpoint，找 Lachlann 对话",
           "checkable": true,
           "zoneId": "g1_7"
         },
@@ -1440,6 +1438,15 @@
           "layoutTip": "【方向】沿水道边找 Waypoint；跟着蛇找 Venom Crypts 的 Checkpoint；Silverfist 在地图中央"
         },
         {
+          "id": "poe2_a3_ruins_cp",
+          "type": "quest",
+          "zone": "Jungle Ruins",
+          "description": "沿地图走，点亮 Venom Crypts 入口和 Infested Barrens 入口的 Checkpoint",
+          "checkable": true,
+          "zoneId": "g3_3",
+          "hint": "以后打开地图点 Checkpoint 就能直接传送过去，不用来回走"
+        },
+        {
           "id": "poe2_a3_ruins_2",
           "type": "kill_boss",
           "zone": "Jungle Ruins",
@@ -1453,7 +1460,7 @@
           "id": "poe2_a3_ruins_3",
           "type": "navigation",
           "zone": "Jungle Ruins",
-          "description": "进入 Venom Crypts（在 Waypoint 附近）",
+          "description": "传送到 Venom Crypts 入口的 Checkpoint，进入 Venom Crypts",
           "checkable": true,
           "zoneId": "g3_3",
           "nextZoneId": "g3_4"
@@ -1480,7 +1487,7 @@
           "id": "poe2_a3_ruins_4",
           "type": "navigation",
           "zone": "Jungle Ruins",
-          "description": "进入 Infested Barrens（就在附近）",
+          "description": "传送到 Infested Barrens 入口的 Checkpoint，进入 Infested Barrens",
           "checkable": true,
           "zoneId": "g3_3",
           "nextZoneId": "g3_2_1"
@@ -1551,6 +1558,15 @@
           "layoutTip": "【方向】两个任务都在地图边缘：Temple of Chaos 入口（拿 Waypoint）+ Chimera"
         },
         {
+          "id": "poe2_a3_wetlands_temple",
+          "type": "quest",
+          "zone": "Chimeral Wetlands",
+          "description": "沿边缘找到 Temple of Chaos 入口，点亮旁边的 Checkpoint",
+          "checkable": true,
+          "zoneId": "g3_5",
+          "hint": "Temple of Chaos 是做 Ascendancy（Trial of Chaos）的地方，现在不用进去；以后要做就用 Waypoint 回 Chimeral Wetlands 传送过来"
+        },
+        {
           "id": "poe2_a3_wetlands_3",
           "type": "navigation",
           "zone": "Chimeral Wetlands",
@@ -1566,26 +1582,6 @@
           "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g3_6_1"
-        },
-        {
-          "id": "poe2_a3_machinarium_2",
-          "type": "navigation",
-          "zone": "Jiquani's Machinarium",
-          "description": "用 Waypoint 去 Chimeral Wetlands，进入 Temple of Chaos",
-          "hint": "之前找到过就直接用 Waypoint；没找到就沿对面的边缘走",
-          "checkable": true,
-          "zoneId": "g3_6_1",
-          "nextZoneId": "g3_10"
-        },
-        {
-          "id": "poe2_a3_temple_1",
-          "type": "waypoint",
-          "zone": "Temple of Chaos",
-          "description": "点亮 Waypoint，再用 Waypoint 去 Jiquani's Machinarium",
-          "hint": "可选：做 Trial 拿 Ascendancy，现在做或以后做都行",
-          "checkable": true,
-          "zoneId": "g3_10",
-          "nextZoneId": "g3_6_1"
         },
         {
           "id": "poe2_a3_machinarium_3",
