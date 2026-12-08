@@ -3,6 +3,7 @@
 let ovStatic: StaticData;
 let ovSnap: Snapshot;
 const ovOpenZones = new Set<string>(); // later zones opened in the route list
+let ovLastCurrentKey = ''; // what the auto-scroll last brought into view
 let ovNoteIndex = 0;
 let ovShowAllRewards = false;
 
@@ -106,6 +107,7 @@ function ovRender() {
   banner.classList.toggle('hidden', messages.length === 0);
 
   const content = $('#content');
+  const scrollTop = content.scrollTop;
   if (s.overlayTab === 'guide' && !s.activeCharacterId) content.innerHTML = `<div class="empty">还没有加载角色。<br><br>
     <b>新角色：</b>直接开始玩。走到 The Riverbank 时会自动识别，第一次升级时记下名字。<br><br>
     <b>已有角色：</b>在上面的角色菜单里选，或者继续玩，下次升级时会自动识别。<br><br>
@@ -116,8 +118,16 @@ function ovRender() {
   else if (s.overlayTab === 'notes') content.innerHTML = ovNotesHtml();
   else content.innerHTML = ovRewardsHtml();
 
-  // Keep the current step in view.
-  if (s.overlayTab === 'guide') content.querySelector('.step.current')?.scrollIntoView({ block: 'nearest' });
+  // Bring the current step into view only when it changes (a step ticked, a new zone, another
+  // tab). Opening or closing a zone row keeps your scroll position.
+  const cur = s.overlayTab === 'guide' ? content.querySelector<HTMLElement>('.step.current') : null;
+  const key = `${s.overlayTab}|${s.guide.currentAct}|${cur?.dataset.arg || ''}`;
+  if (key !== ovLastCurrentKey) {
+    ovLastCurrentKey = key;
+    cur?.scrollIntoView({ block: 'nearest' });
+  } else {
+    content.scrollTop = scrollTop;
+  }
 }
 
 function ovCharLevel(): number {
