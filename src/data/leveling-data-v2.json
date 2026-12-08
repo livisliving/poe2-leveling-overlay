@@ -27,7 +27,7 @@
           "type": "quest",
           "zone": "The Riverbank",
           "zoneId": "g1_1",
-          "description": "装备 Glass Shank（Weapon Set 1）+ Basket Trap（Weapon Set 2），开宝箱拿 Shroud",
+          "description": "Weapon Set 1 双持两把 Glass Shank，Weapon Set 2 放 Basket Trap，开宝箱拿 Shroud",
           "checkable": true,
           "hint": "Shroud 绑到 Weapon Set 1；先用 Shrapnel Trap 和 Dagger 普攻打怪"
         },
