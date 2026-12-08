@@ -22,15 +22,15 @@ export class Updater {
   }
 
   start() {
-    if (!app.isPackaged) return this.set({ state: 'disabled', message: 'Updates only work in the installed app.' });
-    if (process.env.PORTABLE_EXECUTABLE_DIR) return this.set({ state: 'disabled', message: 'This is the portable version. Use the installer to get automatic updates.' });
+    if (!app.isPackaged) return this.set({ state: 'disabled', message: '只有安装版才能自动更新。' });
+    if (process.env.PORTABLE_EXECUTABLE_DIR) return this.set({ state: 'disabled', message: '这是便携版。用安装包安装才能自动更新。' });
     autoUpdater.autoDownload = true;
     autoUpdater.autoInstallOnAppQuit = true;
-    autoUpdater.on('checking-for-update', () => this.set({ state: 'checking', message: 'Checking for updates…' }));
-    autoUpdater.on('update-not-available', () => this.set({ state: 'none', message: 'You have the latest version.' }));
-    autoUpdater.on('update-available', (i) => this.set({ state: 'downloading', version: i.version, percent: 0, message: `Downloading version ${i.version}…` }));
-    autoUpdater.on('download-progress', (p) => this.set({ percent: Math.round(p.percent), message: `Downloading version ${this.status.version}… ${Math.round(p.percent)}%` }));
-    autoUpdater.on('update-downloaded', (i) => this.set({ state: 'ready', version: i.version, message: `Version ${i.version} is ready. Restart to install it (or it installs when you quit).` }));
+    autoUpdater.on('checking-for-update', () => this.set({ state: 'checking', message: '正在检查更新…' }));
+    autoUpdater.on('update-not-available', () => this.set({ state: 'none', message: '已经是最新版本。' }));
+    autoUpdater.on('update-available', (i) => this.set({ state: 'downloading', version: i.version, percent: 0, message: `正在下载 ${i.version} 版…` }));
+    autoUpdater.on('download-progress', (p) => this.set({ percent: Math.round(p.percent), message: `正在下载 ${this.status.version} 版… ${Math.round(p.percent)}%` }));
+    autoUpdater.on('update-downloaded', (i) => this.set({ state: 'ready', version: i.version, message: `${i.version} 版已下载好。重启插件安装（或者退出时自动安装）。` }));
     autoUpdater.on('error', (err) => this.fail(err));
     this.check();
     setInterval(() => this.check(), SIX_HOURS);
@@ -49,6 +49,6 @@ export class Updater {
     const msg = (err as Error)?.message || String(err);
     // No release published yet, or offline: not worth alarming anyone about.
     const quiet = /404|ENOENT|app-update\.yml|net::|ENOTFOUND|ETIMEDOUT|No published versions/i.test(msg);
-    this.set({ state: 'error', message: quiet ? 'Could not reach the update server. It will try again later.' : `Update check failed: ${msg.split('\n')[0].slice(0, 160)}` });
+    this.set({ state: 'error', message: quiet ? '连不上更新服务器，稍后会自动再试。' : `检查更新失败：${msg.split('\n')[0].slice(0, 160)}` });
   }
 }

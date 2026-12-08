@@ -1,88 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
-  <title>PoE2 Leveling Overlay: Settings</title>
+  <title>PoE2 升级提醒：设置</title>
   <link rel="stylesheet" href="settings.css">
 </head>
 <body>
   <nav class="side">
-    <h1>Leveling Overlay</h1>
-    <button data-tab="general">General</button>
-    <button data-tab="appearance">Appearance</button>
-    <button data-tab="builds">Builds</button>
-    <button data-tab="guide">Guide</button>
-    <button data-tab="recording">Recording</button>
-    <button data-tab="hotkeys">Hotkeys</button>
+    <h1>升级提醒</h1>
+    <button data-tab="general">常规</button>
+    <button data-tab="appearance">外观</button>
+    <button data-tab="builds">Build</button>
+    <button data-tab="guide">路线</button>
+    <button data-tab="recording">录制</button>
+    <button data-tab="hotkeys">快捷键</button>
   </nav>
 
   <main>
     <!-- GENERAL -->
     <section id="tab-general">
-      <h2>Zone tracking</h2>
-      <p class="help">The overlay follows you through the acts by reading the game's log file, <code>Client.txt</code>. It's in your Path of Exile 2 folder, under <code>logs</code>.</p>
+      <h2>区域追踪</h2>
+      <p class="help">提醒框靠读取游戏的日志文件 <code>Client.txt</code> 跟着你推进。它在 Path of Exile 2 安装文件夹里的 <code>logs</code> 文件夹中。</p>
       <div class="status" id="clientStatus"></div>
-      <div class="field"><label>Client.txt location</label><input type="text" id="clientPath" readonly></div>
+      <div class="field"><label>Client.txt 位置</label><input type="text" id="clientPath" readonly></div>
       <div class="buttons">
-        <button id="clientDetect">Find it automatically</button>
-        <button id="clientBrowse">Browse…</button>
+        <button id="clientDetect">自动查找</button>
+        <button id="clientBrowse">手动选择…</button>
       </div>
-      <p class="help">Tip: start the game first, then click "Find it automatically". The game must run in <b>Windowed</b> or <b>Windowed Fullscreen</b> mode for the overlay to show on top.</p>
+      <p class="help">提示：先打开游戏，再点「自动查找」。游戏要用 <b>窗口</b> 或 <b>无边框窗口</b> 模式，提醒框才能显示在游戏上面。</p>
 
-      <h2>App updates</h2>
+      <h2>插件更新</h2>
       <div class="status" id="updateStatus"></div>
       <div class="buttons">
-        <button id="updateCheck">Check for updates</button>
-        <button id="updateInstall" class="hidden">Restart and update</button>
+        <button id="updateCheck">检查更新</button>
+        <button id="updateInstall" class="hidden">重启并更新</button>
       </div>
-      <p class="help">The app checks for updates when it starts and every few hours, and downloads them in the background. An update installs when you restart the app, or when you quit it. Your settings and characters are kept.</p>
+      <p class="help">插件启动时和之后每隔几小时会检查更新，并在后台下载。重启或退出插件时安装更新，你的设置和角色都会保留。</p>
 
-      <h2>Characters</h2>
-      <p class="help">Each character keeps its own guide progress, build and quest rewards. The app starts with no character loaded. A brand new character is picked up when it arrives in The Riverbank and gets its name at the first level-up. An existing character is picked up at its next level-up, or pick it from the character menu on the overlay. (The game log only names a character when it levels up.)</p>
+      <h2>角色</h2>
+      <p class="help">每个角色各自记录路线进度、build 和任务奖励。插件刚打开时不会加载任何角色。新角色走到 The Riverbank 时会被识别，第一次升级时记下名字。已有角色在下次升级时被识别，也可以在提醒框的角色菜单里直接选。（游戏日志只在升级时写出角色名。）</p>
       <div id="charList"></div>
-      <div class="buttons"><button id="charNew">+ New character</button></div>
-      <div class="field inline"><label>Level of the active character</label><input type="number" id="charLevel" min="1" max="100"></div>
+      <div class="buttons"><button id="charNew">+ 新角色</button></div>
+      <div class="field inline"><label>当前角色的等级</label><input type="number" id="charLevel" min="1" max="100"></div>
     </section>
 
     <!-- APPEARANCE -->
     <section id="tab-appearance" class="hidden">
-      <h2>Presets</h2>
+      <h2>预设</h2>
       <div class="buttons" id="presets"></div>
-      <p class="help">Pick a starting point, then fine-tune anything below. Changes show on the overlay straight away.</p>
+      <p class="help">先选一个预设，再微调下面的选项。改动会立刻显示在提醒框上。</p>
 
       <div class="appearance-grid">
         <div>
-          <h2>Text</h2>
-          <div class="field"><label>Font</label><select id="ap-fontFamily"></select></div>
-          <div class="field"><label>Text size <span id="v-fontSize"></span></label><input type="range" id="ap-fontSize" min="10" max="32" step="1"></div>
-          <div class="field"><label>Line spacing <span id="v-lineHeight"></span></label><input type="range" id="ap-lineHeight" min="1" max="2" step="0.05"></div>
-          <label class="check"><input type="checkbox" id="ap-boldText"> Bold text</label>
-          <label class="check"><input type="checkbox" id="ap-textOutline"> Dark outline around text (easier to read over bright areas)</label>
+          <h2>文字</h2>
+          <div class="field"><label>字体</label><select id="ap-fontFamily"></select></div>
+          <div class="field"><label>字号 <span id="v-fontSize"></span></label><input type="range" id="ap-fontSize" min="10" max="32" step="1"></div>
+          <div class="field"><label>行距 <span id="v-lineHeight"></span></label><input type="range" id="ap-lineHeight" min="1" max="2" step="0.05"></div>
+          <label class="check"><input type="checkbox" id="ap-boldText"> 粗体</label>
+          <label class="check"><input type="checkbox" id="ap-textOutline"> 文字加深色描边（在亮的画面上更好读）</label>
 
-          <h2>Colours</h2>
+          <h2>颜色</h2>
           <div class="colors">
-            <label>Text <input type="color" id="ap-textColor"></label>
-            <label>Hints <input type="color" id="ap-mutedColor"></label>
-            <label>Accent <input type="color" id="ap-accentColor"></label>
-            <label>Current step <input type="color" id="ap-currentColor"></label>
-            <label>Background <input type="color" id="ap-bgColor"></label>
+            <label>文字 <input type="color" id="ap-textColor"></label>
+            <label>提示 <input type="color" id="ap-mutedColor"></label>
+            <label>强调色 <input type="color" id="ap-accentColor"></label>
+            <label>当前步骤 <input type="color" id="ap-currentColor"></label>
+            <label>背景 <input type="color" id="ap-bgColor"></label>
           </div>
 
-          <h2>Window</h2>
-          <div class="field"><label>Background opacity <span id="v-bgOpacity"></span></label><input type="range" id="ap-bgOpacity" min="0" max="100" step="1"></div>
-          <div class="field"><label>Whole overlay opacity <span id="v-windowOpacity"></span></label><input type="range" id="ap-windowOpacity" min="20" max="100" step="1"></div>
-          <div class="field"><label>Corner rounding <span id="v-cornerRadius"></span></label><input type="range" id="ap-cornerRadius" min="0" max="16" step="1"></div>
-          <label class="check"><input type="checkbox" id="ap-compact"> Compact mode (less padding, hides hints)</label>
-          <label class="check"><input type="checkbox" id="ap-typeRingColors"> Colour the step rings by step type (boss, waypoint, quest…)</label>
-          <div class="field inline"><label>Overlay size</label>
+          <h2>窗口</h2>
+          <div class="field"><label>背景不透明度 <span id="v-bgOpacity"></span></label><input type="range" id="ap-bgOpacity" min="0" max="100" step="1"></div>
+          <div class="field"><label>整个提醒框不透明度 <span id="v-windowOpacity"></span></label><input type="range" id="ap-windowOpacity" min="20" max="100" step="1"></div>
+          <div class="field"><label>圆角 <span id="v-cornerRadius"></span></label><input type="range" id="ap-cornerRadius" min="0" max="16" step="1"></div>
+          <label class="check"><input type="checkbox" id="ap-compact"> 紧凑模式（间距更小，隐藏提示和按钮文字）</label>
+          <label class="check"><input type="checkbox" id="ap-typeRingColors"> 按步骤类型给圆圈上色（Boss、Waypoint、任务…）</label>
+          <div class="field inline"><label>提醒框大小</label>
             <input type="number" id="ovW" min="220" max="1600" step="10"> × <input type="number" id="ovH" min="160" max="1600" step="10">
-            <button id="ovSize">Apply</button>
+            <button id="ovSize">应用</button>
           </div>
-          <p class="help">You can also drag the overlay by its header and resize it with the corner grip.</p>
+          <p class="help">也可以按住提醒框顶部拖动位置，拖右下角改变大小。</p>
         </div>
         <div>
-          <h2>Preview</h2>
+          <h2>预览</h2>
           <div class="preview-wrap"><div id="preview" class="preview">
             <div class="pv-rail">
               <span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-8a3.5 3.5 0 0 1 0-7H12"/></svg></span>
@@ -92,101 +92,101 @@
             </div>
             <div class="pv-main">
               <div class="pv-head">
-                <div class="pv-act">‹&nbsp; Act 1: Grelwood</div>
-                <div class="pv-meta"><span>The Grelwood</span><span>Tester, level 9 ▾</span></div>
+                <div class="pv-act">‹&nbsp; 第 1 章：Grelwood</div>
+                <div class="pv-meta"><span>The Grelwood</span><span>Tester，9 级 ▾</span></div>
                 <div class="pv-prog"><div></div></div>
               </div>
               <div class="pv-body">
                 <div class="pv-zone">The Grelwood</div>
-                <div class="pv-step done"><span class="mark" style="--type:#4CAF50"></span><span>Activate waypoint</span></div>
-                <div class="pv-step current"><span class="mark" style="--type:#00BCD4"></span><span><span class="desc">Summon Una near waypoint</span><div class="p-sub">Important NPC for quest progression</div></span></div>
-                <div class="pv-step"><span class="mark" style="--type:#2196F3"></span><span>Go to The Grim Tangle<div class="p-sub">Diamond-shaped zone</div></span></div>
-                <div class="pv-step"><span class="mark" style="--type:#F44336"></span><span>Kill the Blackjaw<div class="p-reward">Runed Girdle, Runed Guard</div></span></div>
+                <div class="pv-step done"><span class="mark" style="--type:#4CAF50"></span><span>点亮 Waypoint</span></div>
+                <div class="pv-step current"><span class="mark" style="--type:#00BCD4"></span><span><span class="desc">在 Waypoint 附近召唤 Una</span><div class="p-sub">推进任务要用的 NPC</div></span></div>
+                <div class="pv-step"><span class="mark" style="--type:#2196F3"></span><span>去 The Grim Tangle<div class="p-sub">菱形地图</div></span></div>
+                <div class="pv-step"><span class="mark" style="--type:#F44336"></span><span>打 Blackjaw<div class="p-reward">Runed Girdle, Runed Guard</div></span></div>
               </div>
             </div>
           </div></div>
-          <p class="help">A small copy of the overlay, on a game-like background, so you can judge how readable it is.</p>
+          <p class="help">提醒框的小预览，背景模拟游戏画面，方便你判断看不看得清。</p>
         </div>
       </div>
     </section>
 
     <!-- BUILDS -->
     <section id="tab-builds" class="hidden">
-      <h2>Import a build</h2>
-      <p class="help">Paste any of these, then click Import:</p>
+      <h2>导入 build</h2>
+      <p class="help">粘贴下面任意一种，然后点「导入」：</p>
       <ul class="help">
-        <li>A Path of Building code, or a <code>pobb.in</code> / <code>poe.ninja</code> build link</li>
-        <li>A Maxroll PoE2 build guide or planner link (<code>maxroll.gg/poe2/…</code>)</li>
-        <li>A Mobalytics PoE2 build link (<code>mobalytics.gg/poe-2/builds/…</code>)</li>
+        <li>Path of Building 代码，或 <code>pobb.in</code> / <code>poe.ninja</code> 的 build 链接</li>
+        <li>Maxroll PoE2 的 build 攻略或 planner 链接（<code>maxroll.gg/poe2/…</code>）</li>
+        <li>Mobalytics PoE2 的 build 链接（<code>mobalytics.gg/poe-2/builds/…</code>）</li>
       </ul>
-      <textarea id="importInput" rows="4" placeholder="Paste a PoB code or a build guide link…"></textarea>
-      <div class="buttons"><button id="importBtn" class="primary">Import</button><span id="importStatus" class="help"></span></div>
+      <textarea id="importInput" rows="4" placeholder="粘贴 PoB 代码或 build 攻略链接…"></textarea>
+      <div class="buttons"><button id="importBtn" class="primary">导入</button><span id="importStatus" class="help"></span></div>
 
-      <h2>Your builds</h2>
+      <h2>你的 build</h2>
       <div id="buildList"></div>
 
       <div id="activeBuildBox" class="hidden">
-        <h2>Active build setup</h2>
-        <div class="field"><label>Gem setup shown on the overlay</label><select id="pinSkillSet"></select></div>
-        <div class="field"><label>Passive tree shown</label><select id="pinTreeSpec"></select></div>
-        <p class="help">"Auto" picks the setup whose name fits your current act or level, like "Act 2" or "Level 12-24".</p>
+        <h2>当前 build 设置</h2>
+        <div class="field"><label>提醒框上显示的宝石搭配</label><select id="pinSkillSet"></select></div>
+        <div class="field"><label>显示的天赋树</label><select id="pinTreeSpec"></select></div>
+        <p class="help">「自动」会按名字挑和你当前章节或等级对得上的那一套，比如 "Act 2" 或 "Level 12-24"。</p>
       </div>
     </section>
 
     <!-- GUIDE -->
     <section id="tab-guide" class="hidden">
-      <h2>Guide route</h2>
+      <h2>路线来源</h2>
       <div class="status ok" id="guideSource"></div>
       <div class="buttons">
-        <button id="guideXile" class="primary">Update from XileHUD</button>
-        <button id="guideImport">Import guide file…</button>
-        <button id="guideExport">Save my guide to a file…</button>
-        <button id="guideReset" class="danger">Reset to built-in</button>
+        <button id="guideXile" class="primary">从 XileHUD 更新</button>
+        <button id="guideImport">导入路线文件…</button>
+        <button id="guideExport">把我的路线存成文件…</button>
+        <button id="guideReset" class="danger">换回自带路线</button>
       </div>
-      <p class="help" id="guideMsg">"Update from XileHUD" downloads their latest route from GitHub, so you get new acts once they've added them. Acts you recorded yourself are kept until the new route covers them.</p>
+      <p class="help" id="guideMsg">「从 XileHUD 更新」会从 GitHub 下载他们最新的英文路线，会替换掉你导入的暗影路线。你自己录制的章节会保留，直到新路线覆盖它们。</p>
 
-      <h2>Auto-advance</h2>
-      <label class="check"><input type="checkbox" id="g-autoAdvance"> Tick off steps automatically when I change zones</label>
-      <label class="check"><input type="checkbox" id="g-catchUp"> Catch up if I skip ahead (look up to 6 zones ahead)</label>
+      <h2>自动推进</h2>
+      <label class="check"><input type="checkbox" id="g-autoAdvance"> 换区域时自动勾掉步骤</label>
+      <label class="check"><input type="checkbox" id="g-catchUp"> 跳过区域时自动追上（最多往后看 6 个区域）</label>
 
-      <h2>What to show</h2>
-      <label class="check"><input type="checkbox" id="g-showHints"> Hints and layout tips</label>
-      <label class="check"><input type="checkbox" id="g-showOptional"> Optional steps</label>
-      <label class="check"><input type="checkbox" id="g-showCompleted"> Steps I've already done (greyed out)</label>
+      <h2>显示内容</h2>
+      <label class="check"><input type="checkbox" id="g-showHints"> 提示和方向提示</label>
+      <label class="check"><input type="checkbox" id="g-showOptional"> 可选步骤</label>
+      <label class="check"><input type="checkbox" id="g-showCompleted"> 已完成的步骤（变灰显示，再点一次可以取消）</label>
 
-      <h2>Progress</h2>
-      <div class="field inline"><label>Current act</label><select id="g-act"></select></div>
+      <h2>进度</h2>
+      <div class="field inline"><label>当前章节</label><select id="g-act"></select></div>
       <div class="buttons">
-        <button id="resetAct">Reset this act</button>
-        <button id="resetAll" class="danger">Start a new character (reset everything)</button>
+        <button id="resetAct">重置这一章</button>
+        <button id="resetAll" class="danger">从头开始（重置全部进度）</button>
       </div>
-      <div class="buttons"><button id="resetQuests">Clear quest reward checkmarks</button></div>
+      <div class="buttons"><button id="resetQuests">清除任务奖励的勾选</button></div>
     </section>
 
     <!-- RECORDING -->
     <section id="tab-recording" class="hidden">
-      <h2>Record my playthrough</h2>
-      <label class="check"><input type="checkbox" id="g-record"> Record zones, levels, deaths, NPC lines and my notes</label>
-      <p class="help">Use this for new acts nobody has a guide for yet. Everything comes from Client.txt and stays on your PC. Press <b id="noteKey">Ctrl+Shift+M</b> in game to add a quick note to the zone you're in, like "+2 passives from boss" or "exit is north". Recordings can later be turned into a draft guide, or used to work out a faster route.</p>
+      <h2>录制我的流程</h2>
+      <label class="check"><input type="checkbox" id="g-record"> 记录区域、等级、死亡、NPC 对话和我的笔记</label>
+      <p class="help">用来记录还没有攻略的新章节。所有内容都来自 Client.txt，只存在你的电脑上。在游戏里按 <b id="noteKey">Ctrl+Shift+M</b> 可以给当前区域加一条笔记，比如「Boss 给 2 点 Passive」或「出口在上方」。录制内容之后可以变成路线草稿，或者用来找更快的路线。</p>
       <div class="buttons">
-        <button id="recAdd" class="primary">Add recorded acts to my guide</button>
-        <button id="recFolder">Open recordings folder</button>
-        <button id="recNew">Start a new session file</button>
+        <button id="recAdd" class="primary">把录制的章节加进我的路线</button>
+        <button id="recFolder">打开录制文件夹</button>
+        <button id="recNew">开始一个新的录制文件</button>
       </div>
       <p class="help" id="recMsg"></p>
 
-      <h2>New zones</h2>
-      <p class="help">Zones the app doesn't know yet show up by their game code. Give them a name and it's used everywhere.</p>
+      <h2>新区域</h2>
+      <p class="help">插件还不认识的区域会显示成游戏内部代码。给它起个名字，所有地方都会用这个名字。</p>
       <div id="unknownZones"></div>
 
-      <h2>Sessions</h2>
+      <h2>录制记录</h2>
       <div id="recList"></div>
     </section>
 
     <!-- HOTKEYS -->
     <section id="tab-hotkeys" class="hidden">
-      <h2>Hotkeys</h2>
-      <p class="help">Click a box and press the keys you want. Use at least one of Ctrl, Alt or Shift so you don't block keys the game needs. Press Backspace to clear.</p>
+      <h2>快捷键</h2>
+      <p class="help">点一个输入框，然后按下想用的按键。至少要带 Ctrl、Alt 或 Shift 中的一个，免得占用游戏要用的键。按 Backspace 清除。不想用快捷键的话，所有操作都可以直接用鼠标点提醒框完成。</p>
       <div id="hotkeyErrors" class="status bad hidden"></div>
       <div id="hotkeyList"></div>
     </section>

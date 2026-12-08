@@ -26,14 +26,14 @@ export interface GuideFile {
 
 export const STEP_TYPES: Record<string, { label: string; color: string }> = {
   ...(builtInLeveling as any).stepTypes,
-  note: { icon: 'note', color: '#E0E0E0', label: 'My note' },
+  note: { icon: 'note', color: '#E0E0E0', label: '我的笔记' },
 };
 
 const BUILT_IN_ZONES: ZoneInfo[] = (builtInZones as any).zonesByAct.flatMap((a: any) =>
   a.zones.map((z: any) => ({ id: String(z.id).toLowerCase(), name: String(z.name), act: a.actNumber })));
 
 export function builtInGuide(): GuideFile {
-  return { source: 'Built-in (from XileHUD)', updatedAt: 0, acts: (builtInLeveling as any).acts, zones: [] };
+  return { source: '自带路线（暗影陷阱 · 1.0 · 中文）', updatedAt: 0, acts: (builtInLeveling as any).acts, zones: [] };
 }
 
 // ---------- the active guide ----------
@@ -71,15 +71,15 @@ const str = (v: unknown, max = 500) => (typeof v === 'string' ? v.slice(0, max) 
  */
 export function validateGuide(raw: any, source: string): GuideFile {
   if (!raw || typeof raw !== 'object' || !Array.isArray(raw.acts)) {
-    throw new Error('This file is not a leveling guide (no "acts" list found).');
+    throw new Error('这个文件不是路线文件（里面没有 "acts" 列表）。');
   }
   const seen = new Set<string>();
   const acts: GuideAct[] = raw.acts.map((a: any, ai: number) => {
-    if (!a || !Array.isArray(a.steps)) throw new Error(`Act ${ai + 1} has no steps.`);
+    if (!a || !Array.isArray(a.steps)) throw new Error(`第 ${ai + 1} 章没有步骤。`);
     const steps: GuideStep[] = a.steps.map((s: any, si: number) => {
       const zoneId = str(s?.zoneId, 80);
       const description = str(s?.description);
-      if (!zoneId || !description) throw new Error(`Act ${ai + 1}, step ${si + 1} is missing "zoneId" or "description".`);
+      if (!zoneId || !description) throw new Error(`第 ${ai + 1} 章第 ${si + 1} 步缺少 "zoneId" 或 "description"（区域或说明）。`);
       let id = str(s.id, 120) || `a${ai + 1}-s${si + 1}`;
       while (seen.has(id)) id += '_';
       seen.add(id);
@@ -93,7 +93,7 @@ export function validateGuide(raw: any, source: string): GuideFile {
     });
     return { actNumber: Number.isFinite(a.actNumber) ? a.actNumber : ai + 1, actName: str(a.actName, 120) || `Act ${ai + 1}`, steps };
   });
-  if (!acts.length) throw new Error('The guide has no acts.');
+  if (!acts.length) throw new Error('这个路线文件里没有章节。');
 
   const zones: ZoneInfo[] = [];
   if (Array.isArray(raw.zones)) {

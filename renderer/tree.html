@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
-  <title>Passive tree</title>
+  <title>天赋树</title>
   <link rel="stylesheet" href="overlay.css">
   <link rel="stylesheet" href="tree.css">
 </head>
@@ -11,27 +11,27 @@
   <div class="panel">
     <header class="drag">
       <div class="row top">
-        <button class="nodrag icon" id="specPrev" title="Previous tree">‹</button>
-        <div class="act-title" id="specTitle">Passive tree</div>
-        <button class="nodrag icon" id="specNext" title="Next tree">›</button>
-        <button class="nodrag chip" id="specAuto" title="Pick the tree that fits your act and level">Auto</button>
+        <button class="nodrag icon" id="specPrev" title="上一个天赋树">‹</button>
+        <div class="act-title" id="specTitle">天赋树</div>
+        <button class="nodrag icon" id="specNext" title="下一个天赋树">›</button>
+        <button class="nodrag chip" id="specAuto" title="按你现在的章节和等级自动选">自动</button>
         <span class="spacer"></span>
-        <button class="nodrag icon" id="btnList" title="Show notables list">☰</button>
-        <button class="nodrag icon" id="btnFit" title="Zoom to your nodes">⤢</button>
-        <button class="nodrag icon" id="btnClose" title="Hide">✕</button>
+        <button class="nodrag icon" id="btnList" title="显示 Notable 列表">☰</button>
+        <button class="nodrag icon" id="btnFit" title="缩放到你点的节点">⤢</button>
+        <button class="nodrag icon" id="btnClose" title="隐藏">✕</button>
       </div>
       <div class="row meta legend">
-        <span><i class="sw kept"></i>Already taken</span>
-        <span><i class="sw added"></i>New in this tree</span>
+        <span><i class="sw kept"></i>已经点了</span>
+        <span><i class="sw added"></i>这一阶段新加</span>
         <span class="spacer"></span>
-        <span class="muted">Scroll to zoom, drag to move</span>
+        <span class="muted">滚轮缩放，拖动移动</span>
       </div>
     </header>
     <div class="tree-body">
-      <div id="viewport" class="viewport nodrag"><div class="empty" id="treeEmpty">Loading…</div></div>
+      <div id="viewport" class="viewport nodrag"><div class="empty" id="treeEmpty">加载中…</div></div>
       <aside id="list" class="list hidden"></aside>
     </div>
-    <div class="grip nodrag" id="grip" title="Drag to resize"></div>
+    <div class="grip nodrag" id="grip" title="拖动改变大小"></div>
   </div>
   <style id="treeStyle"></style>
   <script src="js/common.js"></script>

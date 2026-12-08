@@ -121,12 +121,12 @@ function renderNotes(raw: string): string {
   return out.join('\n');
 }
 
-/** "Act 1: Grelwood" for normal acts; names that already say Act/Interlude are shown as they are. */
+/** "第 1 章：Grelwood" for normal acts; names that already say Act/Interlude are shown as they are. */
 function actLabel(act: GuideAct): string {
-  return act.actNumber <= 4 && !/^(act|interlude)\b/i.test(act.actName) ? `Act ${act.actNumber}: ${act.actName}` : act.actName;
+  return act.actNumber <= 4 && !/^(act|interlude)\b/i.test(act.actName) ? `第 ${act.actNumber} 章：${act.actName}` : act.actName;
 }
 
 /** Display name for a character; new ones are unnamed until their first level-up. */
 function charName(c: { name: string }) {
-  return c.name || 'New character';
+  return c.name || '新角色';
 }

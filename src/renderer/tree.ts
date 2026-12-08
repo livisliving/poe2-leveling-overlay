@@ -47,7 +47,7 @@ async function trLoad(fit: boolean) {
   const viewport = $('#viewport');
   if (!data) {
     trData = null;
-    viewport.innerHTML = '<div class="empty">Import a build with a passive tree to see it here.</div>';
+    viewport.innerHTML = '<div class="empty">导入一个带天赋树的 build，就能在这里看到。</div>';
     trSvg = null; trSvgLoaded = false;
     trUpdateHeader();
     return;
@@ -71,7 +71,7 @@ async function trLoad(fit: boolean) {
 function trUpdateHeader() {
   const pinned = trSnap?.settings.pinnedTreeSpec;
   $('#specAuto').classList.toggle('on', pinned === null || pinned === undefined);
-  $('#specTitle').textContent = trData ? `${trData.specTitles[trData.specIndex]} (${trData.specIndex + 1}/${trData.specTitles.length})` : 'Passive tree';
+  $('#specTitle').textContent = trData ? `${trData.specTitles[trData.specIndex]} (${trData.specIndex + 1}/${trData.specTitles.length})` : '天赋树';
 }
 
 function trApplyStyle() {
@@ -100,9 +100,9 @@ function trApplyStyle() {
 
 function trRenderList() {
   const list = $('#list');
-  if (!trData || !trData.highlights.length) { list.innerHTML = '<div class="empty">No notables in this tree.</div>'; return; }
+  if (!trData || !trData.highlights.length) { list.innerHTML = '<div class="empty">这个天赋树里没有 Notable。</div>'; return; }
   list.innerHTML = trData.highlights.map((h) => `
-    <div class="node ${h.isNew ? 'new' : ''}"><b>${esc(h.name)}</b><span class="kind">${h.isNew ? 'new · ' : ''}${esc(h.kind)}</span>
+    <div class="node ${h.isNew ? 'new' : ''}"><b>${esc(h.name)}</b><span class="kind">${h.isNew ? '新 · ' : ''}${esc(h.kind)}</span>
       <div class="stats">${h.stats.map(esc).join('<br>')}</div></div>`).join('');
 }
 

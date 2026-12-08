@@ -97,14 +97,14 @@ export class ClientLogWatcher extends EventEmitter {
   start(filePath: string) {
     this.stop();
     if (!filePath || !fs.existsSync(filePath)) {
-      this.emit('status', { ok: false, message: 'Client.txt not found' });
+      this.emit('status', { ok: false, message: '没找到 Client.txt' });
       return;
     }
     this.filePath = filePath;
     this.position = fs.statSync(filePath).size;
     this.partial = '';
     this.timer = setInterval(() => this.poll(), 500);
-    this.emit('status', { ok: true, message: `Watching ${filePath}` });
+    this.emit('status', { ok: true, message: `正在读取 ${filePath}` });
   }
 
   stop() {

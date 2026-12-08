@@ -44,7 +44,7 @@ export function defaultSettings(): Settings {
     },
     guide: {
       currentAct: 0, completed: [], autoAdvance: true, catchUp: true,
-      showHints: true, showOptional: true, showCompleted: false, upcomingCount: 8, record: false,
+      showHints: true, showOptional: true, showCompleted: true, upcomingCount: 8, record: false,
     },
     builds: [],
     activeBuildId: null,

@@ -53,13 +53,14 @@ async function main() {
     // Riverbank -> town: completes the riverbank steps
     assert.ok(applyZoneEntered(st, 'g1_town', false));
     const steps = ACTS[0].steps;
-    assert.ok(st.completed.has(steps[0].id) && st.completed.has(steps[1].id));
-    assert.ok(!st.completed.has(steps[2].id), 'town step should still be open');
+    const toTown = steps.findIndex((s) => s.nextZoneId === 'g1_town');
+    assert.ok(steps.slice(0, toTown + 1).every((s) => st.completed.has(s.id)), 'riverbank steps done');
+    assert.ok(!st.completed.has(steps[toTown + 1].id), 'town step should still be open');
     // Re-entering town changes nothing
     assert.ok(!applyZoneEntered(st, 'g1_town', false));
     // Town -> Clearfell: completes town steps
     assert.ok(applyZoneEntered(st, 'g1_2', false));
-    assert.ok(st.completed.has(steps[3].id));
+    assert.ok(st.completed.has(steps[toTown + 1].id));
   });
 
   await test('catch-up handles skipping a zone', () => {
@@ -68,7 +69,8 @@ async function main() {
     // Jump straight from Riverbank to Clearfell (skipping the town)
     assert.ok(!applyZoneEntered(strict, 'g1_2', false));
     assert.ok(applyZoneEntered(loose, 'g1_2', true));
-    assert.ok(loose.completed.has(ACTS[0].steps[3].id));
+    const toClearfell = ACTS[0].steps.findIndex((s) => s.nextZoneId === 'g1_2');
+    assert.ok(loose.completed.has(ACTS[0].steps[toClearfell].id));
   });
 
   await test('hotkey next / undo', () => {
@@ -172,7 +174,7 @@ async function main() {
 
 
   await test('validates imported guides', () => {
-    assert.throws(() => validateGuide({ hello: 1 }, 'x'), /no "acts"/);
+    assert.throws(() => validateGuide({ hello: 1 }, 'x'), /"acts" 列表/);
     assert.throws(() => validateGuide({ acts: [{ steps: [{ description: 'x' }] }] }, 'x'), /zoneId/);
     const g = validateGuide({
       acts: [{ actNumber: 5, actName: 'Act 5', steps: [{ zoneId: 'G5_1', description: 'Go', nextZoneId: 'G5_2' }, { id: 'dup', zoneId: 'G5_2', description: 'a' }, { id: 'dup', zoneId: 'G5_2', description: 'b' }] }],

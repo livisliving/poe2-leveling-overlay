@@ -35,7 +35,7 @@ let lastUpdateState = '';
 let recorder: Recorder;
 let tray: Tray | null = null;
 let clickThrough = false;
-let clientStatus = { ok: false, message: 'Not started' };
+let clientStatus = { ok: false, message: '还没开始' };
 let hotkeyErrors: string[] = [];
 const watcher = new ClientLogWatcher();
 
@@ -152,7 +152,7 @@ async function startWatcher(autoDetect: boolean) {
     if (p) store.update((s) => { s.clientTxtPath = p; });
   }
   if (p) watcher.start(p);
-  else clientStatus = { ok: false, message: 'Client.txt not found. Start the game or pick the file in Settings.' };
+  else clientStatus = { ok: false, message: '没找到 Client.txt。先打开游戏，或者在设置里选择这个文件。' };
   broadcast();
 }
 
@@ -217,7 +217,7 @@ function openSettings(tab?: string) {
   }
   settingsWin = new BrowserWindow({
     width: 760, height: 720, minWidth: 600, minHeight: 500,
-    title: 'PoE2 Leveling Overlay: Settings', autoHideMenuBar: true,
+    title: 'PoE2 升级提醒：设置', autoHideMenuBar: true,
     backgroundColor: '#17171c', webPreferences,
   });
   settingsWin.loadFile(path.join(RENDERER, 'settings.html'), tab ? { hash: tab } : undefined);
@@ -300,7 +300,7 @@ function registerHotkeys(keys: Hotkeys) {
 function createTray() {
   const icon = nativeImage.createFromPath(path.join(RENDERER, 'icon.png'));
   tray = new Tray(icon.isEmpty() ? nativeImage.createEmpty() : icon);
-  tray.setToolTip('PoE2 Leveling Overlay');
+  tray.setToolTip('PoE2 升级提醒（单击显示 / 隐藏）');
   rebuildTrayMenu();
   tray.on('click', toggleOverlay);
 }
@@ -309,17 +309,17 @@ function rebuildTrayMenu() {
   if (!tray) return;
   const ready = updater?.status.state === 'ready';
   tray.setContextMenu(Menu.buildFromTemplate([
-    ...(ready ? [{ label: `Restart to update (v${updater!.status.version})`, click: () => updater?.install() }, { type: 'separator' as const }] : []),
-    { label: 'Show / hide overlay', click: toggleOverlay },
-    { label: 'Show / hide passive tree', click: toggleTree },
-    { label: 'Settings', click: () => openSettings() },
-    { label: 'Reset window positions', click: () => {
+    ...(ready ? [{ label: `重启并更新（v${updater!.status.version}）`, click: () => updater?.install() }, { type: 'separator' as const }] : []),
+    { label: '显示 / 隐藏提醒框', click: toggleOverlay },
+    { label: '显示 / 隐藏天赋树', click: toggleTree },
+    { label: '设置', click: () => openSettings() },
+    { label: '重置窗口位置', click: () => {
       store.update((s) => { s.overlayBounds = null; s.treeBounds = null; });
       overlay?.close(); treeWin?.close(); setTimeout(createOverlay, 100);
     } },
-    { label: 'Check for updates', click: () => updater?.check() },
+    { label: '检查更新', click: () => updater?.check() },
     { type: 'separator' },
-    { label: 'Quit', click: () => app.quit() },
+    { label: '退出', click: () => app.quit() },
   ]));
 }
 
@@ -390,11 +390,11 @@ function registerIpc() {
   ipcMain.handle('guide:resetAll', () => guideAction((st) => { st.completed.clear(); st.currentAct = 0; return true; }));
 
   ipcMain.handle('build:import', async (_e, input: string) => {
-    if (typeof input !== 'string' || !input.trim()) return { ok: false, error: 'Paste a PoB code or a build guide link first.' };
+    if (typeof input !== 'string' || !input.trim()) return { ok: false, error: '先粘贴 PoB 代码或 build 攻略链接。' };
     try {
       const build = await importBuild(input);
       if (!build.skillSets.length && !build.treeSpecs.length && !build.notes.length) {
-        return { ok: false, error: 'The build was read, but it had no gems, tree or notes in it.' };
+        return { ok: false, error: '读到了 build，但里面没有宝石、天赋树或笔记。' };
       }
       store.update((s) => {
         s.builds.unshift(build); s.activeBuildId = build.id;
@@ -441,7 +441,7 @@ function registerIpc() {
   });
   ipcMain.handle('client:browse', async () => {
     const res = await dialog.showOpenDialog(settingsWin ?? undefined as any, {
-      title: 'Select the Path of Exile 2 Client.txt (in the game folder, under logs)',
+      title: '选择 Path of Exile 2 的 Client.txt（在游戏文件夹的 logs 里）',
       filters: [{ name: 'Client.txt', extensions: ['txt'] }],
       properties: ['openFile'],
     });
@@ -478,39 +478,39 @@ function registerIpc() {
   ipcMain.handle('guide:updateXile', guideResult(async () => {
     const next = await guideStore.downloadXileHud();
     const { keptDrafts } = guideStore.replaceKeepingMine(next);
-    return `Loaded ${next.acts.length} acts from ${next.source}.${keptDrafts ? ` Kept ${keptDrafts} recorded act(s) it doesn't cover yet.` : ''}`;
+    return `已从 ${next.source} 加载 ${next.acts.length} 章。${keptDrafts ? `保留了 ${keptDrafts} 个它还没覆盖的录制章节。` : ''}`;
   }));
   ipcMain.handle('guide:import', guideResult(async () => {
     const res = await dialog.showOpenDialog(settingsWin ?? undefined as any, {
-      title: 'Import a leveling guide', filters: [{ name: 'Guide (JSON)', extensions: ['json'] }], properties: ['openFile'],
+      title: '导入路线文件', filters: [{ name: '路线文件（JSON）', extensions: ['json'] }], properties: ['openFile'],
     });
-    if (res.canceled || !res.filePaths[0]) throw new Error('Cancelled.');
+    if (res.canceled || !res.filePaths[0]) throw new Error('已取消。');
     const file = res.filePaths[0];
-    if (fs.statSync(file).size > 20 * 1024 * 1024) throw new Error('That file is too big to be a guide.');
+    if (fs.statSync(file).size > 20 * 1024 * 1024) throw new Error('这个文件太大了，不像是路线文件。');
     let raw: unknown;
-    try { raw = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { throw new Error('That file is not valid JSON.'); }
-    const next = validateGuide(raw, `Imported: ${path.basename(file)}`);
+    try { raw = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { throw new Error('这个文件不是有效的 JSON。'); }
+    const next = validateGuide(raw, `导入：${path.basename(file)}`);
     const { keptDrafts } = guideStore.replaceKeepingMine(next);
-    return `Imported ${next.acts.length} acts.${keptDrafts ? ` Kept ${keptDrafts} recorded act(s).` : ''}`;
+    return `已导入 ${next.acts.length} 章。${keptDrafts ? `保留了 ${keptDrafts} 个录制章节。` : ''}`;
   }));
   ipcMain.handle('guide:export', guideResult(async () => {
     const res = await dialog.showSaveDialog(settingsWin ?? undefined as any, {
-      title: 'Save my leveling guide', defaultPath: 'poe2-leveling-guide.json', filters: [{ name: 'Guide (JSON)', extensions: ['json'] }],
+      title: '保存我的路线', defaultPath: 'poe2-leveling-guide.json', filters: [{ name: '路线文件（JSON）', extensions: ['json'] }],
     });
-    if (res.canceled || !res.filePath) throw new Error('Cancelled.');
+    if (res.canceled || !res.filePath) throw new Error('已取消。');
     const g = activeGuide();
     fs.writeFileSync(res.filePath, JSON.stringify({ source: g.source, acts: g.acts, zones: g.zones }, null, 2), 'utf8');
-    return `Saved to ${res.filePath}`;
+    return `已保存到 ${res.filePath}`;
   }));
-  ipcMain.handle('guide:resetBuiltIn', guideResult(async () => { guideStore.reset(); return 'Back to the built-in guide.'; }));
+  ipcMain.handle('guide:resetBuiltIn', guideResult(async () => { guideStore.reset(); return '已换回自带路线。'; }));
   ipcMain.handle('guide:addRecorded', guideResult(async () => {
     const sessions = recorder.list().map((r) => recorder.read(r.file));
     const nameFor = (code: string) => lookupZone(code)?.name ?? `New zone ${code}`;
     const g = activeGuide();
     const drafts = draftActsFromRecordings(sessions, g.acts, nameFor);
-    if (!drafts.length) throw new Error('No new acts found in your recordings. Recorded zones are all covered by the guide already.');
+    if (!drafts.length) throw new Error('录制里没有新章节，录到的区域路线里都已经有了。');
     guideStore.save({ ...g, acts: [...g.acts, ...drafts], source: `${g.source.replace(/ \+ recorded acts$/, '')} + recorded acts`, updatedAt: Date.now() });
-    return `Added ${drafts.map((a) => a.actName).join(', ')}.`;
+    return `已添加：${drafts.map((a) => a.actName).join('、')}。`;
   }));
   ipcMain.handle('zones:rename', (_e, code: string, name: string) => {
     if (typeof code !== 'string' || typeof name !== 'string' || !campaignGroup(code)) return;

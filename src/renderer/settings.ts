@@ -9,15 +9,16 @@ const ST_FONTS = ['Segoe UI', 'Verdana', 'Tahoma', 'Arial', 'Calibri', 'Trebuche
 const ST_RANGES: (keyof Appearance)[] = ['fontSize', 'lineHeight', 'bgOpacity', 'windowOpacity', 'cornerRadius'];
 const ST_COLORS: (keyof Appearance)[] = ['textColor', 'mutedColor', 'accentColor', 'currentColor', 'bgColor'];
 const ST_CHECKS: (keyof Appearance)[] = ['textOutline', 'boldText', 'compact', 'typeRingColors'];
+const ST_PRESET_NAMES: Record<string, string> = { Default: '默认', 'High contrast': '高对比度', Minimal: '极简', 'Large print': '大字' };
 const ST_GUIDE_CHECKS = ['autoAdvance', 'catchUp', 'showHints', 'showOptional', 'showCompleted', 'record'];
 const ST_HOTKEY_LABELS: Record<string, string> = {
-  toggleOverlay: 'Show / hide overlay',
-  clickThrough: 'Click-through on / off',
-  nextStep: 'Tick the current step',
-  prevStep: 'Undo the last tick',
-  toggleTree: 'Show / hide passive tree',
-  openSettings: 'Open settings',
-  addNote: 'Add a note (while recording)',
+  toggleOverlay: '显示 / 隐藏提醒框',
+  clickThrough: '鼠标穿透 开 / 关',
+  nextStep: '勾掉当前这一步',
+  prevStep: '撤销上一次勾选',
+  toggleTree: '显示 / 隐藏天赋树',
+  openSettings: '打开设置',
+  addNote: '添加笔记（录制时）',
 };
 
 function showTab(name: string) {
@@ -68,7 +69,7 @@ async function stInit() {
   // General
   $('#clientDetect').onclick = async () => {
     const p = await api.invoke<string | null>('client:detect');
-    if (!p) alert('Could not find Client.txt automatically. Start Path of Exile 2 and try again, or use Browse.');
+    if (!p) alert('没能自动找到 Client.txt。先打开 Path of Exile 2 再试一次，或者点「手动选择…」。');
   };
   $('#clientBrowse').onclick = () => api.invoke('client:browse');
   ($('#charLevel') as HTMLInputElement).onchange = (e) => {
@@ -83,12 +84,12 @@ async function stInit() {
     if (!b) return;
     const id = b.dataset.id!;
     if (b.dataset.cact === 'switch') api.invoke('char:switch', id);
-    if (b.dataset.cact === 'delete' && confirm('Delete this character and its progress?')) api.invoke('char:delete', id);
+    if (b.dataset.cact === 'delete' && confirm('删除这个角色和它的进度？')) api.invoke('char:delete', id);
     if (b.dataset.cact === 'rename') {
       // Electron has no prompt(), so edit the name in place.
       const nameEl = b.closest('.build')!.querySelector('.name') as HTMLElement;
       const current = id === stSnap.settings.activeCharacterId ? stSnap.settings.character.name : stSnap.settings.characters.find((c) => c.id === id)?.name || '';
-      nameEl.innerHTML = `<input type="text" maxlength="40" placeholder="Exact in-game name" value="${esc(current)}"> <button>Save</button>`;
+      nameEl.innerHTML = `<input type="text" maxlength="40" placeholder="和游戏里完全一样的名字" value="${esc(current)}"> <button>保存</button>`;
       const input = nameEl.querySelector('input')!;
       input.focus(); input.select();
       const save = () => api.invoke('char:rename', id, input.value);
@@ -101,7 +102,7 @@ async function stInit() {
   const presets = $('#presets');
   for (const name of Object.keys(stStatic.presets)) {
     const b = document.createElement('button');
-    b.textContent = name; b.dataset.preset = name;
+    b.textContent = ST_PRESET_NAMES[name] || name; b.dataset.preset = name;
     b.onclick = () => api.invoke('appearance:preset', name);
     presets.appendChild(b);
   }
@@ -149,33 +150,33 @@ async function stInit() {
   stFillActs();
   const actSel = $('#g-act') as HTMLSelectElement;
   actSel.onchange = () => api.invoke('guide:setAct', parseInt(actSel.value, 10));
-  $('#resetAct').onclick = () => { if (confirm('Untick every step in the current act?')) api.invoke('guide:resetAct'); };
-  $('#resetAll').onclick = () => { if (confirm('Reset all guide progress and go back to Act 1?')) api.invoke('guide:resetAll'); };
-  $('#resetQuests').onclick = () => { if (confirm('Clear all quest reward checkmarks?')) api.invoke('quests:reset'); };
+  $('#resetAct').onclick = () => { if (confirm('把当前章节的所有步骤都取消勾选？')) api.invoke('guide:resetAct'); };
+  $('#resetAll').onclick = () => { if (confirm('重置全部进度，回到第 1 章？')) api.invoke('guide:resetAll'); };
+  $('#resetQuests').onclick = () => { if (confirm('清除所有任务奖励的勾选？')) api.invoke('quests:reset'); };
 
   // Guide sources
   const guideAction = (channel: string, busyText: string) => async () => {
     const msg = $('#guideMsg');
     msg.textContent = busyText;
     const res = await api.invoke<{ ok: boolean; message?: string; error?: string }>(channel);
-    msg.textContent = res.ok ? `✓ ${res.message}` : res.error === 'Cancelled.' ? '' : `✗ ${res.error}`;
+    msg.textContent = res.ok ? `✓ ${res.message}` : res.error === '已取消。' ? '' : `✗ ${res.error}`;
   };
-  $('#guideXile').onclick = guideAction('guide:updateXile', 'Downloading from GitHub…');
+  $('#guideXile').onclick = guideAction('guide:updateXile', '正在从 GitHub 下载…');
   $('#guideImport').onclick = guideAction('guide:import', '');
   $('#guideExport').onclick = guideAction('guide:export', '');
   const resetGuide = guideAction('guide:resetBuiltIn', '');
-  $('#guideReset').onclick = () => { if (confirm('Go back to the built-in guide? Your imported or recorded acts will be removed (export them first if you want to keep them).')) resetGuide(); };
+  $('#guideReset').onclick = () => { if (confirm('换回插件自带的路线？你导入或录制的章节会被删掉（想保留的话先导出）。')) resetGuide(); };
 
   // Recording
   $('#recFolder').onclick = () => api.invoke('rec:openFolder');
-  $('#recNew').onclick = async () => { await api.invoke('rec:newSession'); $('#recMsg').textContent = '✓ The next thing you do in game starts a new file.'; };
+  $('#recNew').onclick = async () => { await api.invoke('rec:newSession'); $('#recMsg').textContent = '✓ 你在游戏里的下一个动作会开始一个新文件。'; };
   $('#recAdd').onclick = async () => {
     const res = await api.invoke<{ ok: boolean; message?: string; error?: string }>('guide:addRecorded');
     $('#recMsg').textContent = res.ok ? `✓ ${res.message}` : `✗ ${res.error}`;
   };
   $('#recList').addEventListener('click', async (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-file]');
-    if (btn && confirm('Delete this recording?')) { await api.invoke('rec:delete', btn.dataset.file); stLoadRecordings(); }
+    if (btn && confirm('删除这段录制？')) { await api.invoke('rec:delete', btn.dataset.file); stLoadRecordings(); }
   });
   $('#unknownZones').addEventListener('change', (e) => {
     const input = e.target as HTMLInputElement;
@@ -207,15 +208,15 @@ async function stLoadRecordings() {
   $('#recList').innerHTML = list.length ? list.map((r) => `
     <div class="build">
       <div class="name">${esc(new Date(r.startedAt).toLocaleString())} · ${fmtTime(r.endedAt - r.startedAt)}</div>
-      <div class="meta">${r.zones} zone changes (${r.uniqueZones} different) · ${r.deaths} deaths · ${r.notes} notes${r.levelTo ? ` · level ${r.levelFrom}→${r.levelTo}` : ''}${r.unknownZones.length ? ` · <b>${r.unknownZones.length} new zones</b>` : ''}<br>${esc(r.file)}</div>
-      <div class="buttons"><button class="danger" data-file="${esc(r.file)}">Delete</button></div>
-    </div>`).join('') : '<p class="help">No recordings yet. Turn on recording above and play.</p>';
+      <div class="meta">换区 ${r.zones} 次（${r.uniqueZones} 个不同区域）· 死亡 ${r.deaths} 次 · 笔记 ${r.notes} 条${r.levelTo ? ` · 等级 ${r.levelFrom}→${r.levelTo}` : ''}${r.unknownZones.length ? ` · <b>${r.unknownZones.length} 个新区域</b>` : ''}<br>${esc(r.file)}</div>
+      <div class="buttons"><button class="danger" data-file="${esc(r.file)}">删除</button></div>
+    </div>`).join('') : '<p class="help">还没有录制。在上面打开录制，然后开始玩。</p>';
 
   const unknown = new Map<string, string>();
   for (const r of list) for (const z of r.unknownZones) unknown.set(z.code, z.name);
   $('#unknownZones').innerHTML = unknown.size ? [...unknown.entries()].map(([code, name]) =>
-    `<div class="hotkey"><label><code>${esc(code)}</code></label><input type="text" data-code="${esc(code)}" value="${esc(name)}" placeholder="Zone name as shown in game"></div>`).join('')
-    : '<p class="help">None yet.</p>';
+    `<div class="hotkey"><label><code>${esc(code)}</code></label><input type="text" data-code="${esc(code)}" value="${esc(name)}" placeholder="游戏里显示的区域名"></div>`).join('')
+    : '<p class="help">暂时没有。</p>';
 }
 
 function stSetLabel(key: string, value: number) {
@@ -231,27 +232,27 @@ function stRender() {
   const upd = stSnap.update;
   const upEl = $('#updateStatus');
   upEl.className = `status ${upd?.state === 'error' ? 'bad' : 'ok'}`;
-  upEl.textContent = upd ? `Version ${upd.current}. ${upd.message}` : '';
+  upEl.textContent = upd ? `当前版本 ${upd.current}。${upd.message}` : '';
   $('#updateInstall').classList.toggle('hidden', upd?.state !== 'ready');
   ($('#updateCheck') as HTMLButtonElement).disabled = !upd || upd.state === 'disabled' || upd.state === 'checking' || upd.state === 'downloading';
 
   const status = $('#clientStatus');
   status.className = `status ${stSnap.status.clientTxt.ok ? 'ok' : 'bad'}`;
-  status.textContent = stSnap.status.clientTxt.ok ? `✓ Zone tracking is on.${s.lastZone ? ` Last zone: ${s.lastZone.name}.` : ''}` : stSnap.status.clientTxt.message;
-  ($('#clientPath') as HTMLInputElement).value = s.clientTxtPath || '(not set)';
+  status.textContent = stSnap.status.clientTxt.ok ? `✓ 区域追踪已开启。${s.lastZone ? `最后进入的区域：${s.lastZone.name}。` : ''}` : stSnap.status.clientTxt.message;
+  ($('#clientPath') as HTMLInputElement).value = s.clientTxtPath || '（还没设置）';
   const actName = (i: number) => { const a = stStatic.acts[i]; return a ? actLabel(a) : ''; };
-  const buildName = (id: string | null) => s.builds.find((b) => b.id === id)?.name || 'no build';
+  const buildName = (id: string | null) => s.builds.find((b) => b.id === id)?.name || '没有 build';
   const editing = (sel: string) => !!document.activeElement && $(sel).contains(document.activeElement) && document.activeElement.tagName === 'INPUT';
   if (!editing('#charList')) $('#charList').innerHTML = s.characters.map((c) => {
     const active = c.id === s.activeCharacterId;
     const live = active ? { ...c, name: s.character.name, className: s.character.className, level: s.character.level, currentAct: s.guide.currentAct, activeBuildId: s.activeBuildId } : c;
     return `<div class="build ${active ? 'active' : ''}">
-      <div class="name">${esc(charName(live))} ${active ? '<span class="help">(active)</span>' : ''}${c.seenOnly ? ' <span class="help">(seen in log)</span>' : ''}</div>
-      <div class="meta">${esc(live.className || 'class unknown')} · level ${live.level} · ${esc(actName(live.currentAct))} · ${esc(buildName(live.activeBuildId))}</div>
+      <div class="name">${esc(charName(live))} ${active ? '<span class="help">（当前）</span>' : ''}${c.seenOnly ? ' <span class="help">（日志里见过）</span>' : ''}</div>
+      <div class="meta">${esc(live.className || '职业未知')} · ${live.level} 级 · ${esc(actName(live.currentAct))} · ${esc(buildName(live.activeBuildId))}</div>
       <div class="buttons">
-        ${active ? '' : `<button data-cact="switch" data-id="${esc(c.id)}">Switch to</button>`}
-        <button data-cact="rename" data-id="${esc(c.id)}">Rename</button>
-        <button data-cact="delete" data-id="${esc(c.id)}" class="danger">Delete</button>
+        ${active ? '' : `<button data-cact="switch" data-id="${esc(c.id)}">切换到这个角色</button>`}
+        <button data-cact="rename" data-id="${esc(c.id)}">改名</button>
+        <button data-cact="delete" data-id="${esc(c.id)}" class="danger">删除</button>
       </div></div>`;
   }).join('');
   const lvl = $('#charLevel') as HTMLInputElement;
@@ -284,20 +285,20 @@ function stRender() {
   // Builds
   if (!editing('#buildList')) $('#buildList').innerHTML = s.builds.length ? s.builds.map((b) => `
     <div class="build ${b.id === s.activeBuildId ? 'active' : ''}">
-      <div class="name">${esc(b.name)} ${b.id === s.activeBuildId ? '<span class="help">(active)</span>' : ''}</div>
-      <div class="meta">${esc(b.source)} · ${esc(b.ascendancy || b.className || 'unknown class')} · ${b.skillSets.length} gem setups · ${b.treeSpecs.length} trees · ${b.notes.length} note sections<br>${esc(b.origin)}</div>
+      <div class="name">${esc(b.name)} ${b.id === s.activeBuildId ? '<span class="help">（当前）</span>' : ''}</div>
+      <div class="meta">${esc(b.source)} · ${esc(b.ascendancy || b.className || '职业未知')} · ${b.skillSets.length} 套宝石 · ${b.treeSpecs.length} 个天赋树 · ${b.notes.length} 段笔记<br>${esc(b.origin)}</div>
       <div class="buttons">
-        ${b.id === s.activeBuildId ? '' : `<button data-act="activate" data-id="${esc(b.id)}">Use this build</button>`}
-        <button data-act="rename" data-id="${esc(b.id)}">Rename</button>
-        <button data-act="delete" data-id="${esc(b.id)}" class="danger">Delete</button>
+        ${b.id === s.activeBuildId ? '' : `<button data-act="activate" data-id="${esc(b.id)}">用这个 build</button>`}
+        <button data-act="rename" data-id="${esc(b.id)}">改名</button>
+        <button data-act="delete" data-id="${esc(b.id)}" class="danger">删除</button>
       </div>
-    </div>`).join('') : '<p class="help">No builds yet.</p>';
+    </div>`).join('') : '<p class="help">还没有 build。</p>';
 
   const build = stSnap.activeBuild;
   $('#activeBuildBox').classList.toggle('hidden', !build);
   if (build) {
     const fill = (sel: HTMLSelectElement, titles: string[], pinned: number | null, auto: number) => {
-      sel.innerHTML = `<option value="auto">Auto (now: ${esc(titles[auto] ?? 'none')})</option>` +
+      sel.innerHTML = `<option value="auto">自动（现在：${esc(titles[auto] ?? '无')}）</option>` +
         titles.map((t, i) => `<option value="${i}">${esc(t)}</option>`).join('');
       sel.value = pinned === null ? 'auto' : String(pinned);
     };
@@ -310,14 +311,14 @@ function stRender() {
   ($('#g-act') as HTMLSelectElement).value = String(s.guide.currentAct);
 
   // Guide source + recording
-  const when = stSnap.guide.updatedAt ? ` · changed ${new Date(stSnap.guide.updatedAt).toLocaleDateString()}` : '';
-  $('#guideSource').textContent = `Using: ${stSnap.guide.source} · ${stSnap.guide.actCount} acts${when}`;
-  $('#noteKey').textContent = s.hotkeys.addNote || '(no hotkey set)';
+  const when = stSnap.guide.updatedAt ? ` · ${new Date(stSnap.guide.updatedAt).toLocaleDateString()} 修改` : '';
+  $('#guideSource').textContent = `正在使用：${stSnap.guide.source} · ${stSnap.guide.actCount} 章${when}`;
+  $('#noteKey').textContent = s.hotkeys.addNote || '（没有设置快捷键）';
 
   // Hotkeys
   for (const [name, accel] of Object.entries(s.hotkeys)) {
     const el = document.getElementById(`hk-${name}`) as HTMLInputElement | null;
-    if (el && !el.classList.contains('recording')) el.value = accel || '(none)';
+    if (el && !el.classList.contains('recording')) el.value = accel || '（无）';
   }
   const errs = $('#hotkeyErrors');
   errs.innerHTML = stSnap.status.hotkeyErrors.map(esc).join('<br>');
@@ -328,11 +329,11 @@ async function stImport() {
   const input = ($('#importInput') as HTMLTextAreaElement).value;
   const btn = $('#importBtn') as HTMLButtonElement;
   const status = $('#importStatus');
-  btn.disabled = true; status.textContent = 'Importing… (guide sites can take a few seconds)';
+  btn.disabled = true; status.textContent = '正在导入…（攻略网站可能要几秒）';
   const res = await api.invoke<{ ok: boolean; name?: string; error?: string }>('build:import', input);
   btn.disabled = false;
   if (res.ok) {
-    status.textContent = `✓ Imported "${res.name}". It's now the active build.`;
+    status.textContent = `✓ 已导入「${res.name}」，现在是当前 build。`;
     ($('#importInput') as HTMLTextAreaElement).value = '';
   } else {
     status.textContent = `✗ ${res.error}`;
@@ -344,12 +345,12 @@ function stOnBuildClick(e: MouseEvent) {
   if (!el) return;
   const id = el.dataset.id!;
   if (el.dataset.act === 'activate') api.invoke('build:activate', id);
-  if (el.dataset.act === 'delete' && confirm('Delete this build?')) api.invoke('build:delete', id);
+  if (el.dataset.act === 'delete' && confirm('删除这个 build？')) api.invoke('build:delete', id);
   if (el.dataset.act === 'rename') {
     const card = el.closest('.build')!;
     const nameEl = card.querySelector('.name') as HTMLElement;
     const current = stSnap.settings.builds.find((b) => b.id === id)?.name || '';
-    nameEl.innerHTML = `<input type="text" value="${esc(current)}" maxlength="80"> <button>Save</button>`;
+    nameEl.innerHTML = `<input type="text" value="${esc(current)}" maxlength="80"> <button>保存</button>`;
     const input = nameEl.querySelector('input')!;
     input.focus(); input.select();
     const save = () => api.invoke('build:rename', id, input.value);
@@ -386,15 +387,15 @@ function stBuildHotkeys() {
     `<div class="hotkey"><label>${esc(label)}</label><input type="text" id="hk-${name}" readonly></div>`).join('');
   for (const name of Object.keys(ST_HOTKEY_LABELS)) {
     const el = $(`#hk-${name}`) as HTMLInputElement;
-    el.onfocus = () => { el.classList.add('recording'); el.value = 'Press keys…'; };
+    el.onfocus = () => { el.classList.add('recording'); el.value = '按下按键…'; };
     el.onblur = () => { el.classList.remove('recording'); stRender(); };
     el.onkeydown = (e) => {
       e.preventDefault();
       if (e.key === 'Backspace') { patch({ hotkeys: { [name]: '' } }); el.blur(); return; }
       const accel = stAccelerator(e);
-      if (!accel) { el.value = 'Add Ctrl, Alt or Shift…'; return; }
+      if (!accel) { el.value = '要加上 Ctrl、Alt 或 Shift…'; return; }
       const taken = Object.entries(stSnap.settings.hotkeys).find(([n, v]) => n !== name && v === accel);
-      if (taken) { el.value = `Already used: ${ST_HOTKEY_LABELS[taken[0]]}`; return; }
+      if (taken) { el.value = `已被占用：${ST_HOTKEY_LABELS[taken[0]]}`; return; }
       patch({ hotkeys: { [name]: accel } });
       el.blur();
     };

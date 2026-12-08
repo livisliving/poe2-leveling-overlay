@@ -61,7 +61,7 @@ export async function importBuild(input: string): Promise<LiteBuild> {
 
   if (source === 'pob') {
     const parsed = await parsePobCode(input.trim(), 'poe2');
-    if (!parsed) throw new Error('That does not look like a valid PoB code or pobb.in / poe.ninja link.');
+    if (!parsed) throw new Error('这看起来不是有效的 PoB 代码，也不是 pobb.in / poe.ninja 链接。');
     const treeSpecs = toTreeSpecs(parsed.treeSpecs);
     const firstUrlVersion = parsed.treeSpecs.find((t) => t.parsedUrl)?.parsedUrl?.version;
     const version = detectPoe2TreeVersion(treeSpecs[0]?.nodes || [], 'pob', firstUrlVersion).version;

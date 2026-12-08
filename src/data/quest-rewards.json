@@ -1,78 +1,230 @@
 {
-  "source": "Adapted from XileHUD (GPL-3.0) quest passives helper",
+  "source": "Adapted from XileHUD (GPL-3.0) quest passives helper · translated to Chinese (zh-CN fork) · interludes removed for 1.0 (pathofexile2.com/community/post/683)",
   "acts": [
     {
-      "title": "Act 1",
-      "summary": "+4 passive skill points, +10% cold resistance, 30 spirit, +20 maximum life.",
+      "title": "第 1 章",
+      "summary": "+4 Passive Skill Points，+10% Cold Resistance，+30 Spirit，+20 maximum Life",
       "steps": [
-        { "id": "a1-clearfell", "text": "Clearfell: kill Beira of the Rotten Pack for +10% cold resistance.", "tags": ["Resistance"] },
-        { "id": "a1-hunting", "text": "Hunting Grounds: kill Crowbell for +2 passive skill points.", "tags": ["Passive"] },
-        { "id": "a1-freythorn", "text": "Freythorn: kill The King in the Mist for +30 spirit.", "notes": ["Summon him by completing Ritual encounters.", "Drops a guaranteed Uncut Spirit Gem on first kill."], "tags": ["Spirit"] },
-        { "id": "a1-ogham-farmlands", "text": "Ogham Farmlands: find Una's Lute and deliver it to Una for +2 passive skill points.", "tags": ["Passive"] },
-        { "id": "a1-ogham-village", "text": "Ogham Village: deliver the Smithing Tools to Renly to unlock the Salvaging Bench.", "tags": ["Other"] },
-        { "id": "a1-manor", "text": "Ogham Manor: kill Candlemass, the Living Rite for +20 maximum life.", "notes": ["Wake him up by clicking the Psalm of Madness."], "tags": ["Life"] }
+        {
+          "id": "a1-clearfell",
+          "text": "Clearfell：打 Beira of the Rotten Pack，+10% Cold Resistance",
+          "tags": [
+            "Resistance"
+          ]
+        },
+        {
+          "id": "a1-hunting",
+          "text": "Hunting Grounds：打 Crowbell，+2 Passive Skill Points",
+          "tags": [
+            "Passive"
+          ]
+        },
+        {
+          "id": "a1-freythorn",
+          "text": "Freythorn：打 The King in the Mists，+30 Spirit",
+          "notes": [
+            "完成 Ritual 才能召唤他。",
+            "第一次击杀必掉 Uncut Spirit Gem。"
+          ],
+          "tags": [
+            "Spirit"
+          ]
+        },
+        {
+          "id": "a1-ogham-farmlands",
+          "text": "Ogham Farmlands：找到 Una's Lute 交给 Una，+2 Passive Skill Points",
+          "tags": [
+            "Passive"
+          ]
+        },
+        {
+          "id": "a1-ogham-village",
+          "text": "Ogham Village：把 Smithing Tools 交给 Renly，解锁 Salvaging Bench",
+          "tags": [
+            "Other"
+          ]
+        },
+        {
+          "id": "a1-manor",
+          "text": "Ogham Manor：打 Candlemass, the Living Rite，+20 maximum Life",
+          "notes": [
+            "点 Psalm of Madness 叫醒他。"
+          ],
+          "tags": [
+            "Life"
+          ]
+        }
       ]
     },
     {
-      "title": "Act 2",
-      "summary": "+4 passive skill points, +10% lightning resistance and a bonus of your choice.",
+      "title": "第 2 章",
+      "summary": "+4 Passive Skill Points，+10% Lightning Resistance，外加一个自选加成",
       "steps": [
-        { "id": "a2-keth", "text": "Keth: kill Kabala, Constrictor Queen for +2 passive skill points.", "tags": ["Passive"] },
-        { "id": "a2-kabala-relic", "text": "The Bone Pits and Keth: find the Kabala and Sun Clan relics for the Valley of the Titans.", "tags": ["Other"] },
-        { "id": "a2-valley", "text": "Valley of the Titans: place both relics at the altar and choose a bonus (swappable later).", "notes": ["30% increased Charm Charges gained, +1 Charm Slot.", "30% increased Charm Effect Duration, +1 Charm Slot."], "tags": ["Other"] },
-        { "id": "a2-deshar", "text": "Deshar: deliver the Final Letter to Shambrin for +2 passive skill points.", "tags": ["Passive"] },
-        { "id": "a2-spires", "text": "The Spires of Deshar: click the Sisters of Garukhan shrine for +10% lightning resistance.", "tags": ["Resistance"] }
+        {
+          "id": "a2-keth",
+          "text": "Keth：打 Kabala, Constrictor Queen，+2 Passive Skill Points",
+          "tags": [
+            "Passive"
+          ]
+        },
+        {
+          "id": "a2-kabala-relic",
+          "text": "The Bone Pits 和 Keth：找到 Kabala 和 Sun Clan 的 Relic，带去 Valley of the Titans",
+          "tags": [
+            "Other"
+          ]
+        },
+        {
+          "id": "a2-valley",
+          "text": "Valley of the Titans：把两个 Relic 放上祭坛，选一个加成（之后可以换）",
+          "notes": [
+            "30% increased Charm Charges gained，+1 Charm Slot。",
+            "30% increased Charm Effect Duration，+1 Charm Slot。"
+          ],
+          "tags": [
+            "Other"
+          ]
+        },
+        {
+          "id": "a2-deshar",
+          "text": "Deshar：把 Final Letter 交给 Shambrin，+2 Passive Skill Points",
+          "tags": [
+            "Passive"
+          ]
+        },
+        {
+          "id": "a2-spires",
+          "text": "The Spires of Deshar：点 Sisters of Garukhan 神龛，+10% Lightning Resistance",
+          "tags": [
+            "Resistance"
+          ]
+        }
       ]
     },
     {
-      "title": "Act 3",
-      "summary": "+4 passive skill points, +10% fire resistance, 30 spirit and a bonus of your choice.",
+      "title": "第 3 章",
+      "summary": "+4 Passive Skill Points，+10% Fire Resistance，+30 Spirit，外加一个自选加成",
       "steps": [
-        { "id": "a3-sandswept", "text": "Sandswept Marsh: click the basket at the Orok campfire for a guaranteed Lesser Jeweller's Orb.", "tags": ["Other"] },
-        { "id": "a3-jungle", "text": "Jungle Ruins: kill Mighty Silverfist for +2 passive skill points.", "tags": ["Passive"] },
-        { "id": "a3-bog", "text": "The Azak Bog: kill Ignagduk, the Bog Witch for +30 spirit.", "notes": ["Drops a guaranteed Uncut Spirit Gem on first kill."], "tags": ["Spirit"] },
-        { "id": "a3-venom", "text": "The Venom Crypts: deliver the Venom Vial to Servi and choose one bonus (permanent).", "notes": ["25% increased Stun Threshold.", "30% increased Elemental Ailment Threshold.", "25% increased Mana Regeneration Rate."], "tags": ["Other"] },
-        { "id": "a3-machinarium", "text": "Jiquani's Machinarium: kill Blackjaw, the Remnant for +10% fire resistance.", "notes": ["Place the Small Soul Core in a Stone Altar to open the boss entrance."], "tags": ["Resistance"] },
-        { "id": "a3-vault", "text": "The Molten Vault: kill Mektul, the Forgemaster and talk to Oswald to unlock the Reforging Bench.", "tags": ["Other"] },
-        { "id": "a3-aggorat", "text": "Aggorat: sacrifice a Sacrificial Heart at the altar for +2 passive skill points.", "notes": ["The heart drops from enemies in Aggorat or Utzaal."], "tags": ["Passive"] }
+        {
+          "id": "a3-sandswept",
+          "text": "Sandswept Marsh：点 Orok 营火旁的篮子，必得 Lesser Jeweller's Orb",
+          "tags": [
+            "Other"
+          ]
+        },
+        {
+          "id": "a3-jungle",
+          "text": "Jungle Ruins：打 Mighty Silverfist，+2 Passive Skill Points",
+          "tags": [
+            "Passive"
+          ]
+        },
+        {
+          "id": "a3-bog",
+          "text": "The Azak Bog：打 Ignagduk, the Bog Witch，+30 Spirit",
+          "notes": [
+            "第一次击杀必掉 Uncut Spirit Gem。"
+          ],
+          "tags": [
+            "Spirit"
+          ]
+        },
+        {
+          "id": "a3-venom",
+          "text": "The Venom Crypts：把 Venom Vial 交给 Servi，选一个加成（永久，不能改）",
+          "notes": [
+            "25% increased Stun Threshold。",
+            "30% increased Elemental Ailment Threshold。",
+            "25% increased Mana Regeneration Rate。"
+          ],
+          "tags": [
+            "Other"
+          ]
+        },
+        {
+          "id": "a3-machinarium",
+          "text": "Jiquani's Machinarium：打 Blackjaw, the Remnant，+10% Fire Resistance",
+          "notes": [
+            "把 Small Soul Core 放进 Stone Altar，打开 Boss 入口。"
+          ],
+          "tags": [
+            "Resistance"
+          ]
+        },
+        {
+          "id": "a3-vault",
+          "text": "The Molten Vault：打 Mektul, the Forgemaster，再找 Oswald 解锁 Reforging Bench",
+          "tags": [
+            "Other"
+          ]
+        },
+        {
+          "id": "a3-aggorat",
+          "text": "Aggorat：在祭坛献上 Sacrificial Heart，+2 Passive Skill Points",
+          "notes": [
+            "Sacrificial Heart 在 Aggorat 或 Utzaal 的怪身上掉。"
+          ],
+          "tags": [
+            "Passive"
+          ]
+        }
       ]
     },
     {
-      "title": "Act 4",
-      "summary": "+4 passive skill points, +5% maximum mana, three attribute or resistance choices, and a flask recovery choice.",
+      "title": "第 4 章",
+      "summary": "+4 Passive Skill Points，+5% maximum Mana，三次属性或抗性选择，一次 Flask 回复选择",
       "steps": [
-        { "id": "a4-journeys-end", "text": "Journey's End: kill Omniphobia, Fear Manifest (Dark Mists) for +2 passive skill points.", "tags": ["Passive"] },
-        { "id": "a4-hinekora", "text": "Eye of Hinekora: pay your respects at the Silent Hall for +5% maximum mana.", "tags": ["Other"] },
-        { "id": "a4-halls", "text": "Halls of the Dead: complete 3 trials for 3 tattoos (each choice is permanent).", "notes": ["Tawhoa's Test: +5 dexterity or +5% lightning resistance.", "Tasalio's Test: +5 intelligence or +5% cold resistance.", "Ngamahu's Test: +5 strength or +5% fire resistance."], "tags": ["Resistance"] },
-        { "id": "a4-ancestors", "text": "Trial of the Ancestors: kill Yama the White and speak to Hinekora for +2 passive skill points.", "tags": ["Passive"] },
-        { "id": "a4-prison", "text": "Abandoned Prison: choose a bonus at the Goddess of Justice (swappable).", "notes": ["30% increased mana recovery from flasks.", "30% increased life recovery from flasks."], "tags": ["Life"] },
-        { "id": "a4-tip", "text": "Tip: bring the Shark Fin (Great White One, Whakapanu Island) to Kaimana for an Uncut Skill, Spirit or Support Gem.", "tags": ["Other"] }
-      ]
-    },
-    {
-      "title": "Interlude 1: The Curse of Holten",
-      "summary": "+2 passive skill points.",
-      "steps": [
-        { "id": "i1-wolvenhold", "text": "Wolvenhold: kill Oswin, the Dread Warden for +2 passive skill points.", "tags": ["Passive"] }
-      ]
-    },
-    {
-      "title": "Interlude 2: The Stolen Barya",
-      "summary": "+2 passive skill points, +5% maximum life and a bonus of your choice.",
-      "steps": [
-        { "id": "i2-clearing", "text": "Clearing the Way: kill Akthi and Anundr, then talk to Risu for +2 passive skill points.", "tags": ["Passive"] },
-        { "id": "i2-khari", "text": "The Khari Crossing: use the Molten One's Gift in the Skullmaw Stairway for +5% maximum life.", "tags": ["Life"] },
-        { "id": "i2-qimah", "text": "Qimah: choose a bonus at the Seven Pillars (swappable).", "notes": ["+5 to all attributes", "+5% to all elemental resistances", "12% increased cooldown recovery rate", "3% increased movement speed", "20% increased presence area of effect", "15% increased global defences", "5% increased experience gain (warning: inverts the other bonuses)"], "tags": ["Resistance"] }
-      ]
-    },
-    {
-      "title": "Interlude 3: Doryani's Contingency",
-      "summary": "+4 passive skill points and +40 spirit.",
-      "steps": [
-        { "id": "i3-kriar-village", "text": "Kriar Village: kill Lythara, the Wayward Spear for +40 spirit (100 spirit total by now).", "tags": ["Spirit"] },
-        { "id": "i3-kriar-peaks", "text": "Kriar Peaks: talk to Elder Madox for a free unique item (you can pick only one).", "tags": ["Other"] },
-        { "id": "i3-howling", "text": "Howling Caves: kill the Abominable Yeti for +2 passive skill points.", "tags": ["Passive"] },
-        { "id": "i3-kingsmarch", "text": "Kingsmarch: talk to the Hooded One after the interludes (Siege of Oriath) for +2 passive skill points.", "tags": ["Passive"] }
+        {
+          "id": "a4-journeys-end",
+          "text": "Journey's End：打 Omniphobia, Fear Manifest（Dark Mists），+2 Passive Skill Points",
+          "tags": [
+            "Passive"
+          ]
+        },
+        {
+          "id": "a4-hinekora",
+          "text": "Eye of Hinekora：在 Silent Hall 点 Pay your Respects，+5% maximum Mana",
+          "tags": [
+            "Other"
+          ]
+        },
+        {
+          "id": "a4-halls",
+          "text": "Halls of the Dead：完成 3 个试炼拿 3 个 Tattoo（每次选择都是永久的）",
+          "notes": [
+            "Tawhoa's Test：+5 Dexterity 或 +5% Lightning Resistance。",
+            "Tasalio's Test：+5 Intelligence 或 +5% Cold Resistance。",
+            "Ngamahu's Test：+5 Strength 或 +5% Fire Resistance。"
+          ],
+          "tags": [
+            "Resistance"
+          ]
+        },
+        {
+          "id": "a4-ancestors",
+          "text": "Trial of the Ancestors：打 Yama the White，再找 Hinekora 对话，+2 Passive Skill Points",
+          "tags": [
+            "Passive"
+          ]
+        },
+        {
+          "id": "a4-prison",
+          "text": "Abandoned Prison：在 Goddess of Justice 选一个加成（之后可以换）",
+          "notes": [
+            "30% increased Mana Recovery from Flasks。",
+            "30% increased Life Recovery from Flasks。"
+          ],
+          "tags": [
+            "Life"
+          ]
+        },
+        {
+          "id": "a4-tip",
+          "text": "提示：把 Shark Fin（Whakapanu Island 的 Great White One 掉）交给 Kaimana，换 Uncut Skill / Spirit / Support Gem",
+          "tags": [
+            "Other"
+          ]
+        }
       ]
     }
   ]

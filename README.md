@@ -1,4 +1,9 @@
-# PoE2 Leveling Overlay
+# PoE2 Leveling Overlay（中文版）
+
+> 这是 [Hindukash/poe2-leveling-overlay](https://github.com/Hindukash/poe2-leveling-overlay) 的修改版（GPL-3.0-or-later）。
+> 改动：界面文字全部改成中文（游戏名词保留英文）；左侧按钮加了中文标签；默认显示已完成的步骤（再点一次可以取消）；
+> 修好了任务奖励页「显示全部章节」按钮看不见字的问题；任务奖励清单按 1.0 删掉了间章；自动更新改为从本仓库（livisliving/poe2-leveling-overlay）下载。
+> 安装包在本仓库的 Releases 页面。
 
 A small, readable leveling overlay for Path of Exile 2. Lite version inspired by [XileHUD](https://github.com/XileHUD/poe_overlay).
 

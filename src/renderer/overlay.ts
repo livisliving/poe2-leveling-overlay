@@ -59,6 +59,7 @@ function ovOnContentClick(e: MouseEvent) {
   if (act === 'quest' && arg) api.invoke('quests:toggle', arg);
   if (act === 'allRewards') { ovShowAllRewards = !ovShowAllRewards; ovRender(); }
   if (act === 'import') api.invoke('window:openSettings', 'builds');
+  if (act === 'newChar') api.invoke('char:new');
   if (act === 'setAuto') api.invoke('settings:patch', { pinnedSkillSet: null });
   if (act === 'setPrev' || act === 'setNext') {
     const build = ovSnap.activeBuild;
@@ -84,10 +85,10 @@ function ovRender() {
   const done = new Set(s.guide.completed);
   $('#actTitle').textContent = act ? actLabel(act) : '';
   $('#recDot').classList.toggle('hidden', !s.guide.record);
-  $('#zoneLabel').textContent = s.lastZone ? s.lastZone.name : 'Waiting for zone…';
+  $('#zoneLabel').textContent = s.lastZone ? s.lastZone.name : '等待进入区域…';
   $('#charBtn').textContent = s.activeCharacterId
-    ? `${charName(s.character)}${s.character.level > 1 ? `, level ${s.character.level}` : ''} ▾`
-    : 'No character ▾';
+    ? `${charName(s.character)}${s.character.level > 1 ? `，${s.character.level} 级` : ''} ▾`
+    : '没有角色 ▾';
   if (!$('#charMenu').classList.contains('hidden')) ovRenderCharMenu();
   const total = act?.steps.length || 1;
   const doneCount = act ? act.steps.filter((st) => done.has(st.id)).length : 0;
@@ -97,17 +98,19 @@ function ovRender() {
 
   const banner = $('#banner');
   const messages: string[] = [];
-  if (ovSnap.status.clickThrough) messages.push(`Click-through is on: press ${esc(s.hotkeys.clickThrough)} to use the overlay again.`);
-  if (!ovSnap.status.clientTxt.ok) messages.push(`Zone tracking off: ${esc(ovSnap.status.clientTxt.message)}`);
-  for (const err of ovSnap.status.hotkeyErrors) messages.push(`Hotkey problem: ${esc(err)}`);
-  if (ovSnap.update?.state === 'ready') messages.push(`Update ${esc(ovSnap.update.version || '')} is ready: right-click the tray icon → Restart to update (or it installs when you quit).`);
+  if (ovSnap.status.clickThrough) messages.push(`鼠标穿透已打开：按 ${esc(s.hotkeys.clickThrough)} 才能再点提醒框。`);
+  if (!ovSnap.status.clientTxt.ok) messages.push(`区域追踪没开：${esc(ovSnap.status.clientTxt.message)}`);
+  for (const err of ovSnap.status.hotkeyErrors) messages.push(`快捷键有问题：${esc(err)}`);
+  if (ovSnap.update?.state === 'ready') messages.push(`新版本 ${esc(ovSnap.update.version || '')} 已下载：右键托盘图标 → 重启并更新（或者退出时自动安装）。`);
   banner.innerHTML = messages.join('<br>');
   banner.classList.toggle('hidden', messages.length === 0);
 
   const content = $('#content');
-  if (s.overlayTab === 'guide' && !s.activeCharacterId) content.innerHTML = `<div class="empty">No character loaded.<br><br>
-    <b>New character:</b> just start playing. It's picked up when you arrive in The Riverbank, and named at your first level-up.<br><br>
-    <b>Existing character:</b> pick it from the character menu above, or keep playing and it's picked up at its next level-up.</div>`;
+  if (s.overlayTab === 'guide' && !s.activeCharacterId) content.innerHTML = `<div class="empty">还没有加载角色。<br><br>
+    <b>新角色：</b>直接开始玩。走到 The Riverbank 时会自动识别，第一次升级时记下名字。<br><br>
+    <b>已有角色：</b>在上面的角色菜单里选，或者继续玩，下次升级时会自动识别。<br><br>
+    <b>不想等识别 / 没在玩游戏：</b>点下面的按钮手动建一个角色，就能直接看路线、手动点步骤。<br>
+    <button class="more" data-action="newChar">+ 新角色（手动开始）</button></div>`;
   else if (s.overlayTab === 'guide') content.innerHTML = ovGuideHtml(act, done);
   else if (s.overlayTab === 'gems') content.innerHTML = ovGemsHtml();
   else if (s.overlayTab === 'notes') content.innerHTML = ovNotesHtml();
@@ -126,8 +129,8 @@ function ovRenderCharMenu() {
     const level = active ? s.character.level : c.level;
     const act = active ? s.guide.currentAct : c.currentAct;
     return `<button data-char="${esc(c.id)}" class="${active ? 'active' : ''}">${active ? '✓ ' : ''}${esc(active ? charName(s.character) : charName(c))}
-      <div class="sub">${c.seenOnly ? 'Seen in log (not switched automatically)' : `${esc(c.className || '')} Lv ${level} · ${esc(actName(act))}`}</div></button>`;
-  }).join('') + '<hr><button data-char="__new">+ New character</button><button data-char="__manage">Manage characters…</button>';
+      <div class="sub">${c.seenOnly ? '在日志里见过（不会自动切换）' : `${esc(c.className || '')} ${level} 级 · ${esc(actName(act))}`}</div></button>`;
+  }).join('') + '<hr><button data-char="__new">+ 新角色</button><button data-char="__manage">管理角色…</button>';
 }
 
 const OV_ICON: Record<string, string> = {
@@ -154,13 +157,13 @@ function ovStepHtml(st: GuideStep, done: Set<string>, current: boolean): string 
  * step count (click to open it). Earlier zones only show when "steps I've done" is on.
  */
 function ovGuideHtml(act: GuideAct | undefined, done: Set<string>): string {
-  if (!act) return '<div class="empty">No guide data.</div>';
+  if (!act) return '<div class="empty">没有路线数据。</div>';
   const g = ovSnap.settings.guide;
   const steps = act.steps.filter((st) => g.showOptional || st.type !== 'optional');
   const currentIdx = steps.findIndex((st) => !done.has(st.id));
   if (currentIdx === -1) {
     const next = ovStatic.acts[g.currentAct + 1];
-    return `<div class="empty">Act complete. ${next ? `Next: ${esc(next.actName)}. It switches over when you enter the first zone, or use › above.` : 'That was the last act. Good luck in the endgame.'}</div>`;
+    return `<div class="empty">这一章完成了。${next ? `下一章：${esc(next.actName)}。走进它的第一个区域时会自动切换，也可以点上面的 ›。` : '这是最后一章了，终局加油。'}</div>`;
   }
   // Group consecutive steps by zone (the route can revisit a zone later, which is a new group).
   const groups: { key: string; zone: string; steps: GuideStep[] }[] = [];
@@ -182,7 +185,7 @@ function ovGuideHtml(act: GuideAct | undefined, done: Set<string>): string {
     }
     if (gi < curGroup && !g.showCompleted && left === 0) return;
     const open = ovOpenZones.has(gr.key);
-    const count = gi < curGroup && left === 0 ? 'done' : `${left} step${left === 1 ? '' : 's'}`;
+    const count = gi < curGroup && left === 0 ? '已完成' : `${left} 步`;
     html += `<button class="zone-row${open ? ' open' : ''}${gi < curGroup ? ' past' : ''}" data-action="zone" data-arg="${esc(gr.key)}">
       <span class="chev">›</span><span class="zname">${esc(gr.zone)}</span><span class="zcount">${count}</span></button>`;
     if (open) html += `<div class="route sub-route">${gr.steps.map((st) => ovStepHtml(st, done, false)).join('')}</div>`;
@@ -191,13 +194,13 @@ function ovGuideHtml(act: GuideAct | undefined, done: Set<string>): string {
 }
 
 function ovNoBuild(what: string) {
-  return `<div class="empty">No build imported yet.<br>Import a PoB code or a Maxroll / Mobalytics guide to see ${what} here.<br><button data-action="import">Import a build</button></div>`;
+  return `<div class="empty">还没有导入 build。<br>导入 PoB 代码，或 Maxroll / Mobalytics 攻略链接，就能在这里看到${what}。<br><button data-action="import">导入 build</button></div>`;
 }
 
 function ovGemsHtml(): string {
   const build = ovSnap.activeBuild;
-  if (!build) return ovNoBuild('your gems');
-  if (!build.skillSets.length) return '<div class="empty">This build has no gem setups.</div>';
+  if (!build) return ovNoBuild('宝石搭配');
+  if (!build.skillSets.length) return '<div class="empty">这个 build 里没有宝石搭配。</div>';
   const pinned = ovSnap.settings.pinnedSkillSet;
   const idx = Math.min(pinned ?? ovSnap.auto.skillSet, build.skillSets.length - 1);
   const set = build.skillSets[idx];
@@ -205,7 +208,7 @@ function ovGemsHtml(): string {
     <button class="icon" data-action="setPrev">‹</button>
     <span class="title" title="${esc(set.title)}">${esc(set.title)}</span>
     <button class="icon" data-action="setNext">›</button>
-    <button class="chip ${pinned === null ? 'on' : ''}" data-action="setAuto" title="Pick the set that fits your act and level">Auto</button>
+    <button class="chip ${pinned === null ? 'on' : ''}" data-action="setAuto" title="按你现在的章节和等级自动选">自动</button>
   </div>`;
   for (const group of set.groups) {
     html += `<div class="group">${group.label ? `<div class="label">${esc(group.label)}</div>` : ''}`;
@@ -220,8 +223,8 @@ function ovGemsHtml(): string {
 
 function ovNotesHtml(): string {
   const build = ovSnap.activeBuild;
-  if (!build) return ovNoBuild('the guide notes');
-  if (!build.notes.length) return '<div class="empty">This build has no notes.</div>';
+  if (!build) return ovNoBuild('攻略笔记');
+  if (!build.notes.length) return '<div class="empty">这个 build 里没有笔记。</div>';
   ovNoteIndex = Math.min(ovNoteIndex, build.notes.length - 1);
   const note = build.notes[ovNoteIndex];
   return `<div class="switcher">
@@ -244,11 +247,11 @@ function ovRewardsHtml(): string {
   const res = /\+(\d+)% \w+ resistance/i;
 
   let html = `<div class="totals">
-    <div><b>${sum(passives, true)}/${sum(passives, false)}</b>Passives</div>
+    <div><b>${sum(passives, true)}/${sum(passives, false)}</b>Passive 点</div>
     <div><b>${sum(spirit, true)}/${sum(spirit, false)}</b>Spirit</div>
-    <div><b>${sum(res, true)}/${sum(res, false)}%</b>Resists</div>
+    <div><b>${sum(res, true)}/${sum(res, false)}%</b>抗性</div>
   </div>
-  <button class="more" data-action="allRewards">${ovShowAllRewards ? 'Only show the current act' : 'Show all acts'}</button>`;
+  <button class="more" data-action="allRewards">${ovShowAllRewards ? '只看当前章节' : '显示全部章节'}</button>`;
 
   const current = ovSnap.settings.guide.currentAct;
   acts.forEach((a, i) => {

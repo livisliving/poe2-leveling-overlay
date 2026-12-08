@@ -5,11 +5,20 @@
       "actName": "Grelwood",
       "steps": [
         {
+          "id": "shadow_a1_start",
+          "type": "quest",
+          "zone": "The Riverbank",
+          "zoneId": "g1_1",
+          "description": "【暗影】装备 Glass Shank（Weapon Set 1）+ Basket Trap（Weapon Set 2），开宝箱拿 Shroud",
+          "checkable": true,
+          "hint": "Shroud 绑到 Weapon Set 1；先用 Shrapnel Trap 和 Dagger 普攻打怪"
+        },
+        {
           "id": "poe2_a1_riverbank_1",
           "type": "kill_boss",
           "zone": "The Riverbank",
-          "description": "Kill The Bloated Miller",
-          "hint": "Starting boss - use skill point after kill",
+          "description": "打 The Bloated Miller",
+          "hint": "开局 Boss，打完记得点 Passive Skill Point",
           "checkable": true,
           "zoneId": "g1_1"
         },
@@ -17,7 +26,7 @@
           "id": "poe2_a1_riverbank_2",
           "type": "town",
           "zone": "The Riverbank",
-          "description": "Enter Clearfell Encampment",
+          "description": "进入 Clearfell Encampment",
           "checkable": true,
           "zoneId": "g1_1",
           "nextZoneId": "g1_town"
@@ -26,16 +35,17 @@
           "id": "poe2_a1_town1_1",
           "type": "npc_quest",
           "zone": "Clearfell Encampment",
-          "description": "Talk to Renly",
+          "description": "找 Renly 对话",
           "reward": "Skill Gem",
           "checkable": true,
-          "zoneId": "g1_town"
+          "zoneId": "g1_town",
+          "hint": "【暗影】Level 1 Uncut Skill Gem 切成 Freezing Trap，绑到 Weapon Set 2"
         },
         {
           "id": "poe2_a1_town1_2",
           "type": "navigation",
           "zone": "Clearfell Encampment",
-          "description": "Enter Clearfell",
+          "description": "进入 Clearfell",
           "checkable": true,
           "zoneId": "g1_town",
           "nextZoneId": "g1_2"
@@ -44,18 +54,27 @@
           "id": "poe2_a1_clearfell_1",
           "type": "optional",
           "zone": "Clearfell",
-          "description": "Optional: Complete Devourer Arena in Mud Burrow for Skill + Support Gem",
-          "hint": "After arena, portal out, talk to Renly, waypoint back to Clearfell",
-          "optionalNote": "Provides skill gem and support gem",
+          "description": "可选：去 Mud Burrow 打 Devourer Arena，拿 Skill Gem + Support Gem",
+          "hint": "打完开 Portal 回城找 Renly，再用 Waypoint 回 Clearfell ｜ 【暗影】Devourer 掉的 Level 2 Uncut Skill Gem：把 Freezing Trap 升到 Level 2；回 Renly 拿 Support Gem → Magnified Area I 插到 Freezing Trap",
+          "optionalNote": "给 Skill Gem 和 Support Gem",
           "checkable": true,
           "zoneId": "g1_2"
+        },
+        {
+          "id": "shadow_a1_stash",
+          "type": "quest",
+          "zone": "Clearfell",
+          "zoneId": "g1_2",
+          "description": "【暗影】去 Mysterious Campsite 开 Abandoned Stash：Level 1 Uncut Skill Gem 切成 Frost Bomb（或 Viper Strike）",
+          "checkable": true,
+          "hint": "营火旁边的宝箱"
         },
         {
           "id": "poe2_a1_clearfell_2",
           "type": "kill_boss",
           "zone": "Clearfell",
-          "description": "Kill Beira of the Rotten Pack",
-          "hint": "Grants Cold Resistance bonus",
+          "description": "打 Beira of the Rotten Pack",
+          "hint": "奖励 Cold Resistance",
           "checkable": true,
           "zoneId": "g1_2"
         },
@@ -63,7 +82,7 @@
           "id": "poe2_a1_clearfell_3",
           "type": "navigation",
           "zone": "Clearfell",
-          "description": "Enter The Grelwood",
+          "description": "进入 The Grelwood",
           "checkable": true,
           "zoneId": "g1_2",
           "nextZoneId": "g1_4"
@@ -72,16 +91,17 @@
           "id": "poe2_a1_grelwood_1",
           "type": "waypoint",
           "zone": "The Grelwood",
-          "description": "Activate Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g1_4"
+          "zoneId": "g1_4",
+          "layoutTip": "【方向】跟着发光的树根找 Waypoint；蘑菇指向 The Grim Tangle 入口；沿河往上游走是 The Red Vale"
         },
         {
           "id": "poe2_a1_grelwood_2",
           "type": "quest",
           "zone": "The Grelwood",
-          "description": "Summon Una near waypoint",
-          "hint": "Important NPC for quest progression",
+          "description": "在 Waypoint 附近召唤 Una",
+          "hint": "推进任务要用的 NPC",
           "checkable": true,
           "zoneId": "g1_4"
         },
@@ -89,9 +109,9 @@
           "id": "poe2_a1_grelwood_3",
           "type": "navigation",
           "zone": "The Grelwood",
-          "description": "Go to The Grim Tangle for waypoint",
-          "hint": "Diamond-shaped zone - find waypoint for orientation",
-          "layoutTip": "This is a 2-task zone: Find waypoint AND enter The Grim Tangle",
+          "description": "去 The Grim Tangle 拿 Waypoint",
+          "hint": "菱形地图，先找 Waypoint 定方向",
+          "layoutTip": "这张图要做两件事：找 Waypoint，再进入 The Grim Tangle",
           "checkable": true,
           "zoneId": "g1_4",
           "nextZoneId": "g1_6"
@@ -100,7 +120,7 @@
           "id": "poe2_a1_grimtangle_1",
           "type": "waypoint",
           "zone": "The Grim Tangle",
-          "description": "Activate Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g1_6"
         },
@@ -108,8 +128,8 @@
           "id": "poe2_a1_grimtangle_2",
           "type": "optional",
           "zone": "The Grim Tangle",
-          "description": "Optional: Complete Brambleghast Arena or visit Hut for Witch support + flasks",
-          "optionalNote": "Brambleghast arena often near Red Vale entrance",
+          "description": "可选：打 Brambleghast Arena，或去 Hut 拿 Witch 的 Support Gem 和 Flask",
+          "optionalNote": "Brambleghast Arena 常在 The Red Vale 入口附近",
           "checkable": true,
           "zoneId": "g1_6"
         },
@@ -117,18 +137,35 @@
           "id": "poe2_a1_grimtangle_3",
           "type": "navigation",
           "zone": "The Grim Tangle",
-          "description": "Enter The Red Vale",
-          "hint": "Often located near Brambleghast arena",
+          "description": "回 The Grelwood，沿河往上游走，进入 The Red Vale",
           "checkable": true,
           "zoneId": "g1_6",
           "nextZoneId": "g1_5"
         },
         {
+          "id": "shadow_a1_arms",
+          "type": "quest",
+          "zone": "The Red Vale",
+          "zoneId": "g1_5",
+          "description": "【暗影】见到 Rusted Arms / Refined Arms 都打开（全部打开必出每种武器），找 Crone Knife（Dagger，Level 5）和更好的 Trap base",
+          "checkable": true,
+          "hint": "新 base 用 Orb of Transmutation、Orb of Augmentation；Regal Orb / Exalted Orb / Orb of Alchemy / Rune 都留到第二章"
+        },
+        {
+          "id": "shadow_a1_concussive",
+          "type": "quest",
+          "zone": "The Red Vale",
+          "zoneId": "g1_5",
+          "description": "【暗影】拿到第一颗 Level 3 Uncut Skill Gem → 切成 Concussive Trap，绑到 Weapon Set 2",
+          "checkable": true,
+          "hint": "连招：Shrapnel Trap → Freezing Trap → Concussive Trap"
+        },
+        {
           "id": "poe2_a1_redvale_1",
           "type": "quest",
           "zone": "The Red Vale",
-          "description": "Activate 3 Obelisks of Rust",
-          "hint": "Collect 3 quest runes from obelisks",
+          "description": "激活 3 个 Obelisk of Rust",
+          "hint": "从 Obelisk 收集 3 个任务 Rune",
           "checkable": true,
           "zoneId": "g1_5"
         },
@@ -136,7 +173,7 @@
           "id": "poe2_a1_redvale_2",
           "type": "kill_boss",
           "zone": "The Red Vale",
-          "description": "Kill The Rust King",
+          "description": "打 The Rust King",
           "reward": "Runed Girdle, Runed Guard, Runed Skull Cap",
           "checkable": true,
           "zoneId": "g1_5"
@@ -145,7 +182,7 @@
           "id": "poe2_a1_redvale_3",
           "type": "town",
           "zone": "The Red Vale",
-          "description": "Portal to Clearfell Encampment",
+          "description": "开 Portal 回 Clearfell Encampment",
           "checkable": true,
           "zoneId": "g1_5",
           "nextZoneId": "g1_town"
@@ -154,16 +191,25 @@
           "id": "poe2_a1_town2_1",
           "type": "npc_quest",
           "zone": "Clearfell Encampment",
-          "description": "Talk to Renly",
+          "description": "找 Renly 对话",
           "quest": "Turn in Runed Spikes quest",
           "checkable": true,
           "zoneId": "g1_town"
         },
         {
+          "id": "shadow_a1_vendor1",
+          "type": "quest",
+          "zone": "Clearfell Encampment",
+          "zoneId": "g1_town",
+          "description": "【暗影】看商人：找有 Adds # to # Damage 或 % increased Physical Damage 的 Magic Crone Knife（Dagger）或 Trap 武器",
+          "checkable": true,
+          "hint": "Lightning damage 最好（能 Shock），其他伤害词缀也行；没有就买 Normal base 自己点。之后见到好的 Normal base 都点一下，Magic / Rare 都鉴定"
+        },
+        {
           "id": "poe2_a1_town2_2",
           "type": "waypoint",
           "zone": "Clearfell Encampment",
-          "description": "Waypoint to The Grelwood",
+          "description": "用 Waypoint 去 The Grelwood",
           "checkable": true,
           "zoneId": "g1_town",
           "nextZoneId": "g1_4"
@@ -172,50 +218,43 @@
           "id": "poe2_a1_grelwood_4",
           "type": "quest",
           "zone": "The Grelwood",
-          "description": "Activate 3 Runic Seals",
+          "description": "激活 3 个 Runic Seal",
           "checkable": true,
           "zoneId": "g1_4"
         },
         {
           "id": "poe2_a1_grelwood_5",
-          "type": "town",
+          "type": "waypoint",
           "zone": "The Grelwood",
-          "description": "Portal to Clearfell Encampment",
+          "description": "用 Waypoint 直接去 The Grim Tangle",
           "checkable": true,
           "zoneId": "g1_4",
-          "nextZoneId": "g1_town"
-        },
-        {
-          "id": "poe2_a1_town3_1",
-          "type": "npc_quest",
-          "zone": "Clearfell Encampment",
-          "description": "Talk to Una",
-          "checkable": true,
-          "zoneId": "g1_town"
-        },
-        {
-          "id": "poe2_a1_town3_2",
-          "type": "waypoint",
-          "zone": "Clearfell Encampment",
-          "description": "Waypoint to The Grim Tangle",
-          "checkable": true,
-          "zoneId": "g1_town",
-          "nextZoneId": "g1_6"
+          "nextZoneId": "g1_6",
+          "hint": "1.0 改动：救出 Hooded One 后可以直接在 The Grim Tangle 召唤 Una，不用先回城找她"
         },
         {
           "id": "poe2_a1_grimtangle_4",
           "type": "optional",
           "zone": "The Grim Tangle",
-          "description": "Optional: Complete Rotten Druid Arena for support gem",
-          "optionalNote": "Additional support gem",
+          "description": "可选：打 Rotten Druid Arena 拿 Support Gem",
+          "optionalNote": "多一颗 Support Gem",
           "checkable": true,
-          "zoneId": "g1_6"
+          "zoneId": "g1_6",
+          "layoutTip": "【方向】Rotten Druid 不一定在去出口的路上，用不着 Support Gem 就别专门找"
+        },
+        {
+          "id": "shadow_a1_druid",
+          "type": "quest",
+          "zone": "The Grim Tangle",
+          "zoneId": "g1_6",
+          "description": "【暗影】Rotten Druid 掉的 Support Gem 切成 Cooldown Recovery I，插到 Freezing Trap",
+          "checkable": true
         },
         {
           "id": "poe2_a1_grimtangle_5",
           "type": "navigation",
           "zone": "The Grim Tangle",
-          "description": "Enter Cemetery of the Eternals",
+          "description": "进入 Cemetery of the Eternals",
           "checkable": true,
           "zoneId": "g1_6",
           "nextZoneId": "g1_7"
@@ -224,7 +263,7 @@
           "id": "poe2_a1_cemetery_1",
           "type": "npc_quest",
           "zone": "Cemetery of the Eternals",
-          "description": "Talk to Lachlann",
+          "description": "找 Lachlann 对话",
           "checkable": true,
           "zoneId": "g1_7"
         },
@@ -232,8 +271,8 @@
           "id": "poe2_a1_cemetery_2",
           "type": "optional",
           "zone": "Cemetery of the Eternals",
-          "description": "Optional: Find Ring in Ancient Ruin at zone edge",
-          "optionalNote": "Ancient Ruin located at edge of zone",
+          "description": "可选：去地图边缘的 Ancient Ruin 拿 Ring",
+          "optionalNote": "Ancient Ruin 在地图边缘",
           "checkable": true,
           "zoneId": "g1_7"
         },
@@ -241,8 +280,8 @@
           "id": "poe2_a1_cemetery_3",
           "type": "navigation",
           "zone": "Cemetery of the Eternals",
-          "description": "Enter Tomb of the Consort",
-          "hint": "Located opposite of waypoint",
+          "description": "进入 Tomb of the Consort",
+          "hint": "入口在 Waypoint 对面 ｜ 【暗影】武器攻略：先进 Mausoleum of the Praetor，让 Tomb 变成 9 级；打完 Asinia 后 Ctrl+点击开一个新的 9 级 Mausoleum，打 Draven 碰 11 级 base",
           "checkable": true,
           "zoneId": "g1_7",
           "nextZoneId": "g1_9"
@@ -251,16 +290,17 @@
           "id": "poe2_a1_tombconsort_1",
           "type": "optional",
           "zone": "Tomb of the Consort",
-          "description": "Optional: Find Knight support gem in Haunted Treasure",
-          "optionalNote": "Knight support in haunted treasure checkpoint",
+          "description": "可选：在 Haunted Treasure 拿 Knight Support Gem",
+          "optionalNote": "Knight Support Gem 在 Haunted Treasure 的 Checkpoint",
           "checkable": true,
-          "zoneId": "g1_9"
+          "zoneId": "g1_9",
+          "layoutTip": "【方向】宝箱可能刷在 Boss Arena 入口附近"
         },
         {
           "id": "poe2_a1_tombconsort_2",
           "type": "kill_boss",
           "zone": "Tomb of the Consort",
-          "description": "Kill Asinia, the Praetor's Consort",
+          "description": "打 Asinia, the Praetor's Consort",
           "reward": "Asinia's Memorial Key Piece",
           "checkable": true,
           "zoneId": "g1_9"
@@ -269,7 +309,7 @@
           "id": "poe2_a1_tombconsort_3",
           "type": "navigation",
           "zone": "Tomb of the Consort",
-          "description": "Return to Cemetery of the Eternals",
+          "description": "回 Cemetery of the Eternals",
           "checkable": true,
           "zoneId": "g1_9",
           "nextZoneId": "g1_7"
@@ -278,8 +318,8 @@
           "id": "poe2_a1_cemetery_4",
           "type": "optional",
           "zone": "Cemetery of the Eternals",
-          "description": "Optional: Find Ring in Ancient Ruin at zone edge",
-          "optionalNote": "Ancient Ruin located at edge of zone",
+          "description": "可选：去地图边缘的 Ancient Ruin 拿 Ring",
+          "optionalNote": "Ancient Ruin 在地图边缘",
           "checkable": true,
           "zoneId": "g1_7"
         },
@@ -287,7 +327,7 @@
           "id": "poe2_a1_cemetery_5",
           "type": "navigation",
           "zone": "Cemetery of the Eternals",
-          "description": "Enter Mausoleum of the Praetor",
+          "description": "进入 Mausoleum of the Praetor",
           "checkable": true,
           "zoneId": "g1_7",
           "nextZoneId": "g1_8"
@@ -296,16 +336,17 @@
           "id": "poe2_a1_mausoleum_1",
           "type": "kill_boss",
           "zone": "Mausoleum of the Praetor",
-          "description": "Kill Draven, the Eternal Praetor",
+          "description": "打 Draven, the Eternal Praetor",
           "reward": "Draven's Memorial Key Piece",
           "checkable": true,
-          "zoneId": "g1_8"
+          "zoneId": "g1_8",
+          "layoutTip": "【方向】Draven 通常在穿过地图中央那块之后的另一边"
         },
         {
           "id": "poe2_a1_mausoleum_2",
           "type": "navigation",
           "zone": "Mausoleum of the Praetor",
-          "description": "Return to Cemetery of the Eternals",
+          "description": "回 Cemetery of the Eternals",
           "checkable": true,
           "zoneId": "g1_8",
           "nextZoneId": "g1_7"
@@ -314,7 +355,7 @@
           "id": "poe2_a1_cemetery_6",
           "type": "npc_quest",
           "zone": "Cemetery of the Eternals",
-          "description": "Talk to Lachlann",
+          "description": "找 Lachlann 对话",
           "checkable": true,
           "zoneId": "g1_7"
         },
@@ -322,17 +363,25 @@
           "id": "poe2_a1_cemetery_7",
           "type": "kill_boss",
           "zone": "Cemetery of the Eternals",
-          "description": "Kill Lachlann of Endless Lament",
+          "description": "打 Lachlann of Endless Lament",
           "reward": "Count Lachlann's Ring",
-          "hint": "When gate opens, respawn via ESC menu",
+          "hint": "门打开时按 Esc 菜单重生，更快",
           "checkable": true,
           "zoneId": "g1_7"
+        },
+        {
+          "id": "shadow_a1_vendor2",
+          "type": "quest",
+          "zone": "Cemetery of the Eternals",
+          "zoneId": "g1_7",
+          "description": "【暗影】还没有好的 Magic Crone Knife？回城再看一次商人",
+          "checkable": true
         },
         {
           "id": "poe2_a1_cemetery_8",
           "type": "navigation",
           "zone": "Cemetery of the Eternals",
-          "description": "Enter Hunting Grounds",
+          "description": "进入 Hunting Grounds",
           "checkable": true,
           "zoneId": "g1_7",
           "nextZoneId": "g1_11"
@@ -341,18 +390,19 @@
           "id": "poe2_a1_hunting_1",
           "type": "npc_quest",
           "zone": "Hunting Grounds",
-          "description": "Talk to Delwyn",
+          "description": "找 Delwyn 对话",
           "checkable": true,
-          "zoneId": "g1_11"
+          "zoneId": "g1_11",
+          "layoutTip": "【方向】两个任务都在地图边缘：Ogham Farmlands 入口（进去拿 Waypoint）+ Crowbell；沿边缘走到 Freythorn"
         },
         {
           "id": "poe2_a1_hunting_2",
           "type": "kill_boss",
           "zone": "Hunting Grounds",
-          "description": "Kill The Crowbell",
-          "reward": "2 Skill Points",
-          "hint": "Follow edge of zone to find Crowbell",
-          "layoutTip": "2 tasks: Kill Crowbell AND enter Farmlands for waypoint",
+          "description": "打 The Crowbell",
+          "reward": "2 点 Passive Skill Point",
+          "hint": "沿地图边缘找 Crowbell",
+          "layoutTip": "这张图要做两件事：打 Crowbell，再进 Ogham Farmlands 拿 Waypoint",
           "checkable": true,
           "zoneId": "g1_11"
         },
@@ -360,8 +410,8 @@
           "id": "poe2_a1_hunting_3",
           "type": "optional",
           "zone": "Hunting Grounds",
-          "description": "Optional: Complete Dryadic Ritual or Ritual Altar for support/skill gems",
-          "optionalNote": "Dryadic Ritual or Ritual Altar rewards",
+          "description": "可选：做 Dryadic Ritual 或 Ritual Altar，拿 Support Gem / Skill Gem",
+          "optionalNote": "Dryadic Ritual 或 Ritual Altar 的奖励",
           "checkable": true,
           "zoneId": "g1_11"
         },
@@ -369,7 +419,7 @@
           "id": "poe2_a1_hunting_4",
           "type": "navigation",
           "zone": "Hunting Grounds",
-          "description": "Follow edge to Freythorn",
+          "description": "沿边缘走到 Freythorn",
           "checkable": true,
           "zoneId": "g1_11",
           "nextZoneId": "g1_12"
@@ -378,25 +428,27 @@
           "id": "poe2_a1_freythorn_1",
           "type": "quest",
           "zone": "Freythorn",
-          "description": "Complete 3 small and 1 large ritual",
-          "hint": "If you find large ritual early, check swirls pointing to missing ones",
+          "description": "完成 3 个小 Ritual 和 1 个大 Ritual",
+          "hint": "如果先找到大 Ritual，看地上的漩涡指向还没做的那几个",
           "checkable": true,
-          "zoneId": "g1_12"
+          "zoneId": "g1_12",
+          "layoutTip": "【方向】清掉的 Ritual 会指向下一个"
         },
         {
           "id": "poe2_a1_freythorn_2",
           "type": "kill_boss",
           "zone": "Freythorn",
-          "description": "Kill The King in the Mists",
-          "reward": "30 Spirit bonus",
+          "description": "打 The King in the Mists",
+          "reward": "+30 Spirit",
           "checkable": true,
-          "zoneId": "g1_12"
+          "zoneId": "g1_12",
+          "hint": "【暗影】拿 Gembloom Skull（+30 Spirit）和 Level 4 Uncut Spirit Gem"
         },
         {
           "id": "poe2_a1_freythorn_3",
           "type": "npc_quest",
           "zone": "Freythorn",
-          "description": "Talk to Finn",
+          "description": "找 Finn 对话",
           "checkable": true,
           "zoneId": "g1_12"
         },
@@ -404,7 +456,7 @@
           "id": "poe2_a1_freythorn_4",
           "type": "town",
           "zone": "Freythorn",
-          "description": "Portal to Clearfell Encampment",
+          "description": "开 Portal 回 Clearfell Encampment",
           "checkable": true,
           "zoneId": "g1_12",
           "nextZoneId": "g1_town"
@@ -413,9 +465,9 @@
           "id": "poe2_a1_town4_1",
           "type": "npc_quest",
           "zone": "Clearfell Encampment",
-          "description": "Talk to Finn",
-          "reward": "Elemental Resistance Charm (League Start Only)",
-          "optionalNote": "[LEAGUE START] League-start only",
+          "description": "找 Finn 对话",
+          "reward": "Elemental Resistance Charm（仅赛季首个角色）",
+          "optionalNote": "【赛季首个角色】只有赛季第一个角色才有",
           "checkable": true,
           "zoneId": "g1_town"
         },
@@ -423,7 +475,7 @@
           "id": "poe2_a1_town4_2",
           "type": "waypoint",
           "zone": "Clearfell Encampment",
-          "description": "Waypoint to Ogham Farmlands",
+          "description": "用 Waypoint 去 Ogham Farmlands",
           "checkable": true,
           "zoneId": "g1_town",
           "nextZoneId": "g1_13_1"
@@ -432,7 +484,7 @@
           "id": "poe2_a1_farmlands_1",
           "type": "waypoint",
           "zone": "Ogham Farmlands",
-          "description": "Activate Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g1_13_1"
         },
@@ -440,17 +492,18 @@
           "id": "poe2_a1_farmlands_2",
           "type": "quest",
           "zone": "Ogham Farmlands",
-          "description": "Find Hut and collect Una's Lute",
-          "hint": "Roads can be blocked - walk around if needed. Hut is straight along road.",
+          "description": "找到 Hut，拿 Una's Lute",
+          "hint": "路可能被挡住，需要时绕过去。Hut 沿着路一直走就到",
           "checkable": true,
-          "zoneId": "g1_13_1"
+          "zoneId": "g1_13_1",
+          "layoutTip": "【方向】路会指向 Hut（拿 Lute）；其中一条路通往 Ogham Village ｜ Hut 常在一排房子加推车挡路的后面（约九成），要绕过去"
         },
         {
           "id": "poe2_a1_farmlands_3",
           "type": "optional",
           "zone": "Ogham Farmlands",
-          "description": "Optional: Find and clear Crop Circle for skill gem",
-          "optionalNote": "Crop Circle checkpoint on map",
+          "description": "可选：找到并清掉 Crop Circle，拿 Skill Gem",
+          "optionalNote": "地图上有 Crop Circle 的 Checkpoint",
           "checkable": true,
           "zoneId": "g1_13_1"
         },
@@ -458,7 +511,7 @@
           "id": "poe2_a1_farmlands_4",
           "type": "navigation",
           "zone": "Ogham Farmlands",
-          "description": "Follow road to Ogham Village",
+          "description": "沿着路走到 Ogham Village",
           "checkable": true,
           "zoneId": "g1_13_1",
           "nextZoneId": "g1_13_2"
@@ -467,7 +520,7 @@
           "id": "poe2_a1_village_1",
           "type": "waypoint",
           "zone": "Ogham Village",
-          "description": "Activate Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g1_13_2"
         },
@@ -475,7 +528,7 @@
           "id": "poe2_a1_village_2",
           "type": "town",
           "zone": "Ogham Village",
-          "description": "Portal to Clearfell Encampment",
+          "description": "开 Portal 回 Clearfell Encampment",
           "checkable": true,
           "zoneId": "g1_13_2",
           "nextZoneId": "g1_town"
@@ -484,7 +537,7 @@
           "id": "poe2_a1_town5_1",
           "type": "npc_quest",
           "zone": "Clearfell Encampment",
-          "description": "Talk to Una - Turn in Hooded One quest",
+          "description": "找 Una 对话：交 Hooded One 的任务",
           "quest": "The Hooded One",
           "checkable": true,
           "zoneId": "g1_town"
@@ -493,8 +546,8 @@
           "id": "poe2_a1_town5_2",
           "type": "npc_quest",
           "zone": "Clearfell Encampment",
-          "description": "Talk to Una - Receive Book of Specialization",
-          "reward": "Book of Specialization (Ascendancy)",
+          "description": "找 Una 对话：拿 Book of Specialization",
+          "reward": "Book of Specialization（Ascendancy）",
           "checkable": true,
           "zoneId": "g1_town"
         },
@@ -502,7 +555,7 @@
           "id": "poe2_a1_town5_3",
           "type": "waypoint",
           "zone": "Clearfell Encampment",
-          "description": "Waypoint to Ogham Village",
+          "description": "用 Waypoint 去 Ogham Village",
           "checkable": true,
           "zoneId": "g1_town",
           "nextZoneId": "g1_13_2"
@@ -511,19 +564,20 @@
           "id": "poe2_a1_village_3",
           "type": "quest",
           "zone": "Ogham Village",
-          "description": "Find Workshop and collect Smithing Tools",
-          "reward": "Salvage Bench unlock (League Start Only)",
-          "hint": "Workshop also has Artificer NPC and optional rune",
-          "optionalNote": "[LEAGUE START] First character only - unlocks salvage bench",
+          "description": "找到 Workshop，拿 Smithing Tools",
+          "reward": "解锁 Salvage Bench（仅赛季首个角色）",
+          "hint": "Workshop 里还有 Artificer NPC 和一个可选的 Rune ｜ 【暗影】捡 Blank Rune 和 Artificer's Orb；Blank Rune 回城找 Renly 换 Lesser Storm Rune，留到第二章",
+          "optionalNote": "【赛季首个角色】只有第一个角色需要：解锁 Salvage Bench",
           "checkable": true,
-          "zoneId": "g1_13_2"
+          "zoneId": "g1_13_2",
+          "layoutTip": "【方向】沿着路走到 Workshop"
         },
         {
           "id": "poe2_a1_village_4",
           "type": "kill_boss",
           "zone": "Ogham Village",
-          "description": "Kill The Executioner",
-          "hint": "Located at end of zone",
+          "description": "打 The Executioner",
+          "hint": "在地图尽头",
           "checkable": true,
           "zoneId": "g1_13_2"
         },
@@ -531,7 +585,7 @@
           "id": "poe2_a1_village_5",
           "type": "npc_quest",
           "zone": "Ogham Village",
-          "description": "Use Lever and talk to Leitis",
+          "description": "拉 Lever，找 Leitis 对话",
           "checkable": true,
           "zoneId": "g1_13_2"
         },
@@ -539,7 +593,7 @@
           "id": "poe2_a1_village_6",
           "type": "navigation",
           "zone": "Ogham Village",
-          "description": "Enter The Manor Ramparts",
+          "description": "进入 The Manor Ramparts",
           "checkable": true,
           "zoneId": "g1_13_2",
           "nextZoneId": "g1_14"
@@ -548,16 +602,17 @@
           "id": "poe2_a1_ramparts_1",
           "type": "waypoint",
           "zone": "The Manor Ramparts",
-          "description": "Activate Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g1_14"
+          "zoneId": "g1_14",
+          "hint": "【暗影】10 级换 Shrapnel Trap base、12 级换 Simple Dagger；Normal base 点到高 Adds # to # Damage"
         },
         {
           "id": "poe2_a1_ramparts_2",
           "type": "optional",
           "zone": "The Manor Ramparts",
-          "description": "Optional: Find Hanged Man support gem along outer edge",
-          "optionalNote": "Support gem along outer edge",
+          "description": "可选：沿外圈边缘找 Hanged Man Support Gem",
+          "optionalNote": "Support Gem 在外圈边缘",
           "checkable": true,
           "zoneId": "g1_14"
         },
@@ -565,7 +620,7 @@
           "id": "poe2_a1_ramparts_3",
           "type": "town",
           "zone": "The Manor Ramparts",
-          "description": "Portal to Clearfell Encampment",
+          "description": "开 Portal 回 Clearfell Encampment",
           "checkable": true,
           "zoneId": "g1_14",
           "nextZoneId": "g1_town"
@@ -574,8 +629,8 @@
           "id": "poe2_a1_town6_1",
           "type": "npc_quest",
           "zone": "Clearfell Encampment",
-          "description": "Talk to NPCs",
-          "reward": "2 Skill Points",
+          "description": "找 NPC 对话",
+          "reward": "2 点 Passive Skill Point",
           "checkable": true,
           "zoneId": "g1_town"
         },
@@ -583,7 +638,7 @@
           "id": "poe2_a1_town6_2",
           "type": "waypoint",
           "zone": "Clearfell Encampment",
-          "description": "Waypoint to The Manor Ramparts",
+          "description": "用 Waypoint 去 The Manor Ramparts",
           "checkable": true,
           "zoneId": "g1_town",
           "nextZoneId": "g1_14"
@@ -592,7 +647,7 @@
           "id": "poe2_a1_ramparts_4",
           "type": "navigation",
           "zone": "The Manor Ramparts",
-          "description": "Follow inner edge to Ogham Manor",
+          "description": "沿内圈边缘走到 Ogham Manor",
           "checkable": true,
           "zoneId": "g1_14",
           "nextZoneId": "g1_15"
@@ -601,9 +656,9 @@
           "id": "poe2_a1_manor_1",
           "type": "kill_boss",
           "zone": "Ogham Manor",
-          "description": "Floor 1: Kill Candlemass, the Living Rite",
-          "reward": "Life bonus",
-          "hint": "Find hole, check surroundings to progress",
+          "description": "第 1 层：打 Candlemass, the Living Rite",
+          "reward": "Life 加成",
+          "hint": "找到地上的洞，看周围才能往下走",
           "checkable": true,
           "zoneId": "g1_15"
         },
@@ -611,8 +666,8 @@
           "id": "poe2_a1_manor_2",
           "type": "kill_boss",
           "zone": "Ogham Manor",
-          "description": "Floor 3 Arena: Kill Count Geonor",
-          "hint": "Final boss of Act 1",
+          "description": "第 3 层 Arena：打 Count Geonor",
+          "hint": "第一章最终 Boss",
           "checkable": true,
           "zoneId": "g1_15"
         },
@@ -620,7 +675,7 @@
           "id": "poe2_a1_manor_3",
           "type": "town",
           "zone": "Ogham Manor",
-          "description": "Portal to Clearfell Encampment",
+          "description": "开 Portal 回 Clearfell Encampment",
           "checkable": true,
           "zoneId": "g1_15",
           "nextZoneId": "g1_town"
@@ -629,7 +684,7 @@
           "id": "poe2_a1_town7_1",
           "type": "npc_quest",
           "zone": "Clearfell Encampment",
-          "description": "Talk to NPCs",
+          "description": "找 NPC 对话",
           "checkable": true,
           "zoneId": "g1_town"
         },
@@ -637,16 +692,17 @@
           "id": "poe2_a1_town7_2",
           "type": "npc_quest",
           "zone": "Clearfell Encampment",
-          "description": "Talk to Hooded One",
+          "description": "找 Hooded One 对话",
           "quest": "Complete Act 1",
           "checkable": true,
-          "zoneId": "g1_town"
+          "zoneId": "g1_town",
+          "hint": "1.0 新增：Hooded One 可以花金币把 Skill Gem / Support Gem 变回同等级的 Uncut Gem，切错了宝石可以找他"
         },
         {
           "id": "poe2_a1_complete",
           "type": "navigation",
           "zone": "Clearfell Encampment",
-          "description": "Proceed to Act 2",
+          "description": "前往第二章",
           "checkable": true,
           "zoneId": "g1_town",
           "nextZoneId": "g2_1"
@@ -661,16 +717,17 @@
           "id": "poe2_a2_outskirts_1",
           "type": "kill_boss",
           "zone": "Vastiri Outskirts",
-          "description": "Kill Rathbreaker",
-          "hint": "Follow edge to find long passage to arena",
+          "description": "打 Rathbreaker",
+          "hint": "沿边缘找通往 Arena 的长通道",
           "checkable": true,
-          "zoneId": "g2_1"
+          "zoneId": "g2_1",
+          "layoutTip": "【方向】顺着地上的长矛线走到骨头通道"
         },
         {
           "id": "poe2_a2_outskirts_2",
           "type": "town",
           "zone": "Vastiri Outskirts",
-          "description": "Portal to town, enter The Ardura Caravan",
+          "description": "开 Portal 回城，进入 The Ardura Caravan",
           "checkable": true,
           "zoneId": "g2_1",
           "nextZoneId": "g2_town"
@@ -679,15 +736,24 @@
           "id": "poe2_a2_town1_1",
           "type": "npc_quest",
           "zone": "The Ardura Caravan",
-          "description": "Talk to Hooded One and Asala",
+          "description": "找 Hooded One 和 Asala 对话",
           "checkable": true,
           "zoneId": "g2_town"
+        },
+        {
+          "id": "shadow_a2_vendor1",
+          "type": "quest",
+          "zone": "The Ardura Caravan",
+          "zoneId": "g2_town",
+          "description": "【暗影】看商人有没有 16 级武器 base：要高 Adds # to # Damage 或 % increased Physical Damage（比如 65–84%）",
+          "checkable": true,
+          "hint": "没有好的就升一级再看，直到找到为止。16 级 base 先留着，到 16 级再打造"
         },
         {
           "id": "poe2_a2_town1_2",
           "type": "navigation",
           "zone": "The Ardura Caravan",
-          "description": "Desert Map: Enter Mawdun Quarry",
+          "description": "用 Desert Map 去 Mawdun Quarry",
           "checkable": true,
           "zoneId": "g2_town",
           "nextZoneId": "g2_10_1"
@@ -696,17 +762,18 @@
           "id": "poe2_a2_quarry_1",
           "type": "navigation",
           "zone": "Mawdun Quarry",
-          "description": "Follow checkpoints, enter Mawdun Mine",
-          "hint": "Optional: Artificer in Faridun Cache (side area) - skill gem vendor",
+          "description": "跟着 Checkpoint 走，进入 Mawdun Mine",
+          "hint": "可选：侧边区域 Faridun Cache 有 Artificer（卖 Skill Gem）",
           "checkable": true,
           "zoneId": "g2_10_1",
-          "nextZoneId": "g2_10_2"
+          "nextZoneId": "g2_10_2",
+          "layoutTip": "【方向】地图边上的 War Cache 有 Artificer's Orb（可选）"
         },
         {
           "id": "poe2_a2_mine_1",
           "type": "waypoint",
           "zone": "Mawdun Mine",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g2_10_2"
         },
@@ -714,16 +781,17 @@
           "id": "poe2_a2_mine_2",
           "type": "kill_boss",
           "zone": "Mawdun Mine",
-          "description": "Kill Rudja, the Dread Engineer",
-          "hint": "Arena is usually north or east",
+          "description": "打 Rudja, the Dread Engineer",
+          "hint": "Arena 通常在上方或右边",
           "checkable": true,
-          "zoneId": "g2_10_2"
+          "zoneId": "g2_10_2",
+          "layoutTip": "【方向】Rudja 通常在地图上方尽头"
         },
         {
           "id": "poe2_a2_mine_3",
           "type": "npc_quest",
           "zone": "Mawdun Mine",
-          "description": "Open Cage, talk to Risu",
+          "description": "打开笼子，找 Risu 对话",
           "checkable": true,
           "zoneId": "g2_10_2"
         },
@@ -731,7 +799,7 @@
           "id": "poe2_a2_mine_4",
           "type": "town",
           "zone": "Mawdun Mine",
-          "description": "Portal to The Ardura Caravan",
+          "description": "开 Portal 回 The Ardura Caravan",
           "checkable": true,
           "zoneId": "g2_10_2",
           "nextZoneId": "g2_town"
@@ -740,15 +808,24 @@
           "id": "poe2_a2_town2_1",
           "type": "npc_quest",
           "zone": "The Ardura Caravan",
-          "description": "Talk to Risu",
+          "description": "找 Risu 对话",
           "checkable": true,
           "zoneId": "g2_town"
+        },
+        {
+          "id": "shadow_a2_craft",
+          "type": "quest",
+          "zone": "The Ardura Caravan",
+          "zoneId": "g2_town",
+          "description": "【暗影】到 16 级就打造武器（没到就下次回城再做）：Magic base → 用 Essence 或 Regal Orb 加第 2 条伤害 Prefix → 用 Exalted Orb 加到 3 条 Prefix → 插 Lesser Storm Rune → 用 Blacksmith's Whetstone",
+          "checkable": true,
+          "hint": "Essence 用 Abrasion / Flames / Ice / Electricity；按住 Alt 看 Prefix 数量。Regal Orb 出了没用的 Prefix，有备用 base 就重来。Rune 优先级：Storm > Desert > Glacial > Iron"
         },
         {
           "id": "poe2_a2_town2_2",
           "type": "navigation",
           "zone": "The Ardura Caravan",
-          "description": "Desert Map: Enter The Halani Gates (blocked)",
+          "description": "用 Desert Map 去 The Halani Gates（会被挡住）",
           "checkable": true,
           "zoneId": "g2_town",
           "nextZoneId": "g2_3a"
@@ -757,7 +834,7 @@
           "id": "poe2_a2_gates1_1",
           "type": "npc_quest",
           "zone": "The Halani Gates",
-          "description": "Talk to Asala",
+          "description": "找 Asala 对话",
           "checkable": true,
           "zoneId": "g2_3"
         },
@@ -765,7 +842,7 @@
           "id": "poe2_a2_gates1_2",
           "type": "town",
           "zone": "The Halani Gates",
-          "description": "Return to The Ardura Caravan",
+          "description": "回 The Ardura Caravan",
           "checkable": true,
           "zoneId": "g2_3",
           "nextZoneId": "g2_town"
@@ -774,7 +851,7 @@
           "id": "poe2_a2_town3_1",
           "type": "npc_quest",
           "zone": "The Ardura Caravan",
-          "description": "Talk to Risu and Asala",
+          "description": "找 Risu 和 Asala 对话",
           "checkable": true,
           "zoneId": "g2_town"
         },
@@ -782,7 +859,7 @@
           "id": "poe2_a2_town3_2",
           "type": "navigation",
           "zone": "The Ardura Caravan",
-          "description": "Desert Map: Enter Traitor's Passage",
+          "description": "用 Desert Map 去 Traitor's Passage",
           "checkable": true,
           "zoneId": "g2_town",
           "nextZoneId": "g2_2"
@@ -791,15 +868,16 @@
           "id": "poe2_a2_passage_1",
           "type": "waypoint",
           "zone": "Traitor's Passage",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g2_2"
+          "zoneId": "g2_2",
+          "layoutTip": "【方向】沿楼梯走到路口的 Checkpoint；沿着空白的墙走到 The Halani Gates"
         },
         {
           "id": "poe2_a2_passage_2",
           "type": "quest_item",
           "zone": "Traitor's Passage",
-          "description": "Activate Ancient Seal (middle of zone)",
+          "description": "激活 Ancient Seal（在地图中间）",
           "checkable": true,
           "zoneId": "g2_2"
         },
@@ -807,7 +885,7 @@
           "id": "poe2_a2_passage_3",
           "type": "quest_item",
           "zone": "Traitor's Passage",
-          "description": "Activate 3 Runic Seals",
+          "description": "激活 3 个 Runic Seal",
           "checkable": true,
           "zoneId": "g2_2"
         },
@@ -815,8 +893,8 @@
           "id": "poe2_a2_passage_4",
           "type": "kill_boss",
           "zone": "Traitor's Passage",
-          "description": "Kill Balbala, the Traitor, take Balbala's Barya",
-          "hint": "Follow wall with paper talismans",
+          "description": "打 Balbala, the Traitor，拿 Balbala's Barya",
+          "hint": "沿着贴纸符的墙走",
           "checkable": true,
           "zoneId": "g2_2"
         },
@@ -824,7 +902,7 @@
           "id": "poe2_a2_passage_5",
           "type": "navigation",
           "zone": "Traitor's Passage",
-          "description": "Enter The Halani Gates",
+          "description": "进入 The Halani Gates",
           "checkable": true,
           "zoneId": "g2_2",
           "nextZoneId": "g2_3"
@@ -833,7 +911,7 @@
           "id": "poe2_a2_gates2_1",
           "type": "waypoint",
           "zone": "The Halani Gates",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g2_3"
         },
@@ -841,7 +919,7 @@
           "id": "poe2_a2_gates2_2",
           "type": "npc_quest",
           "zone": "The Halani Gates",
-          "description": "Summon Asala",
+          "description": "召唤 Asala",
           "checkable": true,
           "zoneId": "g2_3"
         },
@@ -849,8 +927,8 @@
           "id": "poe2_a2_gates2_3",
           "type": "kill_boss",
           "zone": "The Halani Gates",
-          "description": "Defeat Jamanra, the Risen King",
-          "hint": "Follow canyon, use stairs after boss",
+          "description": "打 Jamanra, the Risen King",
+          "hint": "沿峡谷走，打完 Boss 走楼梯",
           "checkable": true,
           "zoneId": "g2_3"
         },
@@ -858,7 +936,7 @@
           "id": "poe2_a2_gates2_4",
           "type": "navigation",
           "zone": "The Halani Gates",
-          "description": "Go to sandstorm deeper in area",
+          "description": "往里走到沙暴那里",
           "checkable": true,
           "zoneId": "g2_3"
         },
@@ -866,7 +944,7 @@
           "id": "poe2_a2_gates2_5",
           "type": "town",
           "zone": "The Halani Gates",
-          "description": "Portal to The Ardura Caravan",
+          "description": "开 Portal 回 The Ardura Caravan",
           "checkable": true,
           "zoneId": "g2_3",
           "nextZoneId": "g2_town"
@@ -875,7 +953,7 @@
           "id": "poe2_a2_town4_1",
           "type": "npc_quest",
           "zone": "The Ardura Caravan",
-          "description": "Talk to Zarka",
+          "description": "找 Zarka 对话",
           "checkable": true,
           "zoneId": "g2_town"
         },
@@ -883,8 +961,8 @@
           "id": "poe2_a2_town4_2",
           "type": "navigation",
           "zone": "The Ardura Caravan",
-          "description": "Desert Map: Enter Trial of the Sekhemas, tag Waypoint, return to Town",
-          "hint": "Optional: Complete Trial for Ascendancy - can do now or later",
+          "description": "用 Desert Map 去 Trial of the Sekhemas，点亮 Waypoint 后回城",
+          "hint": "可选：做 Trial 拿 Ascendancy，现在做或以后做都行 ｜ 1.0 新增：在 Trial of the Sekhemas 里第一次打 Rattlecage, the Earthbreaker 必掉 Uncut Spirit Gem",
           "checkable": true,
           "zoneId": "g2_town",
           "nextZoneId": "g2_town"
@@ -893,7 +971,7 @@
           "id": "poe2_a2_town5_1",
           "type": "npc_quest",
           "zone": "The Ardura Caravan",
-          "description": "Talk to Asala",
+          "description": "找 Asala 对话",
           "checkable": true,
           "zoneId": "g2_town"
         },
@@ -901,7 +979,7 @@
           "id": "poe2_a2_town5_2",
           "type": "navigation",
           "zone": "The Ardura Caravan",
-          "description": "Desert Map: Enter Keth",
+          "description": "用 Desert Map 去 Keth",
           "checkable": true,
           "zoneId": "g2_town",
           "nextZoneId": "g2_4_1"
@@ -910,7 +988,7 @@
           "id": "poe2_a2_keth_1",
           "type": "quest_item",
           "zone": "Keth",
-          "description": "Kill serpents for Kabala Clan Relic",
+          "description": "杀 Serpent 拿 Kabala Clan Relic",
           "checkable": true,
           "zoneId": "g2_4_1"
         },
@@ -918,17 +996,18 @@
           "id": "poe2_a2_keth_2",
           "type": "kill_boss",
           "zone": "Keth",
-          "description": "Kill Kabala, Constrictor Queen",
-          "reward": "2 Skill Points",
+          "description": "打 Kabala, Constrictor Queen",
+          "reward": "2 点 Passive Skill Point",
           "checkable": true,
-          "zoneId": "g2_4_1"
+          "zoneId": "g2_4_1",
+          "layoutTip": "【方向】跟着 Serpent 走到 Kabala Arena；The Lost City 入口在地图最远端"
         },
         {
           "id": "poe2_a2_keth_3",
           "type": "navigation",
           "zone": "Keth",
-          "description": "Follow edge, find bridge to The Lost City",
-          "hint": "Optional: Amulet from Shrine of Hotak (check arena stairs)",
+          "description": "沿边缘找到通往 The Lost City 的桥",
+          "hint": "可选：Shrine of Hotak 有 Amulet（看 Arena 的楼梯）",
           "checkable": true,
           "zoneId": "g2_4_1",
           "nextZoneId": "g2_4_2"
@@ -937,8 +1016,8 @@
           "id": "poe2_a2_lostcity_1",
           "type": "navigation",
           "zone": "The Lost City",
-          "description": "Enter Buried Shrines",
-          "hint": "Optional: Spirit in sarcophagus OR jewel from scarab",
+          "description": "进入 Buried Shrines",
+          "hint": "可选：石棺里有 Spirit，或从 Scarab 拿 Jewel",
           "checkable": true,
           "zoneId": "g2_4_2",
           "nextZoneId": "g2_4_3"
@@ -947,16 +1026,17 @@
           "id": "poe2_a2_shrines_1",
           "type": "navigation",
           "zone": "Buried Shrines",
-          "description": "Go to Heart of Keth",
-          "hint": "Optional: Resist Ring from elemental offering",
+          "description": "去 Heart of Keth",
+          "hint": "可选：Elemental Offering 有抗性 Ring",
           "checkable": true,
-          "zoneId": "g2_4_3"
+          "zoneId": "g2_4_3",
+          "layoutTip": "【方向】第一条走廊指出大致方向；沿边缘找 V 形桥（Checkpoint）"
         },
         {
           "id": "poe2_a2_heart_1",
           "type": "kill_boss",
           "zone": "Heart of Keth",
-          "description": "Kill Azarian, the Forsaken Son",
+          "description": "打 Azarian, the Forsaken Son",
           "checkable": true,
           "zoneId": "g2_4_3"
         },
@@ -964,7 +1044,7 @@
           "id": "poe2_a2_heart_2",
           "type": "npc_quest",
           "zone": "Heart of Keth",
-          "description": "Talk to Water Goddess (Halani)",
+          "description": "找 Water Goddess（Halani）对话",
           "checkable": true,
           "zoneId": "g2_4_3"
         },
@@ -972,7 +1052,7 @@
           "id": "poe2_a2_heart_3",
           "type": "quest_item",
           "zone": "Heart of Keth",
-          "description": "Take Cinders, ignite Goddess, take Essence of Water",
+          "description": "拿 Cinders，点燃女神，拿 Essence of Water",
           "checkable": true,
           "zoneId": "g2_4_3"
         },
@@ -980,7 +1060,7 @@
           "id": "poe2_a2_heart_4",
           "type": "town",
           "zone": "Heart of Keth",
-          "description": "Portal to The Ardura Caravan",
+          "description": "开 Portal 回 The Ardura Caravan",
           "checkable": true,
           "zoneId": "g2_4_3",
           "nextZoneId": "g2_town"
@@ -989,7 +1069,7 @@
           "id": "poe2_a2_town6_1",
           "type": "npc_quest",
           "zone": "The Ardura Caravan",
-          "description": "Talk to Zarka",
+          "description": "找 Zarka 对话",
           "checkable": true,
           "zoneId": "g2_town"
         },
@@ -997,7 +1077,7 @@
           "id": "poe2_a2_town6_2",
           "type": "navigation",
           "zone": "The Ardura Caravan",
-          "description": "Desert Map: Enter Mastodon Badlands",
+          "description": "用 Desert Map 去 Mastodon Badlands",
           "checkable": true,
           "zoneId": "g2_town",
           "nextZoneId": "g2_5_1"
@@ -1006,17 +1086,18 @@
           "id": "poe2_a2_badlands_1",
           "type": "navigation",
           "zone": "Mastodon Badlands",
-          "description": "Enter The Bone Pits",
-          "hint": "Optional: Support gem in Fossilized Memorial | League: Lightless Passage > Well of Souls (once per league)",
+          "description": "进入 The Bone Pits",
+          "hint": "可选：Fossilized Memorial 有 Support Gem ｜ 赛季机制：Lightless Passage > Well of Souls（每赛季一次）",
           "checkable": true,
           "zoneId": "g2_5_1",
-          "nextZoneId": "g2_5_2"
+          "nextZoneId": "g2_5_2",
+          "layoutTip": "【方向】Lightless Passage 进去拿 Waypoint；沿地面裂缝走到 The Bone Pits"
         },
         {
           "id": "poe2_a2_bonepits_1",
           "type": "waypoint",
           "zone": "The Bone Pits",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g2_5_2"
         },
@@ -1024,16 +1105,17 @@
           "id": "poe2_a2_bonepits_2",
           "type": "quest_item",
           "zone": "The Bone Pits",
-          "description": "Kill monsters for Sun Clan Relic",
-          "hint": "Kill hyenas on the way",
+          "description": "杀怪拿 Sun Clan Relic",
+          "hint": "路上杀 Hyena",
           "checkable": true,
-          "zoneId": "g2_5_2"
+          "zoneId": "g2_5_2",
+          "layoutTip": "【方向】沿 Checkpoint 那条边走：Hyena 掉 Relic，另一个是 Ekbab Arena"
         },
         {
           "id": "poe2_a2_bonepits_3",
           "type": "navigation",
           "zone": "The Bone Pits",
-          "description": "Go to Blackrib Pit",
+          "description": "去 Blackrib Pit",
           "checkable": true,
           "zoneId": "g2_5_2"
         },
@@ -1041,7 +1123,7 @@
           "id": "poe2_a2_blackrib_1",
           "type": "kill_boss",
           "zone": "Blackrib Pit",
-          "description": "Kill Iktab, the Deathlord and Ekbab, Ancient Steed, take Mastodon Tusks",
+          "description": "打 Iktab, the Deathlord 和 Ekbab, Ancient Steed，拿 Mastodon Tusks",
           "checkable": true,
           "zoneId": "g2_5_2"
         },
@@ -1049,7 +1131,7 @@
           "id": "poe2_a2_blackrib_2",
           "type": "town",
           "zone": "Blackrib Pit",
-          "description": "Portal to The Ardura Caravan",
+          "description": "开 Portal 回 The Ardura Caravan",
           "checkable": true,
           "zoneId": "g2_5_2",
           "nextZoneId": "g2_town"
@@ -1058,7 +1140,7 @@
           "id": "poe2_a2_town7_1",
           "type": "npc_quest",
           "zone": "The Ardura Caravan",
-          "description": "Talk to Zarka",
+          "description": "找 Zarka 对话",
           "checkable": true,
           "zoneId": "g2_town"
         },
@@ -1066,7 +1148,7 @@
           "id": "poe2_a2_town7_2",
           "type": "navigation",
           "zone": "The Ardura Caravan",
-          "description": "Desert Map: Enter Valley of the Titans",
+          "description": "用 Desert Map 去 Valley of the Titans",
           "checkable": true,
           "zoneId": "g2_town",
           "nextZoneId": "g2_6"
@@ -1075,7 +1157,7 @@
           "id": "poe2_a2_valley_1",
           "type": "waypoint",
           "zone": "Valley of the Titans",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g2_6"
         },
@@ -1083,7 +1165,7 @@
           "id": "poe2_a2_valley_2",
           "type": "quest_item",
           "zone": "Valley of the Titans",
-          "description": "Insert relics near Waypoint, activate Medallion (Charm bonus)",
+          "description": "在 Waypoint 附近放入 Relic，激活 Medallion（Charm 加成）",
           "checkable": true,
           "zoneId": "g2_6"
         },
@@ -1091,15 +1173,16 @@
           "id": "poe2_a2_valley_3",
           "type": "quest_item",
           "zone": "Valley of the Titans",
-          "description": "Activate 3 Ancient Seals (outer/inner edges)",
+          "description": "激活 3 个 Ancient Seal（在外圈 / 内圈边缘）",
           "checkable": true,
-          "zoneId": "g2_6"
+          "zoneId": "g2_6",
+          "layoutTip": "【方向】三条峡谷，每条尽头一个 Seal；其中一条有 Waypoint"
         },
         {
           "id": "poe2_a2_valley_4",
           "type": "navigation",
           "zone": "Valley of the Titans",
-          "description": "Enter The Titan Grotto",
+          "description": "进入 The Titan Grotto",
           "checkable": true,
           "zoneId": "g2_6",
           "nextZoneId": "g2_7"
@@ -1108,7 +1191,7 @@
           "id": "poe2_a2_grotto_1",
           "type": "kill_boss",
           "zone": "The Titan Grotto",
-          "description": "Kill Zalmarath, the Colossus, take The Flame Ruby",
+          "description": "打 Zalmarath, the Colossus，拿 The Flame Ruby",
           "checkable": true,
           "zoneId": "g2_7"
         },
@@ -1116,7 +1199,7 @@
           "id": "poe2_a2_grotto_2",
           "type": "town",
           "zone": "The Titan Grotto",
-          "description": "Portal to The Ardura Caravan",
+          "description": "开 Portal 回 The Ardura Caravan",
           "checkable": true,
           "zoneId": "g2_7",
           "nextZoneId": "g2_town"
@@ -1125,7 +1208,7 @@
           "id": "poe2_a2_town8_1",
           "type": "npc_quest",
           "zone": "The Ardura Caravan",
-          "description": "Talk to Zarka (get Horn)",
+          "description": "找 Zarka 对话（拿 Horn）",
           "checkable": true,
           "zoneId": "g2_town"
         },
@@ -1133,7 +1216,7 @@
           "id": "poe2_a2_town8_2",
           "type": "npc_quest",
           "zone": "The Ardura Caravan",
-          "description": "Talk to Asala",
+          "description": "找 Asala 对话",
           "checkable": true,
           "zoneId": "g2_town"
         },
@@ -1141,7 +1224,7 @@
           "id": "poe2_a2_town8_3",
           "type": "navigation",
           "zone": "The Ardura Caravan",
-          "description": "Desert Map: Return to Traitor's Passage",
+          "description": "用 Desert Map 回 Traitor's Passage",
           "checkable": true,
           "zoneId": "g2_town",
           "nextZoneId": "g2_2"
@@ -1150,7 +1233,7 @@
           "id": "poe2_a2_passage2_1",
           "type": "quest_item",
           "zone": "Traitor's Passage",
-          "description": "Sound the Horn at front of caravan",
+          "description": "在 Caravan 最前面吹响 Horn",
           "checkable": true,
           "zoneId": "g2_2"
         },
@@ -1158,7 +1241,7 @@
           "id": "poe2_a2_passage2_2",
           "type": "npc_quest",
           "zone": "Traitor's Passage",
-          "description": "Talk to Asala",
+          "description": "找 Asala 对话",
           "checkable": true,
           "zoneId": "g2_2"
         },
@@ -1166,25 +1249,34 @@
           "id": "poe2_a2_passage2_3",
           "type": "navigation",
           "zone": "Traitor's Passage",
-          "description": "Desert Map: Enter Deshar",
+          "description": "用 Desert Map 去 Deshar",
           "checkable": true,
           "zoneId": "g2_2",
           "nextZoneId": "g2_8"
         },
         {
+          "id": "shadow_a2_deshar_orb",
+          "type": "quest",
+          "zone": "Deshar",
+          "zoneId": "g2_8",
+          "description": "【暗影】Deshar 入口附近的外墙边有一个必出的 Artificer's Orb，缺就去拿",
+          "checkable": true
+        },
+        {
           "id": "poe2_a2_deshar_1",
           "type": "quest_item",
           "zone": "Deshar",
-          "description": "Find Lailuma's Body (Fallen Dekhara), take Final Letter",
-          "hint": "Optional: Artificer in skeleton side area",
+          "description": "找到 Lailuma 的尸体（Fallen Dekhara），拿 Final Letter",
+          "hint": "可选：骷髅那片侧边区域有 Artificer",
           "checkable": true,
-          "zoneId": "g2_8"
+          "zoneId": "g2_8",
+          "layoutTip": "【方向】Dekhara 的尸体在塔附近"
         },
         {
           "id": "poe2_a2_deshar_2",
           "type": "kill_boss",
           "zone": "Deshar",
-          "description": "Kill Hunin, Storm Caller and Mugin, Frost Bringer, take Djinn Barya",
+          "description": "打 Hunin, Storm Caller 和 Mugin, Frost Bringer，拿 Djinn Barya",
           "checkable": true,
           "zoneId": "g2_8"
         },
@@ -1192,7 +1284,7 @@
           "id": "poe2_a2_deshar_3",
           "type": "navigation",
           "zone": "Deshar",
-          "description": "Enter Path of Mourning",
+          "description": "进入 Path of Mourning",
           "checkable": true,
           "zoneId": "g2_8",
           "nextZoneId": "g2_9_1"
@@ -1201,7 +1293,7 @@
           "id": "poe2_a2_mourning_1",
           "type": "navigation",
           "zone": "Path of Mourning",
-          "description": "Enter Spires of Deshar",
+          "description": "进入 Spires of Deshar",
           "checkable": true,
           "zoneId": "g2_9_1",
           "nextZoneId": "g2_9_2"
@@ -1210,7 +1302,7 @@
           "id": "poe2_a2_spires_1",
           "type": "waypoint",
           "zone": "Spires of Deshar",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g2_9_2"
         },
@@ -1218,16 +1310,17 @@
           "id": "poe2_a2_spires_2",
           "type": "quest_item",
           "zone": "Spires of Deshar",
-          "description": "Activate Sisters of Garukhan shrine (Lightning Resistance)",
+          "description": "激活 Sisters of Garukhan 神龛（Lightning Resistance）",
           "checkable": true,
-          "zoneId": "g2_9_2"
+          "zoneId": "g2_9_2",
+          "layoutTip": "【方向】Sisters of Garukhan 雕像走 G 字形路线；Tor Gul 在地图最远端"
         },
         {
           "id": "poe2_a2_spires_3",
           "type": "kill_boss",
           "zone": "Spires of Deshar",
-          "description": "Kill Tor Gul, the Defiler",
-          "hint": "Find G-pattern or reach far end of zone",
+          "description": "打 Tor Gul, the Defiler",
+          "hint": "走 G 字形路线，或者走到地图最远端",
           "checkable": true,
           "zoneId": "g2_9_2"
         },
@@ -1235,7 +1328,7 @@
           "id": "poe2_a2_spires_4",
           "type": "town",
           "zone": "Spires of Deshar",
-          "description": "Portal to The Ardura Caravan",
+          "description": "开 Portal 回 The Ardura Caravan",
           "checkable": true,
           "zoneId": "g2_9_2",
           "nextZoneId": "g2_town"
@@ -1244,8 +1337,8 @@
           "id": "poe2_a2_town9_1",
           "type": "npc_quest",
           "zone": "The Ardura Caravan",
-          "description": "Give Final Letter to Shambrin",
-          "reward": "2 Skill Points",
+          "description": "把 Final Letter 交给 Shambrin",
+          "reward": "2 点 Passive Skill Point",
           "checkable": true,
           "zoneId": "g2_town"
         },
@@ -1253,7 +1346,7 @@
           "id": "poe2_a2_town9_2",
           "type": "npc_quest",
           "zone": "The Ardura Caravan",
-          "description": "Talk to Asala",
+          "description": "找 Asala 对话",
           "checkable": true,
           "zoneId": "g2_town"
         },
@@ -1261,58 +1354,51 @@
           "id": "poe2_a2_town9_3",
           "type": "navigation",
           "zone": "The Ardura Caravan",
-          "description": "Desert Map: Enter The Dreadnought",
+          "description": "用 Desert Map 去 The Dreadnought",
           "checkable": true,
           "zoneId": "g2_town",
           "nextZoneId": "g2_12_1"
         },
         {
           "id": "poe2_a2_dreadnought_1",
-          "type": "navigation",
+          "type": "waypoint",
           "zone": "The Dreadnought",
-          "description": "Enter Dreadnought Vanguard",
+          "description": "点亮 Waypoint",
+          "checkable": true,
+          "zoneId": "g2_12_1"
+        },
+        {
+          "id": "poe2_a2_dreadnought_2",
+          "type": "kill_boss",
+          "zone": "The Dreadnought",
+          "description": "打 Jamanra, the Abomination",
           "checkable": true,
           "zoneId": "g2_12_1",
-          "nextZoneId": "g2_12_2"
+          "layoutTip": "【方向】直线地图，往入口反方向一直走到底（1.0 里只有这一张图，没有 Dreadnought Vanguard 了）"
         },
         {
-          "id": "poe2_a2_vanguard_1",
-          "type": "waypoint",
-          "zone": "Dreadnought Vanguard",
-          "description": "Tag Waypoint",
-          "checkable": true,
-          "zoneId": "g2_12_2"
-        },
-        {
-          "id": "poe2_a2_vanguard_2",
-          "type": "kill_boss",
-          "zone": "Dreadnought Vanguard",
-          "description": "Kill Jamanra, the Abomination",
-          "checkable": true,
-          "zoneId": "g2_12_2"
-        },
-        {
-          "id": "poe2_a2_vanguard_3",
+          "id": "poe2_a2_dreadnought_3",
           "type": "town",
-          "zone": "Dreadnought Vanguard",
-          "description": "Portal to The Ardura Caravan",
+          "zone": "The Dreadnought",
+          "description": "开 Portal 回 The Ardura Caravan",
           "checkable": true,
-          "zoneId": "g2_12_2",
+          "zoneId": "g2_12_1",
           "nextZoneId": "g2_town"
         },
         {
           "id": "poe2_a2_town10_1",
           "type": "npc_quest",
           "zone": "The Ardura Caravan",
-          "description": "Talk to Hooded One",
+          "description": "找 Hooded One 对话",
           "checkable": true,
-          "zoneId": "g2_town"
+          "zoneId": "g2_town",
+          "layoutTip": "【方向】往左上走找 Hooded One"
         },
         {
           "id": "poe2_a2_town10_2",
           "type": "npc_quest",
           "zone": "The Ardura Caravan",
-          "description": "Talk to Asala - Proceed to Act 3",
+          "description": "找 Asala 对话，前往第三章",
           "checkable": true,
           "zoneId": "g2_town"
         }
@@ -1326,8 +1412,8 @@
           "id": "poe2_a3_marsh_1",
           "type": "navigation",
           "zone": "Sandswept Marsh",
-          "description": "Enter Ziggurat Encampment",
-          "hint": "Optional: Skill gem arena (Rootdredge) | Ring (Hanging Tree) | Jeweller (Orok Camp near exit)",
+          "description": "进入 Ziggurat Encampment",
+          "hint": "可选：Rootdredge Arena 有 Skill Gem ｜ Hanging Tree 有 Ring ｜ 出口附近的 Orok Camp 有 Jeweller's Orb",
           "checkable": true,
           "zoneId": "g3_1",
           "nextZoneId": "g3_town"
@@ -1336,15 +1422,24 @@
           "id": "poe2_a3_town1_1",
           "type": "npc_quest",
           "zone": "Ziggurat Encampment",
-          "description": "Talk to NPCs",
+          "description": "找 NPC 对话",
           "checkable": true,
           "zoneId": "g3_town"
+        },
+        {
+          "id": "shadow_a3_vendor1",
+          "type": "quest",
+          "zone": "Ziggurat Encampment",
+          "zoneId": "g3_town",
+          "description": "【暗影】看商人有没有 33 级武器 base，打造步骤和第二章一样",
+          "checkable": true,
+          "hint": "这时要用普通 Essence，不要用 Lesser Essence（数值太低）；没有好 base 就升一级再看"
         },
         {
           "id": "poe2_a3_town1_2",
           "type": "navigation",
           "zone": "Ziggurat Encampment",
-          "description": "Enter Jungle Ruins (top)",
+          "description": "进入 Jungle Ruins（上方出口）",
           "checkable": true,
           "zoneId": "g3_town",
           "nextZoneId": "g3_3"
@@ -1353,17 +1448,18 @@
           "id": "poe2_a3_ruins_1",
           "type": "waypoint",
           "zone": "Jungle Ruins",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g3_3"
+          "zoneId": "g3_3",
+          "layoutTip": "【方向】沿水道边找 Waypoint；跟着蛇找 Venom Crypts 的 Checkpoint；Silverfist 在地图中央"
         },
         {
           "id": "poe2_a3_ruins_2",
           "type": "kill_boss",
           "zone": "Jungle Ruins",
-          "description": "Kill Mighty Silverfist",
-          "reward": "2 Skill Points",
-          "hint": "Optional: Belt from Jungle Grave",
+          "description": "打 Mighty Silverfist",
+          "reward": "2 点 Passive Skill Point",
+          "hint": "可选：Jungle Grave 有 Belt",
           "checkable": true,
           "zoneId": "g3_3"
         },
@@ -1371,7 +1467,7 @@
           "id": "poe2_a3_ruins_3",
           "type": "navigation",
           "zone": "Jungle Ruins",
-          "description": "Enter Venom Crypts (near WP)",
+          "description": "进入 Venom Crypts（在 Waypoint 附近）",
           "checkable": true,
           "zoneId": "g3_3",
           "nextZoneId": "g3_4"
@@ -1380,43 +1476,35 @@
           "id": "poe2_a3_crypts_1",
           "type": "quest_item",
           "zone": "Venom Crypts",
-          "description": "Take Corpse-snake Venom from Corpse (end of zone)",
+          "description": "从尸体上拿 Corpse-snake Venom（在地图尽头）",
           "checkable": true,
-          "zoneId": "g3_4"
+          "zoneId": "g3_4",
+          "layoutTip": "【方向】跟着人形敌人走"
         },
         {
           "id": "poe2_a3_crypts_2",
-          "type": "town",
+          "type": "navigation",
           "zone": "Venom Crypts",
-          "description": "Portal to Ziggurat Encampment",
+          "description": "从出口回 Jungle Ruins",
           "checkable": true,
           "zoneId": "g3_4",
-          "nextZoneId": "g3_town"
+          "nextZoneId": "g3_3"
         },
         {
-          "id": "poe2_a3_town2_1",
-          "type": "npc_quest",
-          "zone": "Ziggurat Encampment",
-          "description": "Talk to Servi - Choose permanent buff + Artificer unlock",
-          "hint": "FINAL CHOICE - Cannot be changed later!",
-          "checkable": true,
-          "zoneId": "g3_town"
-        },
-        {
-          "id": "poe2_a3_town2_2",
+          "id": "poe2_a3_ruins_4",
           "type": "navigation",
-          "zone": "Ziggurat Encampment",
-          "description": "Waypoint to Jungle Ruins, enter Infested Barrens (opposite from WP)",
+          "zone": "Jungle Ruins",
+          "description": "进入 Infested Barrens（就在附近）",
           "checkable": true,
-          "zoneId": "g3_town",
+          "zoneId": "g3_3",
           "nextZoneId": "g3_2_1"
         },
         {
           "id": "poe2_a3_barrens_1",
           "type": "waypoint",
           "zone": "Infested Barrens",
-          "description": "Tag Waypoint, summon Alva",
-          "hint": "WP may require entering 2 side zones along edge",
+          "description": "点亮 Waypoint",
+          "hint": "可选：营地箱子里有 Boots",
           "checkable": true,
           "zoneId": "g3_2_1"
         },
@@ -1424,77 +1512,63 @@
           "id": "poe2_a3_barrens_2",
           "type": "navigation",
           "zone": "Infested Barrens",
-          "description": "Enter Azak Bog",
+          "description": "进入 Chimeral Wetlands",
           "checkable": true,
           "zoneId": "g3_2_1",
-          "nextZoneId": "g3_7"
-        },
-        {
-          "id": "poe2_a3_bog_1",
-          "type": "waypoint",
-          "zone": "Azak Bog",
-          "description": "Tag Waypoint, summon Servi",
-          "hint": "Optional: Flameskin Ritual (25% rarity/fire-res, near center)",
-          "checkable": true,
-          "zoneId": "g3_7"
-        },
-        {
-          "id": "poe2_a3_bog_2",
-          "type": "kill_boss",
-          "zone": "Azak Bog",
-          "description": "Kill Ignagduk, the Bog Witch, take Ghastly Spear",
-          "reward": "30 Spirit bonus",
-          "checkable": true,
-          "zoneId": "g3_7"
-        },
-        {
-          "id": "poe2_a3_bog_3",
-          "type": "town",
-          "zone": "Azak Bog",
-          "description": "Portal to Ziggurat Encampment",
-          "checkable": true,
-          "zoneId": "g3_7",
-          "nextZoneId": "g3_town"
-        },
-        {
-          "id": "poe2_a3_town3_1",
-          "type": "npc_quest",
-          "zone": "Ziggurat Encampment",
-          "description": "Talk to Servi (get Ailment Charm)",
-          "checkable": true,
-          "zoneId": "g3_town"
-        },
-        {
-          "id": "poe2_a3_town3_2",
-          "type": "navigation",
-          "zone": "Ziggurat Encampment",
-          "description": "Waypoint to Infested Barrens, enter Chimeral Wetlands (opposite Azak Bog)",
-          "checkable": true,
-          "zoneId": "g3_town",
-          "nextZoneId": "g3_5"
+          "nextZoneId": "g3_5",
+          "layoutTip": "【方向】营地 NPC 对话能在地图上标出 Chimeral Wetlands；或者往丛林地形走"
         },
         {
           "id": "poe2_a3_wetlands_1",
           "type": "waypoint",
           "zone": "Chimeral Wetlands",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g3_5"
+        },
+        {
+          "id": "poe2_a3_wetlands_0",
+          "type": "town",
+          "zone": "Chimeral Wetlands",
+          "description": "开 Portal 回 Ziggurat Encampment",
+          "checkable": true,
+          "zoneId": "g3_5",
+          "nextZoneId": "g3_town",
+          "hint": "用 Portal 回城少走路"
+        },
+        {
+          "id": "poe2_a3_town2_1",
+          "type": "npc_quest",
+          "zone": "Ziggurat Encampment",
+          "description": "找 Servi 对话：选永久 Buff，并解锁 Artificer",
+          "hint": "只能选一次，之后不能改！",
+          "checkable": true,
+          "zoneId": "g3_town"
+        },
+        {
+          "id": "poe2_a3_town2_2",
+          "type": "waypoint",
+          "zone": "Ziggurat Encampment",
+          "description": "用 Waypoint 回 Chimeral Wetlands",
+          "checkable": true,
+          "zoneId": "g3_town",
+          "nextZoneId": "g3_5"
         },
         {
           "id": "poe2_a3_wetlands_2",
           "type": "kill_boss",
           "zone": "Chimeral Wetlands",
-          "description": "Kill Xyclucian, the Chimera, take Chimeral Inscribed Ultimatum",
-          "hint": "Follow edge; if you find Temple of Chaos first, follow opposite edge",
+          "description": "打 Xyclucian, the Chimera，拿 Chimeral Inscribed Ultimatum",
+          "hint": "沿边缘走；如果先找到 Temple of Chaos，就沿对面的边缘走",
           "checkable": true,
-          "zoneId": "g3_5"
+          "zoneId": "g3_5",
+          "layoutTip": "【方向】两个任务都在地图边缘：Temple of Chaos 入口（拿 Waypoint）+ Chimera"
         },
         {
           "id": "poe2_a3_wetlands_3",
           "type": "navigation",
           "zone": "Chimeral Wetlands",
-          "description": "Enter Jiquani's Machinarium (within boss arena)",
+          "description": "进入 Jiquani's Machinarium（在 Boss Arena 里面）",
           "checkable": true,
           "zoneId": "g3_5",
           "nextZoneId": "g3_6_1"
@@ -1503,7 +1577,7 @@
           "id": "poe2_a3_machinarium_1",
           "type": "waypoint",
           "zone": "Jiquani's Machinarium",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g3_6_1"
         },
@@ -1511,8 +1585,8 @@
           "id": "poe2_a3_machinarium_2",
           "type": "navigation",
           "zone": "Jiquani's Machinarium",
-          "description": "Waypoint to Chimeral Wetlands, enter Temple of Chaos",
-          "hint": "If found previously, waypoint to it; otherwise follow opposite edge",
+          "description": "用 Waypoint 去 Chimeral Wetlands，进入 Temple of Chaos",
+          "hint": "之前找到过就直接用 Waypoint；没找到就沿对面的边缘走",
           "checkable": true,
           "zoneId": "g3_6_1",
           "nextZoneId": "g3_10"
@@ -1521,8 +1595,8 @@
           "id": "poe2_a3_temple_1",
           "type": "waypoint",
           "zone": "Temple of Chaos",
-          "description": "Tag Waypoint, then Waypoint to Jiquani's Machinarium",
-          "hint": "Optional: Complete Trial for Ascendancy - can do now or later",
+          "description": "点亮 Waypoint，再用 Waypoint 去 Jiquani's Machinarium",
+          "hint": "可选：做 Trial 拿 Ascendancy，现在做或以后做都行",
           "checkable": true,
           "zoneId": "g3_10",
           "nextZoneId": "g3_6_1"
@@ -1531,7 +1605,7 @@
           "id": "poe2_a3_machinarium_3",
           "type": "npc_quest",
           "zone": "Jiquani's Machinarium",
-          "description": "Summon Alva, take Small Soul Core, activate Stone Altar",
+          "description": "召唤 Alva，拿 Small Soul Core，激活 Stone Altar",
           "checkable": true,
           "zoneId": "g3_6_1"
         },
@@ -1539,7 +1613,7 @@
           "id": "poe2_a3_machinarium_4",
           "type": "quest_item",
           "zone": "Jiquani's Machinarium",
-          "description": "Find 2 more Small Soul Cores, activate Stone Altars",
+          "description": "再找 2 个 Small Soul Core，激活 Stone Altar",
           "checkable": true,
           "zoneId": "g3_6_1"
         },
@@ -1547,17 +1621,18 @@
           "id": "poe2_a3_machinarium_5",
           "type": "kill_boss",
           "zone": "Jiquani's Machinarium",
-          "description": "Kill Blackjaw, the Remnant",
-          "reward": "Fire Resistance boost",
-          "hint": "Search side-edges for locked room with stairs",
+          "description": "打 Blackjaw, the Remnant",
+          "reward": "Fire Resistance 提升",
+          "hint": "在侧边找带楼梯的锁着的房间",
           "checkable": true,
-          "zoneId": "g3_6_1"
+          "zoneId": "g3_6_1",
+          "layoutTip": "【方向】Blackjaw Arena 在侧边的房间；锁着的出口跟着红线走"
         },
         {
           "id": "poe2_a3_machinarium_6",
           "type": "navigation",
           "zone": "Jiquani's Machinarium",
-          "description": "Follow red trace to Jiquani's Sanctum",
+          "description": "跟着红线走到 Jiquani's Sanctum",
           "checkable": true,
           "zoneId": "g3_6_1",
           "nextZoneId": "g3_6_2"
@@ -1566,7 +1641,7 @@
           "id": "poe2_a3_sanctum_1",
           "type": "waypoint",
           "zone": "Jiquani's Sanctum",
-          "description": "Tag Waypoint, summon Alva",
+          "description": "点亮 Waypoint，召唤 Alva",
           "checkable": true,
           "zoneId": "g3_6_2"
         },
@@ -1574,8 +1649,8 @@
           "id": "poe2_a3_sanctum_2",
           "type": "quest_item",
           "zone": "Jiquani's Sanctum",
-          "description": "Find 2 Medium Soul Cores, start 2 Generators (V-shape corners)",
-          "hint": "Divided zone - each side has find cores, start generator, return to start tasks",
+          "description": "找 2 个 Medium Soul Core，启动 2 个 Generator（在 V 字形的两个角）",
+          "hint": "地图分两边：每边都是找 Core、启动 Generator、回到起点",
           "checkable": true,
           "zoneId": "g3_6_2"
         },
@@ -1583,7 +1658,7 @@
           "id": "poe2_a3_sanctum_3",
           "type": "quest_item",
           "zone": "Jiquani's Sanctum",
-          "description": "Activate Large Soul Core near Alva",
+          "description": "在 Alva 旁边激活 Large Soul Core",
           "checkable": true,
           "zoneId": "g3_6_2"
         },
@@ -1591,66 +1666,104 @@
           "id": "poe2_a3_sanctum_4",
           "type": "kill_boss",
           "zone": "Jiquani's Sanctum",
-          "description": "Kill Zicoatl, Warden of the Core, take Large Soul Core",
+          "description": "打 Zicoatl, Warden of the Core，拿 Large Soul Core",
           "checkable": true,
           "zoneId": "g3_6_2"
         },
         {
           "id": "poe2_a3_sanctum_5",
-          "type": "navigation",
+          "type": "waypoint",
           "zone": "Jiquani's Sanctum",
-          "description": "Waypoint to Infested Barrens",
+          "description": "用 Waypoint 去 Jungle Ruins",
           "checkable": true,
           "zoneId": "g3_6_2",
-          "nextZoneId": "g3_2_1"
+          "nextZoneId": "g3_3"
         },
         {
-          "id": "poe2_a3_barrens_3",
+          "id": "poe2_a3_ruins_5",
           "type": "quest_item",
-          "zone": "Infested Barrens",
-          "description": "Insert Large Soul Core at Stone Altar (near WP)",
+          "zone": "Jungle Ruins",
+          "description": "把 Large Soul Core 放进 Stone Altar",
           "checkable": true,
-          "zoneId": "g3_2_1"
+          "zoneId": "g3_3"
         },
         {
-          "id": "poe2_a3_barrens_4",
+          "id": "poe2_a3_ruins_6",
           "type": "navigation",
-          "zone": "Infested Barrens",
-          "description": "Enter Matlan Waterways (nearby)",
+          "zone": "Jungle Ruins",
+          "description": "进入 Matlan Waterways",
           "checkable": true,
-          "zoneId": "g3_2_1",
+          "zoneId": "g3_3",
           "nextZoneId": "g3_2_2"
         },
         {
           "id": "poe2_a3_waterways_1",
           "type": "quest_item",
           "zone": "Matlan Waterways",
-          "description": "Pull all Canal Levers, pull large Canal Lever (end of zone)",
+          "description": "一路踩 Pressure Plate（压力板），走到地图尽头的机关",
           "checkable": true,
-          "zoneId": "g3_2_2"
+          "zoneId": "g3_2_2",
+          "hint": "1.0 里拉杆换成了压力板，后半段水已经排干"
         },
         {
           "id": "poe2_a3_waterways_2",
-          "type": "town",
+          "type": "navigation",
           "zone": "Matlan Waterways",
-          "description": "Portal to Ziggurat Encampment",
+          "description": "进入 Azak Bog（从 Matlan Waterways 分出去）",
           "checkable": true,
           "zoneId": "g3_2_2",
+          "nextZoneId": "g3_7"
+        },
+        {
+          "id": "poe2_a3_bog_1",
+          "type": "waypoint",
+          "zone": "Azak Bog",
+          "description": "点亮 Waypoint",
+          "hint": "可选：Flameskin Ritual（25% Rarity / Fire Resistance，在中央附近）",
+          "checkable": true,
+          "zoneId": "g3_7"
+        },
+        {
+          "id": "poe2_a3_bog_2",
+          "type": "kill_boss",
+          "zone": "Azak Bog",
+          "description": "打 Ignagduk, the Bog Witch，拿 Ghastly Spear",
+          "reward": "+30 Spirit",
+          "checkable": true,
+          "zoneId": "g3_7",
+          "layoutTip": "【方向】Arena 和 Waypoint 大致指向 Ignagduk；火焰仪式的 NPC 也指向她"
+        },
+        {
+          "id": "poe2_a3_bog_3",
+          "type": "town",
+          "zone": "Azak Bog",
+          "description": "开 Portal 回 Ziggurat Encampment",
+          "checkable": true,
+          "zoneId": "g3_7",
           "nextZoneId": "g3_town"
+        },
+        {
+          "id": "poe2_a3_town3_1",
+          "type": "npc_quest",
+          "zone": "Ziggurat Encampment",
+          "description": "找 Servi 对话（拿 Ailment Charm）",
+          "checkable": true,
+          "zoneId": "g3_town"
         },
         {
           "id": "poe2_a3_town4_1",
           "type": "npc_quest",
           "zone": "Ziggurat Encampment",
-          "description": "Go down stairs, talk to Alva",
+          "description": "下楼梯，找 Alva 对话",
           "checkable": true,
-          "zoneId": "g3_town"
+          "zoneId": "g3_town",
+          "layoutTip": "【方向】往右下走找 Alva"
         },
         {
           "id": "poe2_a3_town4_2",
           "type": "navigation",
           "zone": "Ziggurat Encampment",
-          "description": "Enter Drowned City",
+          "description": "进入 Drowned City",
           "checkable": true,
           "zoneId": "g3_town",
           "nextZoneId": "g3_8"
@@ -1659,7 +1772,7 @@
           "id": "poe2_a3_drowned_1",
           "type": "waypoint",
           "zone": "Drowned City",
-          "description": "Tag Waypoint, summon Oswald",
+          "description": "点亮 Waypoint，召唤 Oswald",
           "checkable": true,
           "zoneId": "g3_8"
         },
@@ -1667,7 +1780,7 @@
           "id": "poe2_a3_drowned_2",
           "type": "navigation",
           "zone": "Drowned City",
-          "description": "Enter Molten Vault",
+          "description": "进入 Molten Vault",
           "checkable": true,
           "zoneId": "g3_8",
           "nextZoneId": "g3_9"
@@ -1676,7 +1789,7 @@
           "id": "poe2_a3_vault_1",
           "type": "waypoint",
           "zone": "Molten Vault",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g3_9"
         },
@@ -1684,8 +1797,8 @@
           "id": "poe2_a3_vault_2",
           "type": "kill_boss",
           "zone": "Molten Vault",
-          "description": "Use Lever, pull Sluice Gate Lever, kill Mektul, the Forgemaster, take Hammer of Kamasa",
-          "hint": "Optional: Do now or later - Talk to Oswald after for reforging bench",
+          "description": "拉 Lever，再拉 Sluice Gate Lever，打 Mektul, the Forgemaster，拿 Hammer of Kamasa",
+          "hint": "可选：现在做或以后做都行；打完找 Oswald 解锁 Reforging Bench",
           "checkable": true,
           "zoneId": "g3_9"
         },
@@ -1693,7 +1806,7 @@
           "id": "poe2_a3_vault_3",
           "type": "navigation",
           "zone": "Molten Vault",
-          "description": "Waypoint to Drowned City, enter Apex of Filth",
+          "description": "用 Waypoint 去 Drowned City，进入 Apex of Filth",
           "checkable": true,
           "zoneId": "g3_9",
           "nextZoneId": "g3_11"
@@ -1702,7 +1815,7 @@
           "id": "poe2_a3_apex_1",
           "type": "waypoint",
           "zone": "Apex of Filth",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g3_11"
         },
@@ -1710,8 +1823,8 @@
           "id": "poe2_a3_apex_2",
           "type": "kill_boss",
           "zone": "Apex of Filth",
-          "description": "Kill Queen of Filth (end of zone), take Temple Door Idol",
-          "hint": "Optional: Quality flasks from Cauldron - find/loot 3 mushrooms in zone",
+          "description": "打 Queen of Filth（在地图尽头），拿 Temple Door Idol",
+          "hint": "可选：在图里找 3 个蘑菇交给 Cauldron，换 Quality Flask",
           "checkable": true,
           "zoneId": "g3_11"
         },
@@ -1719,7 +1832,7 @@
           "id": "poe2_a3_apex_3",
           "type": "town",
           "zone": "Apex of Filth",
-          "description": "Portal to Ziggurat Encampment",
+          "description": "开 Portal 回 Ziggurat Encampment",
           "checkable": true,
           "zoneId": "g3_11",
           "nextZoneId": "g3_town"
@@ -1728,15 +1841,16 @@
           "id": "poe2_a3_town5_1",
           "type": "npc_quest",
           "zone": "Ziggurat Encampment",
-          "description": "Talk to Alva (down stairs), open door",
+          "description": "找 Alva 对话（下楼梯），开门",
           "checkable": true,
-          "zoneId": "g3_town"
+          "zoneId": "g3_town",
+          "layoutTip": "【方向】往右下走到门"
         },
         {
           "id": "poe2_a3_town5_2",
           "type": "navigation",
           "zone": "Ziggurat Encampment",
-          "description": "Enter Temple of Kopec",
+          "description": "进入 Temple of Kopec",
           "checkable": true,
           "zoneId": "g3_town",
           "nextZoneId": "g3_12"
@@ -1745,15 +1859,16 @@
           "id": "poe2_a3_kopec_1",
           "type": "kill_boss",
           "zone": "Temple of Kopec",
-          "description": "Climb stairs twice (corner of pyramid), kill Ketzuli, High Priest of the Sun",
+          "description": "爬两次楼梯（在金字塔的角上），打 Ketzuli, High Priest of the Sun",
           "checkable": true,
-          "zoneId": "g3_12"
+          "zoneId": "g3_12",
+          "layoutTip": "【方向】出口在角落；看看中央周围的裂缝"
         },
         {
           "id": "poe2_a3_kopec_2",
           "type": "npc_quest",
           "zone": "Temple of Kopec",
-          "description": "Summon Alva, investigate platform, enter gateway",
+          "description": "召唤 Alva，查看平台，进入 Gateway",
           "checkable": true,
           "zoneId": "g3_12"
         },
@@ -1761,7 +1876,7 @@
           "id": "poe2_a3_kopec_3",
           "type": "waypoint",
           "zone": "Temple of Kopec",
-          "description": "Tag Waypoint (behind gateway), go down stairs",
+          "description": "点亮 Waypoint（在 Gateway 后面），下楼梯",
           "checkable": true,
           "zoneId": "g3_12"
         },
@@ -1769,7 +1884,7 @@
           "id": "poe2_a3_kopec_4",
           "type": "navigation",
           "zone": "Temple of Kopec",
-          "description": "Enter Utzaal",
+          "description": "进入 Utzaal",
           "checkable": true,
           "zoneId": "g3_12",
           "nextZoneId": "g3_14"
@@ -1778,7 +1893,7 @@
           "id": "poe2_a3_utzaal_1",
           "type": "waypoint",
           "zone": "Utzaal",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g3_14"
         },
@@ -1786,8 +1901,8 @@
           "id": "poe2_a3_utzaal_2",
           "type": "kill_boss",
           "zone": "Utzaal",
-          "description": "Follow war-cry sound, kill Viper Napuatzi",
-          "hint": "Kill Goliaths for Sacrificial Heart on the way (also drops next zone)",
+          "description": "跟着战吼声走，打 Viper Napuatzi",
+          "hint": "路上杀 Goliath 拿 Sacrificial Heart（下一张图也会掉）",
           "checkable": true,
           "zoneId": "g3_14"
         },
@@ -1795,7 +1910,7 @@
           "id": "poe2_a3_utzaal_3",
           "type": "navigation",
           "zone": "Utzaal",
-          "description": "Enter Aggorat",
+          "description": "进入 Aggorat",
           "checkable": true,
           "zoneId": "g3_14",
           "nextZoneId": "g3_16"
@@ -1804,7 +1919,7 @@
           "id": "poe2_a3_aggorat_1",
           "type": "waypoint",
           "zone": "Aggorat",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g3_16"
         },
@@ -1812,17 +1927,18 @@
           "id": "poe2_a3_aggorat_2",
           "type": "quest_item",
           "zone": "Aggorat",
-          "description": "Kill Goliaths for Sacrificial Heart (if needed), find plaza altar",
+          "description": "杀 Goliath 拿 Sacrificial Heart（还没有的话），找到广场的祭坛",
           "checkable": true,
-          "zoneId": "g3_16"
+          "zoneId": "g3_16",
+          "layoutTip": "【方向】跟着声音走到广场和 Checkpoint；从广场按 Y 字形找 Blood Sacrifice"
         },
         {
           "id": "poe2_a3_aggorat_3",
           "type": "quest_item",
           "zone": "Aggorat",
-          "description": "Take Sacrificial Dagger, place and stab Sacrificial Heart at Blood Sacrifice altar",
-          "reward": "2 Skill Points",
-          "hint": "Altar is north of plaza - direct path often blocked",
+          "description": "拿 Sacrificial Dagger，在 Blood Sacrifice 祭坛放上 Sacrificial Heart 并刺下去",
+          "reward": "2 点 Passive Skill Point",
+          "hint": "祭坛在广场上方，直路常被挡住",
           "checkable": true,
           "zoneId": "g3_16"
         },
@@ -1830,7 +1946,7 @@
           "id": "poe2_a3_aggorat_4",
           "type": "navigation",
           "zone": "Aggorat",
-          "description": "Enter Black Chambers (east or southwest of Blood Sacrifice)",
+          "description": "进入 Black Chambers（在 Blood Sacrifice 的右边或左下）",
           "checkable": true,
           "zoneId": "g3_16",
           "nextZoneId": "g3_17"
@@ -1839,7 +1955,7 @@
           "id": "poe2_a3_chambers_1",
           "type": "waypoint",
           "zone": "Black Chambers",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g3_17"
         },
@@ -1847,8 +1963,8 @@
           "id": "poe2_a3_chambers_2",
           "type": "kill_boss",
           "zone": "Black Chambers",
-          "description": "Kill Doryani, Royal Thaumaturge and Doryani's Triumph",
-          "hint": "Zone: mazes connected by bridges",
+          "description": "打 Doryani, Royal Thaumaturge 和 Doryani's Triumph",
+          "hint": "这张图是几个用桥连起来的迷宫",
           "checkable": true,
           "zoneId": "g3_17"
         },
@@ -1856,7 +1972,7 @@
           "id": "poe2_a3_chambers_3",
           "type": "npc_quest",
           "zone": "Black Chambers",
-          "description": "Talk to Doryani",
+          "description": "找 Doryani 对话",
           "checkable": true,
           "zoneId": "g3_17"
         },
@@ -1864,7 +1980,7 @@
           "id": "poe2_a3_chambers_4",
           "type": "town",
           "zone": "Black Chambers",
-          "description": "Portal to Ziggurat Encampment",
+          "description": "开 Portal 回 Ziggurat Encampment",
           "checkable": true,
           "zoneId": "g3_17",
           "nextZoneId": "g3_town"
@@ -1873,7 +1989,7 @@
           "id": "poe2_a3_town6_1",
           "type": "npc_quest",
           "zone": "Ziggurat Encampment",
-          "description": "Talk to Doryani (apocalypse cutscene), talk to Alva - Proceed to Act 4",
+          "description": "找 Doryani 对话（看过场动画），再找 Alva 对话，前往第四章",
           "checkable": true,
           "zoneId": "g3_town"
         }
@@ -1887,7 +2003,7 @@
           "id": "poe2_a4_town1_1",
           "type": "npc_quest",
           "zone": "Kingsmarch",
-          "description": "Talk to Doryani, talk to Alva (Book Charter), talk to Makoru - Sail to Kedge Bay",
+          "description": "找 Doryani 对话，找 Alva 对话（拿 Book Charter），找 Makoru 对话，开船去 Kedge Bay",
           "checkable": true,
           "zoneId": "g4_town",
           "nextZoneId": "g4_2_1"
@@ -1896,34 +2012,37 @@
           "id": "poe2_a4_kedge_1",
           "type": "waypoint",
           "zone": "Kedge Bay",
-          "description": "Tag Waypoint, explore optionals",
-          "hint": "Optional: Jeweller in Abandoned Ship checkpoint | Exalted/Map in Stash checkpoint",
+          "description": "点亮 Waypoint，顺路探索可选内容",
+          "hint": "可选：Abandoned Ship 的 Checkpoint 有 Jeweller's Orb ｜ Stash 的 Checkpoint 有 Exalted Orb / 地图碎片",
           "checkable": true,
-          "zoneId": "g4_2_1"
+          "zoneId": "g4_2_1",
+          "layoutTip": "【方向】沿路走到另一头就行，侧边的小区域可以不进"
         },
         {
           "id": "poe2_a4_kedge_2",
           "type": "navigation",
           "zone": "Kedge Bay",
-          "description": "Enter Journey's End",
+          "description": "进入 Journey's End",
           "checkable": true,
           "zoneId": "g4_2_1",
-          "nextZoneId": "g4_2_2"
+          "nextZoneId": "g4_2_2",
+          "layoutTip": "【方向】沿海滩走到 Journey's End"
         },
         {
           "id": "poe2_a4_journeys_end_1",
           "type": "waypoint",
           "zone": "Journey's End",
-          "description": "Tag Waypoint, talk to Tujen",
-          "hint": "Optional: Alchemy Orb from league mechanic",
+          "description": "点亮 Waypoint，找 Tujen 对话",
+          "hint": "可选：赛季机制给 Orb of Alchemy",
           "checkable": true,
-          "zoneId": "g4_2_2"
+          "zoneId": "g4_2_2",
+          "layoutTip": "【方向】（研究不多）往离入口最远的方向走，地图会把你往对的方向推"
         },
         {
           "id": "poe2_a4_journeys_end_2",
           "type": "quest_item",
           "zone": "Journey's End",
-          "description": "Kill Hartlin for Verisium, portal to Kingsmarch",
+          "description": "打 Hartlin 拿 Verisium，开 Portal 回 Kingsmarch",
           "checkable": true,
           "zoneId": "g4_2_2",
           "nextZoneId": "g4_town"
@@ -1932,7 +2051,7 @@
           "id": "poe2_a4_town2_1",
           "type": "npc_quest",
           "zone": "Kingsmarch",
-          "description": "Talk to Dannig (Verisium Spikes), waypoint back to Journey's End",
+          "description": "找 Dannig 对话（Verisium Spikes），用 Waypoint 回 Journey's End",
           "checkable": true,
           "zoneId": "g4_town",
           "nextZoneId": "g4_2_2"
@@ -1941,8 +2060,8 @@
           "id": "poe2_a4_journeys_end_3",
           "type": "kill_boss",
           "zone": "Journey's End",
-          "description": "Talk to Freya, kill Omniphobia (Dark Mists quest)",
-          "reward": "2 Skill Points",
+          "description": "找 Freya 对话，打 Omniphobia（Dark Mists 任务）",
+          "reward": "2 点 Passive Skill Point",
           "checkable": true,
           "zoneId": "g4_2_2"
         },
@@ -1950,7 +2069,7 @@
           "id": "poe2_a4_journeys_end_4",
           "type": "town",
           "zone": "Journey's End",
-          "description": "Portal to Kingsmarch, talk to Tujen (Skill Gem & Book), sail to Whakapanu Island",
+          "description": "开 Portal 回 Kingsmarch，找 Tujen 对话（Skill Gem 和 Book），开船去 Whakapanu Island",
           "checkable": true,
           "zoneId": "g4_2_2",
           "nextZoneId": "g4_3_1"
@@ -1959,26 +2078,28 @@
           "id": "poe2_a4_whakapanu_1",
           "type": "waypoint",
           "zone": "Whakapanu Island",
-          "description": "Explore optionals, enter Singing Caverns",
-          "hint": "Optional: Artificer (league) | Support gem in Cavern | Shark Fin from Arena (hand in at Ngakanu) | Map piece from Pirate",
+          "description": "顺路探索可选内容，进入 Singing Caverns",
+          "hint": "可选：Artificer（赛季机制）｜ Cavern 里有 Support Gem ｜ Arena 掉 Shark Fin（去 Ngakanu 交）｜ Pirate 掉地图碎片",
           "checkable": true,
           "zoneId": "g4_3_1",
-          "nextZoneId": "g4_3_2"
+          "nextZoneId": "g4_3_2",
+          "layoutTip": "【方向】Shark 常在左上或右上"
         },
         {
           "id": "poe2_a4_caverns_1",
           "type": "kill_boss",
           "zone": "Singing Caverns",
-          "description": "Find & kill Diamora",
-          "hint": "Optional: All-res Amulet - find Pearl in Clam checkpoint, then portal to talk to Rog",
+          "description": "找到并打 Diamora",
+          "hint": "可选：全抗 Amulet——在 Clam 的 Checkpoint 找 Pearl，再开 Portal 回城找 Rog",
           "checkable": true,
-          "zoneId": "g4_3_2"
+          "zoneId": "g4_3_2",
+          "layoutTip": "【方向】跟着歌声走 ｜ 圆形或菱形地图，Diamora 在对面偏左、偏右或正对面；Clam 的正对面通常是有 Rare 守着的 Egg Cave"
         },
         {
           "id": "poe2_a4_caverns_2",
           "type": "town",
           "zone": "Singing Caverns",
-          "description": "Return to Ship, sail to Abandoned Prison",
+          "description": "回船上，开船去 Abandoned Prison",
           "checkable": true,
           "zoneId": "g4_3_2",
           "nextZoneId": "g4_5_1"
@@ -1987,16 +2108,17 @@
           "id": "poe2_a4_prison_1",
           "type": "quest_item",
           "zone": "Abandoned Prison",
-          "description": "Kill Necromancers for Chapel Key, find & activate Chapel Statue",
-          "hint": "Optional: Exalted from league mechanic | Buff: 30% inc. flask recovery (swappable)",
+          "description": "杀 Necromancer 拿 Chapel Key，找到并激活 Chapel Statue",
+          "hint": "可选：赛季机制给 Exalted Orb ｜ Buff：30% increased Flask recovery（可以换）",
           "checkable": true,
-          "zoneId": "g4_5_1"
+          "zoneId": "g4_5_1",
+          "layoutTip": "【方向】有 4 种固定布局，没有简单规律；Chapel Key 从随便一个怪身上掉"
         },
         {
           "id": "poe2_a4_prison_2",
           "type": "navigation",
           "zone": "Abandoned Prison",
-          "description": "Enter Solitary Confinement",
+          "description": "进入 Solitary Confinement",
           "checkable": true,
           "zoneId": "g4_5_1",
           "nextZoneId": "g4_5_2"
@@ -2005,25 +2127,27 @@
           "id": "poe2_a4_confinement_1",
           "type": "kill_boss",
           "zone": "Solitary Confinement",
-          "description": "Kill The Prisoner, return to Ship, sail to Isle of Kin",
+          "description": "打 The Prisoner，回船上，开船去 Isle of Kin",
           "checkable": true,
           "zoneId": "g4_5_2",
-          "nextZoneId": "g4_1_1"
+          "nextZoneId": "g4_1_1",
+          "layoutTip": "【方向】沿海边走到尽头 ｜ 贴着被海浪拍打的那面墙走"
         },
         {
           "id": "poe2_a4_kin_1",
           "type": "waypoint",
           "zone": "Isle of Kin",
-          "description": "Tag Waypoint, explore optionals",
-          "hint": "Optional: GCP (league) | Skill/Support in Beast Pen | Jeweller in Delve | Greater Rune from Blind Beast arena | Map piece from Sailor",
+          "description": "点亮 Waypoint，顺路探索可选内容",
+          "hint": "可选：Gemcutter's Prism（赛季机制）｜ Beast Pen 有 Skill Gem / Support Gem ｜ Delve 有 Jeweller's Orb ｜ Blind Beast Arena 有 Greater Rune ｜ Sailor 掉地图碎片 ｜ 【暗影】Blind Beast 必掉 Greater Rune，记得打",
           "checkable": true,
-          "zoneId": "g4_1_1"
+          "zoneId": "g4_1_1",
+          "layoutTip": "【方向】下船后往反方向走，碰到墙就沿墙往远处走；Volcanic Warrens 入口在离起点最远的那面墙"
         },
         {
           "id": "poe2_a4_kin_2",
           "type": "navigation",
           "zone": "Isle of Kin",
-          "description": "Enter Volcanic Warrens",
+          "description": "进入 Volcanic Warrens",
           "checkable": true,
           "zoneId": "g4_1_1",
           "nextZoneId": "g4_1_2"
@@ -2032,33 +2156,34 @@
           "id": "poe2_a4_warrens_1",
           "type": "kill_boss",
           "zone": "Volcanic Warrens",
-          "description": "Kill Krutog, Lord of Kin (end of zone), talk to Hooded One",
-          "hint": "Optional: Fire/Lightning Ring (10% quality) in Volcanic Nest - element based on boss killed last",
+          "description": "打 Krutog, Lord of Kin（在地图尽头），找 Hooded One 对话",
+          "hint": "可选：Volcanic Nest 有 Fire / Lightning Ring（10% Quality），元素取决于最后打的 Boss",
           "checkable": true,
-          "zoneId": "g4_1_2"
+          "zoneId": "g4_1_2",
+          "layoutTip": "【方向】沿岩浆往上游走 ｜ Boss 在入口对面；Volcanic Nest 常和入口在一条直线上"
         },
         {
           "id": "poe2_a4_warrens_2",
           "type": "town",
           "zone": "Volcanic Warrens",
-          "description": "Return to Ship, talk to Makoru - Sail to Abandoned Prison",
+          "description": "回船上找 Makoru 对话，开船去 Abandoned Prison",
           "checkable": true,
           "zoneId": "g4_1_2",
           "nextZoneId": "g4_5_1"
         },
         {
-          "id": "poe2_a4_prison_1",
+          "id": "poe2_a4_prison_1_",
           "type": "quest_item",
           "zone": "Abandoned Prison",
-          "description": "Kill monsters for Chapel Key, open Chapel Door, tag Waypoint",
+          "description": "杀怪拿 Chapel Key，打开 Chapel 的门，点亮 Waypoint",
           "checkable": true,
           "zoneId": "g4_5_1"
         },
         {
-          "id": "poe2_a4_prison_2",
+          "id": "poe2_a4_prison_2_",
           "type": "quest_item",
           "zone": "Abandoned Prison",
-          "description": "Activate Goddess of Justice (Flask recovery, can change later), use Levers",
+          "description": "激活 Goddess of Justice（Flask 回复，以后可以换），拉 Lever",
           "checkable": true,
           "zoneId": "g4_5_1"
         },
@@ -2066,7 +2191,7 @@
           "id": "poe2_a4_prison_3",
           "type": "navigation",
           "zone": "Abandoned Prison",
-          "description": "Enter Solitary Confinement",
+          "description": "进入 Solitary Confinement",
           "checkable": true,
           "zoneId": "g4_5_1",
           "nextZoneId": "g4_5_2"
@@ -2075,43 +2200,44 @@
           "id": "poe2_a4_solitary_1",
           "type": "kill_boss",
           "zone": "Solitary Confinement",
-          "description": "Use Levers, kill The Prisoner, talk to Hooded One",
+          "description": "拉 Lever，打 The Prisoner，找 Hooded One 对话",
           "checkable": true,
-          "zoneId": "g4_5_2"
+          "zoneId": "g4_5_2",
+          "layoutTip": "【方向】沿海边走到尽头 ｜ 贴着被海浪拍打的那面墙走"
         },
         {
           "id": "poe2_a4_solitary_2",
           "type": "town",
           "zone": "Solitary Confinement",
-          "description": "Return to Ship, talk to Makoru - Sail to Whakapanu Island",
+          "description": "回船上找 Makoru 对话，开船去 Whakapanu Island",
           "checkable": true,
           "zoneId": "g4_5_2",
           "nextZoneId": "g4_3_1"
         },
         {
-          "id": "poe2_a4_whakapanu_1",
+          "id": "poe2_a4_whakapanu_1_",
           "type": "navigation",
           "zone": "Whakapanu Island",
-          "description": "Enter Singing Caverns",
-          "hint": "Optional: Support in Crabshell Cave | Skill/Spirit/Support - kill Great White for Fin (turn in to Kaimana in Ngakanu)",
+          "description": "进入 Singing Caverns",
+          "hint": "可选：Crabshell Cave 有 Support Gem ｜ 打 Great White 拿 Fin（去 Ngakanu 交给 Kaimana），奖励 Skill / Spirit / Support",
           "checkable": true,
           "zoneId": "g4_3_1",
           "nextZoneId": "g4_3_2"
         },
         {
-          "id": "poe2_a4_caverns_1",
+          "id": "poe2_a4_caverns_1_",
           "type": "kill_boss",
           "zone": "Singing Caverns",
-          "description": "Kill Diamora, Song of Death, talk to Hooded One",
-          "hint": "Optional: All-res Amulet - find Pearl in Clam",
+          "description": "打 Diamora, Song of Death，找 Hooded One 对话",
+          "hint": "可选：全抗 Amulet——在 Clam 里找 Pearl",
           "checkable": true,
           "zoneId": "g4_3_2"
         },
         {
-          "id": "poe2_a4_caverns_2",
+          "id": "poe2_a4_caverns_2_",
           "type": "town",
           "zone": "Singing Caverns",
-          "description": "Return to Ship, talk to Makoru - Sail to Shrike Island",
+          "description": "回船上找 Makoru 对话，开船去 Shrike Island",
           "checkable": true,
           "zoneId": "g4_3_2",
           "nextZoneId": "g4_7"
@@ -2120,17 +2246,18 @@
           "id": "poe2_a4_shrike_1",
           "type": "kill_boss",
           "zone": "Shrike Island",
-          "description": "Kill Scourge of the Skies, talk to Hooded One",
-          "hint": "Optional: Map piece in Corpse Nest",
+          "description": "打 Scourge of the Skies，找 Hooded One 对话",
+          "hint": "可选：Corpse Nest 有地图碎片",
           "checkable": true,
-          "zoneId": "g4_7"
+          "zoneId": "g4_7",
+          "layoutTip": "【方向】这张图是螺旋形，一直走到尽头"
         },
         {
           "id": "poe2_a4_shrike_2",
           "type": "town",
           "zone": "Shrike Island",
-          "description": "Return to Ship, talk to Makoru - Sail to Eye of Hinekora",
-          "hint": "NOTE: One of the first four islands will have Matiki to rescue (randomized each league)",
+          "description": "回船上找 Makoru 对话，开船去 Eye of Hinekora",
+          "hint": "注意：前四个岛之一会有要救的 Matiki（每赛季随机）",
           "checkable": true,
           "zoneId": "g4_7",
           "nextZoneId": "g4_4_1"
@@ -2139,25 +2266,27 @@
           "id": "poe2_a4_hinekora_1",
           "type": "npc_quest",
           "zone": "Eye of Hinekora",
-          "description": "Talk to Matiki and NPCs, activate Well of Hinekora",
+          "description": "找 Matiki 和 NPC 对话，激活 Well of Hinekora",
           "checkable": true,
-          "zoneId": "g4_4_1"
+          "zoneId": "g4_4_1",
+          "layoutTip": "【方向】蛇形通道，很难迷路；第三个试炼之后分两条路：一条去 Silent Hall，一条去 Halls of the Dead"
         },
         {
           "id": "poe2_a4_hinekora_2",
           "type": "quest_item",
           "zone": "Eye of Hinekora",
-          "description": "Complete 3 tests, click Pay your Respects",
-          "reward": "Mana boost",
-          "hint": "Spirit boost at waterfall between 2nd and 3rd test | Respects in Silent Hall (side area)",
+          "description": "完成 3 个测试，点 Pay your Respects",
+          "reward": "Mana 提升",
+          "hint": "测试 2 和 3 之间的瀑布有 Spirit 奖励 ｜ Pay your Respects 在侧边区域 Silent Hall",
           "checkable": true,
-          "zoneId": "g4_4_1"
+          "zoneId": "g4_4_1",
+          "layoutTip": "【方向】Spirit 奖励在测试 2 和 3 之间的瀑布；Mana Buff 在边上的大厅"
         },
         {
           "id": "poe2_a4_hinekora_3",
           "type": "navigation",
           "zone": "Eye of Hinekora",
-          "description": "Enter Halls of the Dead (further down)",
+          "description": "进入 Halls of the Dead（继续往下走）",
           "checkable": true,
           "zoneId": "g4_4_1",
           "nextZoneId": "g4_4_2"
@@ -2166,7 +2295,7 @@
           "id": "poe2_a4_halls_1",
           "type": "waypoint",
           "zone": "Halls of the Dead",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
           "zoneId": "g4_4_2"
         },
@@ -2174,16 +2303,17 @@
           "id": "poe2_a4_halls_2",
           "type": "quest_item",
           "zone": "Halls of the Dead",
-          "description": "Complete 3 tests for Tattoos: Tawhoa (Dex/Lightning), Tasalio (Int/Cold), Ngamahu (Str/Fire)",
-          "hint": "Talk to totems to turn in Tattoos",
+          "description": "完成 3 个测试拿 Tattoo：Tawhoa（Dex / Lightning）、Tasalio（Int / Cold）、Ngamahu（Str / Fire）",
+          "hint": "找图腾对话交 Tattoo",
           "checkable": true,
-          "zoneId": "g4_4_2"
+          "zoneId": "g4_4_2",
+          "layoutTip": "【方向】把地图想成一个竖着的长方形，3 个 Totem 在角上；进去贴左手墙走，找到一个后继续贴同一面墙；沿着长方形继续走就能找到 Yama"
         },
         {
           "id": "poe2_a4_halls_3",
           "type": "kill_boss",
           "zone": "Halls of the Dead",
-          "description": "Defeat Yama The White, take Silver Coin",
+          "description": "打 Yama The White，拿 Silver Coin",
           "checkable": true,
           "zoneId": "g4_4_2"
         },
@@ -2191,7 +2321,7 @@
           "id": "poe2_a4_halls_4",
           "type": "navigation",
           "zone": "Halls of the Dead",
-          "description": "Enter Trial of the Ancestors",
+          "description": "进入 Trial of the Ancestors",
           "checkable": true,
           "zoneId": "g4_4_2",
           "nextZoneId": "g4_4_3"
@@ -2200,8 +2330,8 @@
           "id": "poe2_a4_trial_1",
           "type": "npc_quest",
           "zone": "Trial of the Ancestors",
-          "description": "Tag Waypoint, talk to Navali, take Tattoo of Hinekora",
-          "reward": "2 Skill Points",
+          "description": "点亮 Waypoint，找 Navali 对话，拿 Tattoo of Hinekora",
+          "reward": "2 点 Passive Skill Point",
           "checkable": true,
           "zoneId": "g4_4_3"
         },
@@ -2209,7 +2339,7 @@
           "id": "poe2_a4_trial_2",
           "type": "town",
           "zone": "Trial of the Ancestors",
-          "description": "Return to Ship, talk to Makoru - Sail to Arastas",
+          "description": "回船上找 Makoru 对话，开船去 Arastas",
           "checkable": true,
           "zoneId": "g4_4_3",
           "nextZoneId": "g4_8b"
@@ -2218,8 +2348,8 @@
           "id": "poe2_a4_arastas_1",
           "type": "waypoint",
           "zone": "Arastas (hostile)",
-          "description": "Tag Waypoint, talk to Missionary Lorandis, follow him outside",
-          "hint": "Optional: 3 Exalts & Regals in Bells",
+          "description": "点亮 Waypoint，找 Missionary Lorandis 对话，跟着他出去",
+          "hint": "可选：Bell 里有 3 个 Exalted Orb 和 3 个 Regal Orb",
           "checkable": true,
           "zoneId": "g4_8b"
         },
@@ -2227,15 +2357,16 @@
           "id": "poe2_a4_arastas_2",
           "type": "kill_boss",
           "zone": "Arastas (hostile)",
-          "description": "Destroy forcefield, kill Torvian, Hand of the Saviour",
+          "description": "打破力场，打 Torvian, Hand of the Saviour",
           "checkable": true,
-          "zoneId": "g4_8b"
+          "zoneId": "g4_8b",
+          "layoutTip": "【方向】悬崖那边的 Bell 有 3 个 Exalted Orb，对面的 Bell 有 3 个 Regal Orb ｜ 出了城镇贴上方墙走找第一个 Bell；第二个 Bell 在山脊另一边的正对面；然后回中间主路往下走到 Torvian"
         },
         {
           "id": "poe2_a4_arastas_3",
           "type": "navigation",
           "zone": "Arastas (hostile)",
-          "description": "Enter The Excavation",
+          "description": "进入 The Excavation",
           "checkable": true,
           "zoneId": "g4_8b",
           "nextZoneId": "g4_10"
@@ -2244,25 +2375,26 @@
           "id": "poe2_a4_excavation_1",
           "type": "kill_boss",
           "zone": "The Excavation",
-          "description": "Kill Benedictus, First Herald of Utopia, enter forge",
+          "description": "打 Benedictus, First Herald of Utopia，进入熔炉",
           "checkable": true,
-          "zoneId": "g4_10"
+          "zoneId": "g4_10",
+          "layoutTip": "【方向】挑一面墙一直贴着走；两大块中间夹一个小方块（开头常有 Checkpoint），Boss 在第二块的边上"
         },
         {
           "id": "poe2_a4_excavation_2",
           "type": "npc_quest",
           "zone": "The Excavation",
-          "description": "Talk to Hooded One, portal to Town",
+          "description": "找 Hooded One 对话，开 Portal 回城",
           "checkable": true,
           "zoneId": "g4_10",
           "nextZoneId": "g4_town"
         },
         {
-          "id": "poe2_a4_town2_1",
+          "id": "poe2_a4_town2_1_",
           "type": "npc_quest",
           "zone": "Kingsmarch",
-          "description": "Talk to NPCs, talk to Rhodri (at ship) - Sail to Ngakanu",
-          "hint": "Optional: Talk to Rog (trade All-res Amulet for Pearl) | Kedge Bay side-content (Liquid Emotions, Map piece, Skill gem) | Makoru sail to Plunder's Point",
+          "description": "找 NPC 对话，再找船边的 Rhodri 对话，开船去 Ngakanu",
+          "hint": "可选：找 Rog 用 Pearl 换全抗 Amulet ｜ Kedge Bay 的支线（Liquid Emotions、地图碎片、Skill Gem）｜ 找 Makoru 开船去 Plunder's Point",
           "checkable": true,
           "zoneId": "g4_town",
           "nextZoneId": "g4_11_1b"
@@ -2271,506 +2403,50 @@
           "id": "poe2_a4_ngakanu_1",
           "type": "navigation",
           "zone": "Ngakanu (hostile)",
-          "description": "Enter Heart of the Tribe",
-          "hint": "Greater Jeweller: Abyss encounter",
+          "description": "进入 Heart of the Tribe",
+          "hint": "Abyss 遭遇给 Greater Jeweller's Orb",
           "checkable": true,
           "zoneId": "g4_11_1b",
-          "nextZoneId": "g4_11_2"
+          "nextZoneId": "g4_11_2",
+          "layoutTip": "【方向】Heart of the Tribe 入口通常沿着地图边缘 ｜ 下船穿过大建筑，再穿过栅栏门，找到地图边界一路往上就是 Heart of the Tribe"
         },
         {
           "id": "poe2_a4_heart_1",
           "type": "waypoint",
           "zone": "Heart of the Tribe",
-          "description": "Tag Waypoint",
+          "description": "点亮 Waypoint",
           "checkable": true,
-          "zoneId": "g4_11_2"
+          "zoneId": "g4_11_2",
+          "layoutTip": "【方向】一直往上走；看到 Checkpoint 就往它的反方向走，直到最终 Boss"
         },
         {
           "id": "poe2_a4_heart_2",
           "type": "kill_boss",
           "zone": "Heart of the Tribe",
-          "description": "Defeat Tavakai (the Chieftain, the Fallen, and the Consumed), portal to Town",
+          "description": "打 Tavakai（the Chieftain、the Fallen、the Consumed 三个形态），开 Portal 回城",
           "checkable": true,
           "zoneId": "g4_11_2",
-          "nextZoneId": "g4_town"
+          "nextZoneId": "g4_town",
+          "layoutTip": "【方向】带 Checkpoint 的岔路是可选区域（死胡同）"
         },
         {
           "id": "poe2_a4_town3_1",
           "type": "npc_quest",
           "zone": "Kingsmarch",
-          "description": "Talk to NPCs, talk to Hooded One - Proceed to Act 5 (Ogham, Vastiri, or Mount Kriar)",
-          "checkable": true,
-          "zoneId": "g4_town"
-        }
-      ]
-    },
-    {
-      "actNumber": 5,
-      "actName": "Interlude: Ogham",
-      "steps": [
-        {
-          "id": "poe2_a5_town1_1",
-          "type": "npc_quest",
-          "zone": "The Refuge",
-          "description": "Talk to Renly, enter Scorched Farmlands",
-          "checkable": true,
-          "zoneId": "p1_town",
-          "nextZoneId": "p1_1"
-        },
-        {
-          "id": "poe2_a5_farmlands_1",
-          "type": "kill_boss",
-          "zone": "Scorched Farmlands",
-          "description": "Kill Heldra of the Black Pyre and Isolde of the White Shroud near Wall of Darkness",
-          "hint": "Optional: Skill gem from corpse along the road",
-          "checkable": true,
-          "zoneId": "p1_1"
-        },
-        {
-          "id": "poe2_a5_farmlands_2",
-          "type": "navigation",
-          "zone": "Scorched Farmlands",
-          "description": "Enter Stones of Serle",
-          "checkable": true,
-          "zoneId": "p1_1",
-          "nextZoneId": "p1_2"
-        },
-        {
-          "id": "poe2_a5_serle_1",
-          "type": "quest_item",
-          "zone": "Stones of Serle",
-          "description": "Activate all Runed Megaliths, go to center rune",
-          "checkable": true,
-          "zoneId": "p1_2"
-        },
-        {
-          "id": "poe2_a5_serle_2",
-          "type": "kill_boss",
-          "zone": "Stones of Serle",
-          "description": "Kill Siora, Blade of the Mists, talk to Una",
-          "checkable": true,
-          "zoneId": "p1_2"
-        },
-        {
-          "id": "poe2_a5_serle_3",
-          "type": "navigation",
-          "zone": "Stones of Serle",
-          "description": "Return to Scorched Farmlands, go to Wall of Darkness, enter The Blackwood",
-          "checkable": true,
-          "zoneId": "p1_2",
-          "nextZoneId": "p1_3"
-        },
-        {
-          "id": "poe2_a5_blackwood_1",
-          "type": "navigation",
-          "zone": "The Blackwood",
-          "description": "Enter Holten",
-          "hint": "Optional: Omens in Omen Altars",
-          "checkable": true,
-          "zoneId": "p1_3",
-          "nextZoneId": "p1_4"
-        },
-        {
-          "id": "poe2_a5_holten_1",
-          "type": "navigation",
-          "zone": "Holten",
-          "description": "Tag Waypoint in Holten Estate (in-out), enter Wolvenhold",
-          "hint": "Optional: Rune trader near water",
-          "checkable": true,
-          "zoneId": "p1_4",
-          "nextZoneId": "p1_5"
-        },
-        {
-          "id": "poe2_a5_wolvenhold_1",
-          "type": "kill_boss",
-          "zone": "Wolvenhold",
-          "description": "Kill Oswin, the Dread Warden",
-          "reward": "2 Skill Points",
-          "checkable": true,
-          "zoneId": "p1_5"
-        },
-        {
-          "id": "poe2_a5_wolvenhold_2",
-          "type": "navigation",
-          "zone": "Wolvenhold",
-          "description": "Waypoint to Holten Estate",
-          "checkable": true,
-          "zoneId": "p1_5",
-          "nextZoneId": "p1_6"
-        },
-        {
-          "id": "poe2_a5_estate_1",
-          "type": "kill_boss",
-          "zone": "Holten Estate",
-          "description": "Kill Thane Wulfric and Lady Elswyth (ground floor), portal to Town",
-          "checkable": true,
-          "zoneId": "p1_6",
-          "nextZoneId": "p1_town"
-        },
-        {
-          "id": "poe2_a5_town2_1",
-          "type": "npc_quest",
-          "zone": "The Refuge",
-          "description": "Talk to Renly, talk to Hooded One - Proceed to Vastiri (Act 6)",
-          "checkable": true,
-          "zoneId": "p1_town"
-        }
-      ]
-    },
-    {
-      "actNumber": 6,
-      "actName": "Interlude: Vastiri",
-      "steps": [
-        {
-          "id": "poe2_a6_town1_1",
-          "type": "npc_quest",
-          "zone": "The Khari Bazaar",
-          "description": "Talk to Asala, talk to Zarka, enter The Khari Crossing",
-          "checkable": true,
-          "zoneId": "p2_town",
-          "nextZoneId": "p2_1"
-        },
-        {
-          "id": "poe2_a6_crossing_1",
-          "type": "kill_boss",
-          "zone": "The Khari Crossing",
-          "description": "Activate Wayfinder's Seal, kill Akthi and Anundr, portal to Town",
-          "hint": "Seal usually 3 or 2 o'clock from arena entrance",
-          "checkable": true,
-          "zoneId": "p2_1",
-          "nextZoneId": "p2_town"
-        },
-        {
-          "id": "poe2_a6_town2_1",
-          "type": "npc_quest",
-          "zone": "The Khari Bazaar",
-          "description": "Talk to Risu (Book of Specialization), return to The Khari Crossing",
-          "reward": "2 Skill Points",
-          "checkable": true,
-          "zoneId": "p2_town",
-          "nextZoneId": "p2_1"
-        },
-        {
-          "id": "poe2_a6_crossing_2",
-          "type": "quest_item",
-          "zone": "The Khari Crossing",
-          "description": "Activate Wayfinder's Seal, find Skullmaw Stairway, take Molten One's Gift",
-          "reward": "Life boost",
-          "hint": "Follow arrow under you",
-          "checkable": true,
-          "zoneId": "p2_1"
-        },
-        {
-          "id": "poe2_a6_crossing_3",
-          "type": "navigation",
-          "zone": "The Khari Crossing",
-          "description": "Find Merchant Torbik, enter The Galai Gates (usually 7 or 6 o'clock from Torbik)",
-          "checkable": true,
-          "zoneId": "p2_1"
-        },
-        {
-          "id": "poe2_a6_crossing_4",
-          "type": "navigation",
-          "zone": "The Khari Crossing",
-          "description": "Waypoint to Pools of Khatal (via crossing seal), enter Sel Khari Sanctuary",
-          "checkable": true,
-          "zoneId": "p2_1",
-          "nextZoneId": "p2_3"
-        },
-        {
-          "id": "poe2_a6_sanctuary_1",
-          "type": "waypoint",
-          "zone": "Sel Khari Sanctuary",
-          "description": "Tag Waypoint",
-          "checkable": true,
-          "zoneId": "p2_3"
-        },
-        {
-          "id": "poe2_a6_sanctuary_2",
-          "type": "kill_boss",
-          "zone": "Sel Khari Sanctuary",
-          "description": "Kill Elzarah, the Cobra Lord, talk to Asala, portal to Town",
-          "hint": "Optional: Ring/Amulet/Jewel - loot 2 Baryas, insert into pedestals (side edges)",
-          "checkable": true,
-          "zoneId": "p2_3",
-          "nextZoneId": "p2_town"
-        },
-        {
-          "id": "poe2_a6_town3_1",
-          "type": "npc_quest",
-          "zone": "The Khari Bazaar",
-          "description": "Talk to NPCs, waypoint to The Galai Gates",
-          "checkable": true,
-          "zoneId": "p2_town",
-          "nextZoneId": "p2_5"
-        },
-        {
-          "id": "poe2_a6_galai_1",
-          "type": "waypoint",
-          "zone": "The Galai Gates",
-          "description": "Tag Waypoint",
-          "checkable": true,
-          "zoneId": "p2_5"
-        },
-        {
-          "id": "poe2_a6_galai_2",
-          "type": "kill_boss",
-          "zone": "The Galai Gates",
-          "description": "Kill Vornas, the Fell Flame, enter Qimah",
-          "checkable": true,
-          "zoneId": "p2_5",
-          "nextZoneId": "p2_6"
-        },
-        {
-          "id": "poe2_a6_qimah_1",
-          "type": "waypoint",
-          "zone": "Qimah",
-          "description": "Tag Waypoint, activate Seven Pillars (boost can be changed anytime)",
-          "hint": "Seven Pillars is a side area",
-          "checkable": true,
-          "zoneId": "p2_6"
-        },
-        {
-          "id": "poe2_a6_qimah_2",
-          "type": "npc_quest",
-          "zone": "Qimah",
-          "description": "Summon Jado (end of zone), enter Qimah Reservoir",
-          "checkable": true,
-          "zoneId": "p2_6",
-          "nextZoneId": "p2_7"
-        },
-        {
-          "id": "poe2_a6_reservoir_1",
-          "type": "waypoint",
-          "zone": "Qimah Reservoir",
-          "description": "Tag Waypoint",
-          "checkable": true,
-          "zoneId": "p2_7"
-        },
-        {
-          "id": "poe2_a6_reservoir_2",
-          "type": "kill_boss",
-          "zone": "Qimah Reservoir",
-          "description": "Kill Azmadi, the Faridun Prince, activate Grand Barya",
-          "hint": "Optional: Currency - loot 2 vials for 2 wells",
-          "checkable": true,
-          "zoneId": "p2_7"
-        },
-        {
-          "id": "poe2_a6_reservoir_3",
-          "type": "npc_quest",
-          "zone": "Qimah Reservoir",
-          "description": "Talk to Jado, portal to Town",
-          "checkable": true,
-          "zoneId": "p2_7",
-          "nextZoneId": "p2_town"
-        },
-        {
-          "id": "poe2_a6_town4_1",
-          "type": "npc_quest",
-          "zone": "The Khari Bazaar",
-          "description": "Talk to NPCs, talk to Hooded One - Proceed to Mount Kriar (Act 7)",
-          "checkable": true,
-          "zoneId": "p2_town"
-        }
-      ]
-    },
-    {
-      "actNumber": 7,
-      "actName": "Interlude: Mount Kriar",
-      "steps": [
-        {
-          "id": "poe2_a7_town1_1",
-          "type": "npc_quest",
-          "zone": "The Glade",
-          "description": "Talk to Doryani, enter Ashen Forest",
-          "checkable": true,
-          "zoneId": "p3_town",
-          "nextZoneId": "p3_1"
-        },
-        {
-          "id": "poe2_a7_forest_1",
-          "type": "navigation",
-          "zone": "Ashen Forest",
-          "description": "Enter Kriar Village",
-          "hint": "Optional: Skill gem in Ancient Monument",
-          "checkable": true,
-          "zoneId": "p3_1",
-          "nextZoneId": "p3_2"
-        },
-        {
-          "id": "poe2_a7_village_1",
-          "type": "waypoint",
-          "zone": "Kriar Village",
-          "description": "Tag Waypoint",
-          "checkable": true,
-          "zoneId": "p3_2"
-        },
-        {
-          "id": "poe2_a7_village_2",
-          "type": "kill_boss",
-          "zone": "Kriar Village",
-          "description": "Kill Lythara, the Wayward Spear",
-          "reward": "40 Spirit boost",
-          "checkable": true,
-          "zoneId": "p3_2"
-        },
-        {
-          "id": "poe2_a7_village_3",
-          "type": "navigation",
-          "zone": "Kriar Village",
-          "description": "Enter Glacial Tarn",
-          "checkable": true,
-          "zoneId": "p3_2",
-          "nextZoneId": "p3_3"
-        },
-        {
-          "id": "poe2_a7_tarn_1",
-          "type": "waypoint",
-          "zone": "Glacial Tarn",
-          "description": "Tag Waypoint",
-          "checkable": true,
-          "zoneId": "p3_3"
-        },
-        {
-          "id": "poe2_a7_tarn_2",
-          "type": "kill_boss",
-          "zone": "Glacial Tarn",
-          "description": "Kill Rakkar, the Frozen Talon, tag Waypoint in Kriar Peaks (in-out)",
-          "checkable": true,
-          "zoneId": "p3_3"
-        },
-        {
-          "id": "poe2_a7_tarn_3",
-          "type": "navigation",
-          "zone": "Glacial Tarn",
-          "description": "Enter Howling Caves",
-          "checkable": true,
-          "zoneId": "p3_3",
-          "nextZoneId": "p3_4"
-        },
-        {
-          "id": "poe2_a7_caves_1",
-          "type": "waypoint",
-          "zone": "Howling Caves",
-          "description": "Tag Waypoint",
-          "checkable": true,
-          "zoneId": "p3_4"
-        },
-        {
-          "id": "poe2_a7_caves_2",
-          "type": "kill_boss",
-          "zone": "Howling Caves",
-          "description": "Kill The Abominable Yeti, take Icy Tusks, portal to Town",
-          "checkable": true,
-          "zoneId": "p3_4",
-          "nextZoneId": "p3_town"
-        },
-        {
-          "id": "poe2_a7_town2_1",
-          "type": "npc_quest",
-          "zone": "The Glade",
-          "description": "Talk to Hilda (Book of Specialization), waypoint to Kriar Peaks",
-          "reward": "2 Skill Points",
-          "checkable": true,
-          "zoneId": "p3_town",
-          "nextZoneId": "p3_5"
-        },
-        {
-          "id": "poe2_a7_peaks_1",
-          "type": "npc_quest",
-          "zone": "Kriar Peaks",
-          "description": "Take gift from Elder Madox (item of choice), enter Etched Ravine",
-          "hint": "Elder Madox - long, narrow passage along the edge",
-          "checkable": true,
-          "zoneId": "p3_5",
-          "nextZoneId": "p3_6"
-        },
-        {
-          "id": "poe2_a7_ravine_1",
-          "type": "waypoint",
-          "zone": "Etched Ravine",
-          "description": "Tag Waypoint",
-          "checkable": true,
-          "zoneId": "p3_6"
-        },
-        {
-          "id": "poe2_a7_ravine_2",
-          "type": "kill_boss",
-          "zone": "Etched Ravine",
-          "description": "Kill Stormgore, the Guardian, enter The Cuachic Vault",
-          "checkable": true,
-          "zoneId": "p3_6",
-          "nextZoneId": "p3_7"
-        },
-        {
-          "id": "poe2_a7_vault_1",
-          "type": "waypoint",
-          "zone": "The Cuachic Vault",
-          "description": "Tag Waypoint",
-          "checkable": true,
-          "zoneId": "p3_7"
-        },
-        {
-          "id": "poe2_a7_vault_2",
-          "type": "kill_boss",
-          "zone": "The Cuachic Vault",
-          "description": "Kill Zelina and Zolin (Blood Priestess and Priest), summon Doryani, portal to Town",
-          "checkable": true,
-          "zoneId": "p3_7",
-          "nextZoneId": "p3_town"
-        },
-        {
-          "id": "poe2_a7_town3_1",
-          "type": "town",
-          "zone": "The Glade",
-          "description": "Waypoint to Kingsmarch (Act 4 town)",
-          "checkable": true,
-          "zoneId": "p3_town",
-          "nextZoneId": "g4_town"
-        },
-        {
-          "id": "poe2_a7_kingsmarch_1",
-          "type": "npc_quest",
-          "zone": "Kingsmarch",
-          "description": "Talk to NPCs, talk to Hooded One (Book of Specialization) - Travel to Oriath",
-          "reward": "2 Skill Points",
-          "checkable": true,
-          "zoneId": "g4_town"
-        },
-        {
-          "id": "poe2_a7_checklist",
-          "type": "town",
-          "zone": "Kingsmarch",
-          "description": "Check Character → Quest Passives to verify all passive boosts collected!",
-          "hint": "Make sure you collected all skill points, spirit boosts, and other passive rewards before endgame",
+          "description": "找 NPC 对话，找 Hooded One 对话，前往第五章",
           "checkable": true,
           "zoneId": "g4_town",
-          "nextZoneId": "g_endgame_town"
-        },
-        {
-          "id": "poe2_a7_endgame_1",
-          "type": "npc_quest",
-          "zone": "The Ziggurat Refuge",
-          "description": "Talk to Alva, talk to Doryani, use Map Device - Run one map to unlock mapping",
-          "checkable": true,
-          "zoneId": "g_endgame_town"
-        },
-        {
-          "id": "poe2_a7_endgame_2",
-          "type": "town",
-          "zone": "The Ziggurat Refuge",
-          "description": "Start mapping in hideout - Leveling guide complete!",
-          "checkable": true,
-          "zoneId": "g_endgame_town"
+          "hint": "1.0 删除了间章，第四章打完直接进第五章"
         }
       ]
     }
   ],
   "metadata": {
-    "version": "2.0",
-    "lastUpdated": "2025-10-24",
-    "game": "poe2"
+    "version": "1.0-shadow-zh-patch1.1.0",
+    "game": "poe2",
+    "basedOn": "XileHUD route via Hindukash/poe2-leveling-overlay",
+    "layoutTipsSource": "Direction hints translated from Lailloken/Exile-UI leveling guide (MIT License, Copyright (c) Lailloken); Act 4 adds Mobalytics Campaign Layout Guide Act 4; Act 1 adds GuyThatDies' 1.0 Act 1 guide",
+    "patchNotes": "Checked against https://pathofexile2.com/community/post/683 (Content Update 1.0.0) | 1.1.0: Acts 2-3 rebuilt for the 0.5+/1.0 layout (single Dreadnought, new Act 3 order, Waterways pressure plates); pre-rework Mobalytics tips removed from Acts 1-3."
   },
   "stepTypes": {
     "waypoint": {

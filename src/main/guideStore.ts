@@ -71,14 +71,14 @@ export class GuideStore {
         description: swap(s.description) ?? s.description,
       })),
     }));
-    this.save({ ...g, acts, zones, source: g.updatedAt ? g.source : 'Built-in + my changes', updatedAt: Date.now() });
+    this.save({ ...g, acts, zones, source: g.updatedAt ? g.source : '自带路线 + 我的修改', updatedAt: Date.now() });
   }
 
   /** Downloads XileHUD's latest PoE2 route and zone list from GitHub. */
   async downloadXileHud(): Promise<GuideFile> {
     const get = async (file: string) => {
       const res = await this.fetcher(`${XILEHUD_RAW}/${file}`, { headers: { 'User-Agent': 'poe2-leveling-overlay' } });
-      if (!res.ok) throw new Error(`GitHub answered ${res.status} for ${file}`);
+      if (!res.ok) throw new Error(`GitHub 返回 ${res.status}（${file}）`);
       return res.json();
     };
     const [leveling, zones] = await Promise.all([get('leveling-data-v2.json'), get('poe2-zone-registry.json')]);
