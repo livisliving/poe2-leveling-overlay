@@ -112,7 +112,8 @@
           "description": "可选：打 Brambleghast Arena，或去 Areagne's Hut 点 Cauldron 拿 Flask，出门打 Areagne 拿 Support Gem",
           "optionalNote": "Brambleghast Arena 常在 The Red Vale 入口附近",
           "checkable": true,
-          "zoneId": "g1_4"
+          "zoneId": "g1_4",
+          "layoutTip": "【方向】Hut 是一座独立的小屋，在河边；旁边有 Checkpoint 和骷髅形标记（旧版资料，1.0 布局改过，仅供参考）"
         },
         {
           "id": "poe2_a1_grelwood_3",
@@ -152,15 +153,6 @@
           "hint": "新 base 用 Orb of Transmutation、Orb of Augmentation；Regal Orb / Exalted Orb / Orb of Alchemy / Rune 都留到第二章"
         },
         {
-          "id": "shadow_a1_concussive",
-          "type": "quest",
-          "zone": "The Red Vale",
-          "zoneId": "g1_5",
-          "description": "拿到第一颗 Level 3 Uncut Skill Gem → 切成 Concussive Trap，绑到 Weapon Set 2",
-          "checkable": true,
-          "hint": "连招：Shrapnel Trap → Freezing Trap → Concussive Trap"
-        },
-        {
           "id": "poe2_a1_redvale_1",
           "type": "quest",
           "zone": "The Red Vale",
@@ -174,9 +166,18 @@
           "type": "kill_boss",
           "zone": "The Red Vale",
           "description": "打 The Rust King",
-          "reward": "Runed Girdle, Runed Guard, Runed Skull Cap",
+          "reward": "Level 3 Uncut Skill Gem",
           "checkable": true,
           "zoneId": "g1_5"
+        },
+        {
+          "id": "shadow_a1_concussive",
+          "type": "quest",
+          "zone": "The Red Vale",
+          "zoneId": "g1_5",
+          "description": "Rust King 掉的 Level 3 Uncut Skill Gem → 切成 Concussive Trap，绑到 Weapon Set 2",
+          "checkable": true,
+          "hint": "连招：Shrapnel Trap → Freezing Trap → Concussive Trap"
         },
         {
           "id": "poe2_a1_redvale_3",
@@ -191,7 +192,7 @@
           "id": "poe2_a1_town2_1",
           "type": "npc_quest",
           "zone": "Clearfell Encampment",
-          "description": "找 Renly 对话",
+          "description": "找 Renly 对话，拿 Runed Spikes",
           "quest": "Turn in Runed Spikes quest",
           "checkable": true,
           "zoneId": "g1_town"
@@ -218,7 +219,7 @@
           "id": "poe2_a1_grelwood_4",
           "type": "quest",
           "zone": "The Grelwood",
-          "description": "激活 3 个 Runic Seal",
+          "description": "用 Runed Spikes 激活 Tree of Souls 旁的 3 个 Runic Seal，救出 Hooded One",
           "checkable": true,
           "zoneId": "g1_4"
         },
@@ -231,6 +232,15 @@
           "zoneId": "g1_4",
           "nextZoneId": "g1_6",
           "hint": "1.0 改动：救出 Hooded One 后可以直接在 The Grim Tangle 召唤 Una，不用先回城找她"
+        },
+        {
+          "id": "poe2_a1_grimtangle_una",
+          "type": "npc_quest",
+          "zone": "The Grim Tangle",
+          "description": "召唤 Una，让她唱歌打开挡路的树根",
+          "checkable": true,
+          "zoneId": "g1_6",
+          "hint": "站在 Checkpoint 旁边，动画没播完就能穿过树根"
         },
         {
           "id": "poe2_a1_grimtangle_4",
@@ -331,6 +341,14 @@
           "checkable": true,
           "zoneId": "g1_7",
           "nextZoneId": "g1_8"
+        },
+        {
+          "id": "poe2_a1_mausoleum_riches",
+          "type": "optional",
+          "zone": "Mausoleum of the Praetor",
+          "description": "可选：找到 Forgotten Riches，拉暗门的 Lever，下去开 Rare 宝箱拿 Support Gem",
+          "checkable": true,
+          "zoneId": "g1_8"
         },
         {
           "id": "poe2_a1_mausoleum_1",
@@ -465,9 +483,8 @@
           "id": "poe2_a1_town4_1",
           "type": "npc_quest",
           "zone": "Clearfell Encampment",
-          "description": "找 Finn 对话",
-          "reward": "Elemental Resistance Charm（仅赛季首个角色）",
-          "optionalNote": "【赛季首个角色】只有赛季第一个角色才有",
+          "description": "找 Finn 对话，选 Sapphire Charm（打最终 Boss 要用）",
+          "reward": "Charm",
           "checkable": true,
           "zoneId": "g1_town"
         },
@@ -502,8 +519,8 @@
           "id": "poe2_a1_farmlands_3",
           "type": "optional",
           "zone": "Ogham Farmlands",
-          "description": "可选：找到并清掉 Crop Circle，拿 Skill Gem",
-          "optionalNote": "地图上有 Crop Circle 的 Checkpoint",
+          "description": "可选：找到 Crop Circle，打 Vargir, the Feral Mutt 和一群狗，拿 Level 4 Skill Gem",
+          "optionalNote": "Crop Circle 藏在庄稼里",
           "checkable": true,
           "zoneId": "g1_13_1"
         },
@@ -546,8 +563,8 @@
           "id": "poe2_a1_town5_2",
           "type": "npc_quest",
           "zone": "Clearfell Encampment",
-          "description": "找 Una 对话：拿 Book of Specialization",
-          "reward": "Book of Specialization（Ascendancy）",
+          "description": "找 Una 对话：交 Una's Lute，拿 Book of Specialization",
+          "reward": "+2 Passive Skill Points",
           "checkable": true,
           "zoneId": "g1_town"
         },
@@ -629,8 +646,8 @@
           "id": "poe2_a1_town6_1",
           "type": "npc_quest",
           "zone": "Clearfell Encampment",
-          "description": "找 NPC 对话",
-          "reward": "2 点 Passive Skill Point",
+          "description": "找 Leitis 对话",
+          "reward": "Level 5 Skill Gem",
           "checkable": true,
           "zoneId": "g1_town"
         },
@@ -825,40 +842,6 @@
           "id": "poe2_a2_town2_2",
           "type": "navigation",
           "zone": "The Ardura Caravan",
-          "description": "用 Desert Map 去 The Halani Gates（会被挡住）",
-          "checkable": true,
-          "zoneId": "g2_town",
-          "nextZoneId": "g2_3a"
-        },
-        {
-          "id": "poe2_a2_gates1_1",
-          "type": "npc_quest",
-          "zone": "The Halani Gates",
-          "description": "找 Asala 对话",
-          "checkable": true,
-          "zoneId": "g2_3"
-        },
-        {
-          "id": "poe2_a2_gates1_2",
-          "type": "town",
-          "zone": "The Halani Gates",
-          "description": "回 The Ardura Caravan",
-          "checkable": true,
-          "zoneId": "g2_3",
-          "nextZoneId": "g2_town"
-        },
-        {
-          "id": "poe2_a2_town3_1",
-          "type": "npc_quest",
-          "zone": "The Ardura Caravan",
-          "description": "找 Risu 和 Asala 对话",
-          "checkable": true,
-          "zoneId": "g2_town"
-        },
-        {
-          "id": "poe2_a2_town3_2",
-          "type": "navigation",
-          "zone": "The Ardura Caravan",
           "description": "用 Desert Map 去 Traitor's Passage",
           "checkable": true,
           "zoneId": "g2_town",
@@ -1024,9 +1007,9 @@
         },
         {
           "id": "poe2_a2_shrines_1",
-          "type": "navigation",
+          "type": "quest",
           "zone": "Buried Shrines",
-          "description": "去 Heart of Keth",
+          "description": "在 Buried Shrines 里找到 Heart of Keth（Azarian 的 Boss 区域）",
           "hint": "可选：Elemental Offering 有抗性 Ring",
           "checkable": true,
           "zoneId": "g2_4_3",
@@ -1035,7 +1018,7 @@
         {
           "id": "poe2_a2_heart_1",
           "type": "kill_boss",
-          "zone": "Heart of Keth",
+          "zone": "Buried Shrines",
           "description": "打 Azarian, the Forsaken Son",
           "checkable": true,
           "zoneId": "g2_4_3"
@@ -1043,7 +1026,7 @@
         {
           "id": "poe2_a2_heart_2",
           "type": "npc_quest",
-          "zone": "Heart of Keth",
+          "zone": "Buried Shrines",
           "description": "找 Water Goddess（Halani）对话",
           "checkable": true,
           "zoneId": "g2_4_3"
@@ -1051,7 +1034,7 @@
         {
           "id": "poe2_a2_heart_3",
           "type": "quest_item",
-          "zone": "Heart of Keth",
+          "zone": "Buried Shrines",
           "description": "拿 Cinders，点燃女神，拿 Essence of Water",
           "checkable": true,
           "zoneId": "g2_4_3"
@@ -1059,7 +1042,7 @@
         {
           "id": "poe2_a2_heart_4",
           "type": "town",
-          "zone": "Heart of Keth",
+          "zone": "Buried Shrines",
           "description": "开 Portal 回 The Ardura Caravan",
           "checkable": true,
           "zoneId": "g2_4_3",
@@ -1113,16 +1096,16 @@
         },
         {
           "id": "poe2_a2_bonepits_3",
-          "type": "navigation",
+          "type": "quest",
           "zone": "The Bone Pits",
-          "description": "去 Blackrib Pit",
+          "description": "沿边缘找到 Blackrib Pit（Ekbab 的 Boss Arena）",
           "checkable": true,
           "zoneId": "g2_5_2"
         },
         {
           "id": "poe2_a2_blackrib_1",
           "type": "kill_boss",
-          "zone": "Blackrib Pit",
+          "zone": "The Bone Pits",
           "description": "打 Iktab, the Deathlord 和 Ekbab, Ancient Steed，拿 Mastodon Tusks",
           "checkable": true,
           "zoneId": "g2_5_2"
@@ -1130,7 +1113,7 @@
         {
           "id": "poe2_a2_blackrib_2",
           "type": "town",
-          "zone": "Blackrib Pit",
+          "zone": "The Bone Pits",
           "description": "开 Portal 回 The Ardura Caravan",
           "checkable": true,
           "zoneId": "g2_5_2",
@@ -2003,135 +1986,11 @@
           "id": "poe2_a4_town1_1",
           "type": "npc_quest",
           "zone": "Kingsmarch",
-          "description": "找 Doryani 对话，找 Alva 对话（拿 Book Charter），找 Makoru 对话，开船去 Kedge Bay",
+          "description": "找 Doryani 对话，找 Alva 对话（拿 Book Charter），找 Makoru 对话，开船去 Isle of Kin",
           "checkable": true,
           "zoneId": "g4_town",
-          "nextZoneId": "g4_2_1"
-        },
-        {
-          "id": "poe2_a4_kedge_1",
-          "type": "waypoint",
-          "zone": "Kedge Bay",
-          "description": "点亮 Waypoint，顺路探索可选内容",
-          "hint": "可选：Abandoned Ship 的 Checkpoint 有 Jeweller's Orb ｜ Stash 的 Checkpoint 有 Exalted Orb / 地图碎片",
-          "checkable": true,
-          "zoneId": "g4_2_1",
-          "layoutTip": "【方向】沿路走到另一头就行，侧边的小区域可以不进"
-        },
-        {
-          "id": "poe2_a4_kedge_2",
-          "type": "navigation",
-          "zone": "Kedge Bay",
-          "description": "进入 Journey's End",
-          "checkable": true,
-          "zoneId": "g4_2_1",
-          "nextZoneId": "g4_2_2",
-          "layoutTip": "【方向】沿海滩走到 Journey's End"
-        },
-        {
-          "id": "poe2_a4_journeys_end_1",
-          "type": "waypoint",
-          "zone": "Journey's End",
-          "description": "点亮 Waypoint，找 Tujen 对话",
-          "hint": "可选：赛季机制给 Orb of Alchemy",
-          "checkable": true,
-          "zoneId": "g4_2_2",
-          "layoutTip": "【方向】（研究不多）往离入口最远的方向走，地图会把你往对的方向推"
-        },
-        {
-          "id": "poe2_a4_journeys_end_2",
-          "type": "quest_item",
-          "zone": "Journey's End",
-          "description": "打 Hartlin 拿 Verisium，开 Portal 回 Kingsmarch",
-          "checkable": true,
-          "zoneId": "g4_2_2",
-          "nextZoneId": "g4_town"
-        },
-        {
-          "id": "poe2_a4_town2_1",
-          "type": "npc_quest",
-          "zone": "Kingsmarch",
-          "description": "找 Dannig 对话（Verisium Spikes），用 Waypoint 回 Journey's End",
-          "checkable": true,
-          "zoneId": "g4_town",
-          "nextZoneId": "g4_2_2"
-        },
-        {
-          "id": "poe2_a4_journeys_end_3",
-          "type": "kill_boss",
-          "zone": "Journey's End",
-          "description": "找 Freya 对话，打 Omniphobia（Dark Mists 任务）",
-          "reward": "2 点 Passive Skill Point",
-          "checkable": true,
-          "zoneId": "g4_2_2"
-        },
-        {
-          "id": "poe2_a4_journeys_end_4",
-          "type": "town",
-          "zone": "Journey's End",
-          "description": "开 Portal 回 Kingsmarch，找 Tujen 对话（Skill Gem 和 Book），开船去 Whakapanu Island",
-          "checkable": true,
-          "zoneId": "g4_2_2",
-          "nextZoneId": "g4_3_1"
-        },
-        {
-          "id": "poe2_a4_whakapanu_1",
-          "type": "waypoint",
-          "zone": "Whakapanu Island",
-          "description": "顺路探索可选内容，进入 Singing Caverns",
-          "hint": "可选：Artificer（赛季机制）｜ Cavern 里有 Support Gem ｜ Arena 掉 Shark Fin（去 Ngakanu 交）｜ Pirate 掉地图碎片",
-          "checkable": true,
-          "zoneId": "g4_3_1",
-          "nextZoneId": "g4_3_2",
-          "layoutTip": "【方向】Shark 常在左上或右上"
-        },
-        {
-          "id": "poe2_a4_caverns_1",
-          "type": "kill_boss",
-          "zone": "Singing Caverns",
-          "description": "找到并打 Diamora",
-          "hint": "可选：全抗 Amulet——在 Clam 的 Checkpoint 找 Pearl，再开 Portal 回城找 Rog",
-          "checkable": true,
-          "zoneId": "g4_3_2",
-          "layoutTip": "【方向】跟着歌声走 ｜ 圆形或菱形地图，Diamora 在对面偏左、偏右或正对面；Clam 的正对面通常是有 Rare 守着的 Egg Cave"
-        },
-        {
-          "id": "poe2_a4_caverns_2",
-          "type": "town",
-          "zone": "Singing Caverns",
-          "description": "回船上，开船去 Abandoned Prison",
-          "checkable": true,
-          "zoneId": "g4_3_2",
-          "nextZoneId": "g4_5_1"
-        },
-        {
-          "id": "poe2_a4_prison_1",
-          "type": "quest_item",
-          "zone": "Abandoned Prison",
-          "description": "杀 Necromancer 拿 Chapel Key，找到并激活 Chapel Statue",
-          "hint": "可选：赛季机制给 Exalted Orb ｜ Buff：30% increased Flask recovery（可以换）",
-          "checkable": true,
-          "zoneId": "g4_5_1",
-          "layoutTip": "【方向】有 4 种固定布局，没有简单规律；Chapel Key 从随便一个怪身上掉"
-        },
-        {
-          "id": "poe2_a4_prison_2",
-          "type": "navigation",
-          "zone": "Abandoned Prison",
-          "description": "进入 Solitary Confinement",
-          "checkable": true,
-          "zoneId": "g4_5_1",
-          "nextZoneId": "g4_5_2"
-        },
-        {
-          "id": "poe2_a4_confinement_1",
-          "type": "kill_boss",
-          "zone": "Solitary Confinement",
-          "description": "打 The Prisoner，回船上，开船去 Isle of Kin",
-          "checkable": true,
-          "zoneId": "g4_5_2",
           "nextZoneId": "g4_1_1",
-          "layoutTip": "【方向】沿海边走到尽头 ｜ 贴着被海浪拍打的那面墙走"
+          "hint": "可选：Arastas 有首饰 / 法系商人，Ngakanu 有攻击武器商人，可以顺路去看"
         },
         {
           "id": "poe2_a4_kin_1",
@@ -2166,29 +2025,137 @@
           "id": "poe2_a4_warrens_2",
           "type": "town",
           "zone": "Volcanic Warrens",
-          "description": "回船上找 Makoru 对话，开船去 Abandoned Prison",
+          "description": "回船上找 Makoru 对话，开船去 Kedge Bay",
           "checkable": true,
           "zoneId": "g4_1_2",
+          "nextZoneId": "g4_2_1"
+        },
+        {
+          "id": "poe2_a4_kedge_1",
+          "type": "waypoint",
+          "zone": "Kedge Bay",
+          "description": "点亮 Waypoint，顺路探索可选内容",
+          "hint": "可选：Abandoned Ship 的 Checkpoint 有 Jeweller's Orb ｜ Stash 的 Checkpoint 有 Exalted Orb / 地图碎片",
+          "checkable": true,
+          "zoneId": "g4_2_1",
+          "layoutTip": "【方向】沿路走到另一头就行，侧边的小区域可以不进"
+        },
+        {
+          "id": "poe2_a4_kedge_2",
+          "type": "navigation",
+          "zone": "Kedge Bay",
+          "description": "进入 Journey's End",
+          "checkable": true,
+          "zoneId": "g4_2_1",
+          "nextZoneId": "g4_2_2",
+          "layoutTip": "【方向】沿海滩走到 Journey's End"
+        },
+        {
+          "id": "poe2_a4_journeys_end_1",
+          "type": "waypoint",
+          "zone": "Journey's End",
+          "description": "点亮 Waypoint",
+          "hint": "可选：赛季机制给 Orb of Alchemy",
+          "checkable": true,
+          "zoneId": "g4_2_2",
+          "layoutTip": "【方向】（研究不多）往离入口最远的方向走，地图会把你往对的方向推"
+        },
+        {
+          "id": "poe2_a4_journeys_end_2",
+          "type": "quest_item",
+          "zone": "Journey's End",
+          "description": "打 Hartlin 拿 Verisium，开 Portal 回 Kingsmarch",
+          "checkable": true,
+          "zoneId": "g4_2_2",
+          "nextZoneId": "g4_town"
+        },
+        {
+          "id": "poe2_a4_town2_1",
+          "type": "npc_quest",
+          "zone": "Kingsmarch",
+          "description": "找 Dannig 对话（Verisium Spikes），用 Waypoint 回 Journey's End",
+          "checkable": true,
+          "zoneId": "g4_town",
+          "nextZoneId": "g4_2_2"
+        },
+        {
+          "id": "poe2_a4_journeys_end_3",
+          "type": "kill_boss",
+          "zone": "Journey's End",
+          "description": "找 Tujen 和 Freya 对话，打 Omniphobia（Dark Mists 任务）",
+          "reward": "2 点 Passive Skill Point",
+          "checkable": true,
+          "zoneId": "g4_2_2"
+        },
+        {
+          "id": "poe2_a4_journeys_end_4",
+          "type": "town",
+          "zone": "Journey's End",
+          "description": "开 Portal 回 Kingsmarch，找 Tujen 对话（Skill Gem 和 Book），开船去 Whakapanu Island",
+          "checkable": true,
+          "zoneId": "g4_2_2",
+          "nextZoneId": "g4_3_1"
+        },
+        {
+          "id": "poe2_a4_whakapanu_1",
+          "type": "waypoint",
+          "zone": "Whakapanu Island",
+          "description": "顺路探索可选内容，进入 Singing Caverns",
+          "hint": "可选：打 Great White（Shark）拿 Shark Fin，去 Ngakanu 交给 Kaimana ｜ Petrified Pirate 有地图碎片 ｜ Crabshell Cave 有 Support Gem ｜ Artificer（赛季机制）",
+          "checkable": true,
+          "zoneId": "g4_3_1",
+          "nextZoneId": "g4_3_2",
+          "layoutTip": "【方向】Shark 常在左上或右上"
+        },
+        {
+          "id": "poe2_a4_caverns_1",
+          "type": "kill_boss",
+          "zone": "Singing Caverns",
+          "description": "跟着歌声走，打 Diamora, Song of Death，找 Hooded One 对话",
+          "hint": "可选：全抗 Amulet——在 Clam 里找 Pearl，回 Kingsmarch 交给 Rog",
+          "checkable": true,
+          "zoneId": "g4_3_2",
+          "layoutTip": "【方向】跟着歌声走 ｜ 圆形或菱形地图，Diamora 在对面偏左、偏右或正对面；Clam 的正对面通常是有 Rare 守着的 Egg Cave"
+        },
+        {
+          "id": "poe2_a4_caverns_2",
+          "type": "town",
+          "zone": "Singing Caverns",
+          "description": "回船上，开船去 Ngakanu",
+          "checkable": true,
+          "zoneId": "g4_3_2",
+          "nextZoneId": "g4_11_1a"
+        },
+        {
+          "id": "poe2_a4_ngakanu_peace_1",
+          "type": "optional",
+          "zone": "Ngakanu",
+          "description": "可选：把 Shark Fin 交给 Kaimana 选一个 Buff（选了以后不能改）",
+          "checkable": true,
+          "zoneId": "g4_11_1a",
+          "optionalNote": "Ruhaki 卖攻击武器，Kaimana 卖首饰"
+        },
+        {
+          "id": "poe2_a4_ngakanu_peace_2",
+          "type": "town",
+          "zone": "Ngakanu",
+          "description": "回船上，开船去 Abandoned Prison",
+          "checkable": true,
+          "zoneId": "g4_11_1a",
           "nextZoneId": "g4_5_1"
         },
         {
-          "id": "poe2_a4_prison_1_",
+          "id": "poe2_a4_prison_1",
           "type": "quest_item",
           "zone": "Abandoned Prison",
-          "description": "杀怪拿 Chapel Key，打开 Chapel 的门，点亮 Waypoint",
+          "description": "杀 Necromancer 拿 Chapel Key，打开 Chapel，激活 Goddess of Justice（+30% Flask Recovery）",
+          "hint": "可选：赛季机制给 Exalted Orb ｜ Buff：30% increased Flask recovery（可以换）",
           "checkable": true,
-          "zoneId": "g4_5_1"
+          "zoneId": "g4_5_1",
+          "layoutTip": "【方向】有 4 种固定布局，没有简单规律；Chapel Key 从随便一个怪身上掉"
         },
         {
-          "id": "poe2_a4_prison_2_",
-          "type": "quest_item",
-          "zone": "Abandoned Prison",
-          "description": "激活 Goddess of Justice（Flask 回复，以后可以换），拉 Lever",
-          "checkable": true,
-          "zoneId": "g4_5_1"
-        },
-        {
-          "id": "poe2_a4_prison_3",
+          "id": "poe2_a4_prison_2",
           "type": "navigation",
           "zone": "Abandoned Prison",
           "description": "进入 Solitary Confinement",
@@ -2197,49 +2164,21 @@
           "nextZoneId": "g4_5_2"
         },
         {
-          "id": "poe2_a4_solitary_1",
+          "id": "poe2_a4_confinement_1",
           "type": "kill_boss",
           "zone": "Solitary Confinement",
-          "description": "拉 Lever，打 The Prisoner，找 Hooded One 对话",
+          "description": "沿海边走到尽头，打 The Prisoner，找 Hooded One 对话",
           "checkable": true,
           "zoneId": "g4_5_2",
           "layoutTip": "【方向】沿海边走到尽头 ｜ 贴着被海浪拍打的那面墙走"
         },
         {
-          "id": "poe2_a4_solitary_2",
+          "id": "poe2_a4_confinement_2",
           "type": "town",
           "zone": "Solitary Confinement",
-          "description": "回船上找 Makoru 对话，开船去 Whakapanu Island",
-          "checkable": true,
-          "zoneId": "g4_5_2",
-          "nextZoneId": "g4_3_1"
-        },
-        {
-          "id": "poe2_a4_whakapanu_1_",
-          "type": "navigation",
-          "zone": "Whakapanu Island",
-          "description": "进入 Singing Caverns",
-          "hint": "可选：Crabshell Cave 有 Support Gem ｜ 打 Great White 拿 Fin（去 Ngakanu 交给 Kaimana），奖励 Skill / Spirit / Support",
-          "checkable": true,
-          "zoneId": "g4_3_1",
-          "nextZoneId": "g4_3_2"
-        },
-        {
-          "id": "poe2_a4_caverns_1_",
-          "type": "kill_boss",
-          "zone": "Singing Caverns",
-          "description": "打 Diamora, Song of Death，找 Hooded One 对话",
-          "hint": "可选：全抗 Amulet——在 Clam 里找 Pearl",
-          "checkable": true,
-          "zoneId": "g4_3_2"
-        },
-        {
-          "id": "poe2_a4_caverns_2_",
-          "type": "town",
-          "zone": "Singing Caverns",
           "description": "回船上找 Makoru 对话，开船去 Shrike Island",
           "checkable": true,
-          "zoneId": "g4_3_2",
+          "zoneId": "g4_5_2",
           "nextZoneId": "g4_7"
         },
         {
@@ -2256,8 +2195,8 @@
           "id": "poe2_a4_shrike_2",
           "type": "town",
           "zone": "Shrike Island",
-          "description": "回船上找 Makoru 对话，开船去 Eye of Hinekora",
-          "hint": "注意：前四个岛之一会有要救的 Matiki（每赛季随机）",
+          "description": "开 Portal 回 Kingsmarch，找 Hooded One 对话，再找 Makoru 开船去 Eye of Hinekora",
+          "hint": "注意：前四个岛的 Boss 之一会有要救的 Matiki（每次随机）",
           "checkable": true,
           "zoneId": "g4_7",
           "nextZoneId": "g4_4_1"
