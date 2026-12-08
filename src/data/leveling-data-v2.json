@@ -39,7 +39,8 @@
           "reward": "Skill Gem",
           "checkable": true,
           "zoneId": "g1_town",
-          "hint": "Level 1 Uncut Skill Gem 切成 Freezing Trap，绑到 Weapon Set 2"
+          "hint": "Level 1 Uncut Skill Gem 切成 Freezing Trap，绑到 Weapon Set 2",
+          "gemLevel": 1
         },
         {
           "id": "poe2_a1_town1_2",
@@ -55,7 +56,7 @@
           "type": "optional",
           "zone": "Clearfell",
           "description": "可选：去 Mud Burrow 打 Devourer Arena，拿 Skill Gem + Support Gem",
-          "hint": "打完开 Portal 回城找 Renly，再用 Waypoint 回 Clearfell ｜ Devourer 掉的 Level 2 Uncut Skill Gem：把 Freezing Trap 升到 Level 2；回 Renly 拿 Support Gem → Magnified Area I 插到 Freezing Trap",
+          "hint": "打完开 Portal 回城找 Renly，再用 Waypoint 回 Clearfell ｜ Devourer 掉的 Level 2 Uncut Skill Gem（角色 3 级可装）：把 Freezing Trap 升到 Level 2；回 Renly 拿 Support Gem → Magnified Area I 插到 Freezing Trap",
           "optionalNote": "给 Skill Gem 和 Support Gem",
           "checkable": true,
           "zoneId": "g1_2"
@@ -67,7 +68,8 @@
           "zoneId": "g1_2",
           "description": "去 Mysterious Campsite 开 Abandoned Stash：Level 1 Uncut Skill Gem 切成 Viper Strike",
           "checkable": true,
-          "hint": "营火旁边的宝箱"
+          "hint": "营火旁边的宝箱",
+          "gemLevel": 1
         },
         {
           "id": "poe2_a1_clearfell_2",
@@ -166,7 +168,7 @@
           "type": "kill_boss",
           "zone": "The Red Vale",
           "description": "打 The Rust King",
-          "reward": "Level 3 Uncut Skill Gem",
+          "reward": "Level 3 Uncut Skill Gem（角色 6 级可装）",
           "checkable": true,
           "zoneId": "g1_5"
         },
@@ -177,7 +179,8 @@
           "zoneId": "g1_5",
           "description": "Rust King 掉的 Level 3 Uncut Skill Gem → 切成 Concussive Trap，绑到 Weapon Set 2",
           "checkable": true,
-          "hint": "连招：Shrapnel Trap → Freezing Trap → Concussive Trap"
+          "hint": "连招：Shrapnel Trap → Freezing Trap → Concussive Trap",
+          "gemLevel": 3
         },
         {
           "id": "poe2_a1_redvale_3",
@@ -460,7 +463,7 @@
           "reward": "+30 Spirit",
           "checkable": true,
           "zoneId": "g1_12",
-          "hint": "拿 Gembloom Skull（+30 Spirit）和 Level 4 Uncut Spirit Gem"
+          "hint": "拿 Gembloom Skull（+30 Spirit）和 Level 4 Uncut Spirit Gem（角色 10 级可装）"
         },
         {
           "id": "poe2_a1_freythorn_3",
@@ -519,7 +522,7 @@
           "id": "poe2_a1_farmlands_3",
           "type": "optional",
           "zone": "Ogham Farmlands",
-          "description": "可选：找到 Crop Circle，打 Vargir, the Feral Mutt 和一群狗，拿 Level 4 Skill Gem",
+          "description": "可选：找到 Crop Circle，打 Vargir, the Feral Mutt 和一群狗，拿 Level 4 Skill Gem（角色 10 级可装）",
           "optionalNote": "Crop Circle 藏在庄稼里",
           "checkable": true,
           "zoneId": "g1_13_1"
@@ -647,7 +650,7 @@
           "type": "npc_quest",
           "zone": "Clearfell Encampment",
           "description": "找 Leitis 对话",
-          "reward": "Level 5 Skill Gem",
+          "reward": "Level 5 Skill Gem（角色 14 级可装）",
           "checkable": true,
           "zoneId": "g1_town"
         },

@@ -6,7 +6,10 @@ interface Appearance {
   bgColor: string; bgOpacity: number; windowOpacity: number;
   textOutline: boolean; boldText: boolean; compact: boolean; typeRingColors: boolean; cornerRadius: number;
 }
-interface GuideStep { id: string; type: string; zone: string; zoneId: string; nextZoneId?: string; description: string; hint?: string; reward?: string; optionalNote?: string; layoutTip?: string }
+interface GuideStep { id: string; type: string; zone: string; zoneId: string; nextZoneId?: string; description: string; hint?: string; reward?: string; optionalNote?: string; layoutTip?: string; gemLevel?: number }
+/** Character level needed to use a skill gem of each gem level (index = gem level), same for every skill gem. */
+const GEM_REQ_LEVEL = [0, 1, 3, 6, 10, 14, 18, 22, 26, 31, 36, 41, 46, 52, 58, 64, 66, 72, 78, 84, 90];
+
 interface GuideAct { actNumber: number; actName: string; steps: GuideStep[] }
 interface LiteGem { name: string; support: boolean; level?: number }
 interface LiteBuild {

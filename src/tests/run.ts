@@ -63,6 +63,17 @@ async function main() {
     assert.ok(st.completed.has(steps[toTown + 1].id));
   });
 
+  await test('gem steps keep their gem level through validation', () => {
+    const g = validateGuide({ acts: [{ steps: [
+      { id: 'a', zoneId: 'g1_1', description: 'cut a gem', gemLevel: 3 },
+      { id: 'b', zoneId: 'g1_1', description: 'bad level', gemLevel: 99 },
+    ] }] }, 'test');
+    assert.strictEqual(g.acts[0].steps[0].gemLevel, 3);
+    assert.strictEqual(g.acts[0].steps[1].gemLevel, undefined);
+    const builtIn = builtInGuide().acts[0].steps.find((s) => s.id === 'shadow_a1_concussive');
+    assert.strictEqual(builtIn?.gemLevel, 3, 'Concussive Trap needs a level 3 gem');
+  });
+
   await test('catch-up handles skipping a zone', () => {
     const strict = { currentAct: 0, completed: new Set<string>() };
     const loose = { currentAct: 0, completed: new Set<string>() };

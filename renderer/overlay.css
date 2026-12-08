@@ -156,3 +156,14 @@ body .step.done .mark { border-color: var(--accent); background: var(--accent); 
 .charmenu button.active { color: var(--accent); }
 .charmenu .sub { color: var(--muted); font-size: 0.85em; }
 .charmenu hr { border: none; border-top: 1px solid rgba(255, 255, 255, 0.15); margin: 4px 0; }
+
+/* Gems waiting for the character level */
+.gemreq { margin-left: 6px; font-size: 0.75em; color: var(--muted); border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; white-space: nowrap; }
+.step.waiting .desc { color: var(--muted); }
+.pending-gems { margin: 4px 0 8px; padding: 4px 6px; border: 1px dashed var(--muted); border-radius: 4px; }
+.pending-gems .zone-head { margin: 0 0 2px; }
+.pgem { cursor: pointer; padding: 3px 0; }
+.pgem .pdesc { display: block; }
+.pgem .pneed { display: block; font-size: 0.8em; color: var(--muted); }
+.pgem.ready .pdesc, .pgem.ready .pneed { color: var(--accent); }
+.pgem.ready { border-left: 3px solid var(--accent); padding-left: 6px; }

@@ -120,6 +120,36 @@ function ovRender() {
   if (s.overlayTab === 'guide') content.querySelector('.step.current')?.scrollIntoView({ block: 'nearest' });
 }
 
+function ovCharLevel(): number {
+  const s = ovSnap.settings;
+  return s.activeCharacterId ? s.character.level || 1 : 1;
+}
+
+/** A gem step whose gem the character can't use yet. */
+function ovGemWaiting(st: GuideStep): boolean {
+  return !!st.gemLevel && GEM_REQ_LEVEL[st.gemLevel] > ovCharLevel();
+}
+
+/**
+ * Gem steps already passed on the route but not ticked: from earlier acts, and earlier in this
+ * act. Each shows the level it needs; once you're high enough it lights up.
+ */
+function ovPendingGemsHtml(act: GuideAct, passed: GuideStep[], done: Set<string>): string {
+  const g = ovSnap.settings.guide;
+  const earlier = ovStatic.acts.slice(0, g.currentAct).flatMap((a) => a.steps);
+  const pending = [...earlier, ...passed].filter((st) => (st.gemLevel || 0) > 1 && !done.has(st.id));
+  if (!pending.length) return '';
+  const lvl = ovCharLevel();
+  const rows = pending.map((st) => {
+    const need = GEM_REQ_LEVEL[st.gemLevel!];
+    const ready = need <= lvl;
+    return `<div class="pgem ${ready ? 'ready' : ''}" data-action="step" data-arg="${esc(st.id)}">
+      <span class="pdesc">${esc(st.description)}</span>
+      <span class="pneed">${ready ? '现在可以装了，装好点这里' : `需要 ${need} 级，现在 ${lvl} 级`}</span></div>`;
+  }).join('');
+  return `<div class="pending-gems"><div class="zone-head">待装备</div>${rows}</div>`;
+}
+
 function ovRenderCharMenu() {
   const s = ovSnap.settings;
   const actName = (i: number) => { const a = ovStatic.acts[i]; return a ? actLabel(a) : ''; };
@@ -142,11 +172,13 @@ const OV_ICON: Record<string, string> = {
 function ovStepHtml(st: GuideStep, done: Set<string>, current: boolean): string {
   const g = ovSnap.settings.guide;
   const type = ovStatic.stepTypes[st.type];
-  const cls = ['step', done.has(st.id) ? 'done' : '', current ? 'current' : '', st.type === 'optional' ? 'optional' : ''].join(' ');
+  const cls = ['step', done.has(st.id) ? 'done' : '', current ? 'current' : '', st.type === 'optional' ? 'optional' : '', ovGemWaiting(st) ? 'waiting' : ''].join(' ');
+  const need = st.gemLevel ? GEM_REQ_LEVEL[st.gemLevel] : 0;
+  const gemBadge = need > 1 ? `<span class="gemreq">角色 ${need} 级可装</span>` : '';
   const sub = [g.showHints && st.hint, g.showHints && st.optionalNote, g.showHints && st.layoutTip].filter(Boolean).map((t) => esc(t)).join('<br>');
   return `<div class="${cls}" data-action="step" data-arg="${esc(st.id)}">
     <span class="mark" style="--type:${esc(type?.color || '')}" title="${esc(type?.label || st.type)}"></span>
-    <span class="text"><span class="desc">${esc(st.description)}</span>${OV_ICON[st.type] ? `<span class="ticon">${OV_ICON[st.type]}</span>` : ''}
+    <span class="text"><span class="desc">${esc(st.description)}</span>${OV_ICON[st.type] ? `<span class="ticon">${OV_ICON[st.type]}</span>` : ''}${gemBadge}
       ${st.reward ? `<div class="reward">${esc(st.reward)}</div>` : ''}
       ${sub ? `<div class="sub">${sub}</div>` : ''}</span>
   </div>`;
@@ -162,7 +194,9 @@ function ovGuideHtml(act: GuideAct | undefined, done: Set<string>): string {
   const steps = act.steps.filter((st) => g.showOptional || st.type !== 'optional');
   // Optional steps never hold you back: "current" is the first required step not done yet.
   // Undone optional steps stay visible (and clickable) in their zone.
-  const required = (st: GuideStep) => st.type !== 'optional';
+  // Gem steps that need a higher character level don't hold you back either: once you've
+  // passed one without ticking it, it waits in the "待装备" box and lights up when you can use it.
+  const required = (st: GuideStep) => st.type !== 'optional' && !((st.gemLevel || 0) > 1);
   const currentIdx = steps.findIndex((st) => !done.has(st.id) && required(st));
   if (currentIdx === -1) {
     const next = ovStatic.acts[g.currentAct + 1];
@@ -178,7 +212,7 @@ function ovGuideHtml(act: GuideAct | undefined, done: Set<string>): string {
   const current = steps[currentIdx];
   const curGroup = groups.findIndex((gr) => gr.steps.includes(current));
 
-  let html = '';
+  let html = ovPendingGemsHtml(act, steps.slice(0, currentIdx), done);
   groups.forEach((gr, gi) => {
     const left = gr.steps.filter((st) => !done.has(st.id) && (gi >= curGroup || required(st))).length;
     if (gi === curGroup) {

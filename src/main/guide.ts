@@ -12,6 +12,8 @@ export interface GuideStep {
   reward?: string;
   optionalNote?: string;
   layoutTip?: string;
+  /** Gem level this step equips; the overlay compares its level requirement with the character. */
+  gemLevel?: number;
 }
 export interface GuideAct { actNumber: number; actName: string; steps: GuideStep[] }
 export interface ZoneInfo { id: string; name: string; act: number }
@@ -89,6 +91,7 @@ export function validateGuide(raw: any, source: string): GuideFile {
         zone: str(s.zone, 120) || zoneId,
         nextZoneId: str(s.nextZoneId, 80),
         hint: str(s.hint), reward: str(s.reward), optionalNote: str(s.optionalNote), layoutTip: str(s.layoutTip),
+        gemLevel: Number.isInteger(s.gemLevel) && s.gemLevel >= 1 && s.gemLevel <= 20 ? s.gemLevel : undefined,
       };
     });
     return { actNumber: Number.isFinite(a.actNumber) ? a.actNumber : ai + 1, actName: str(a.actName, 120) || `Act ${ai + 1}`, steps };
